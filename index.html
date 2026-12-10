@@ -400,14 +400,14 @@
 <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">psychiatry</span>Consultor botánico interactivo
 </span>
 <h3 class="font-display text-lg font-bold text-tarro-nativo leading-snug">¿Qué árboles plantar en tu terreno?</h3>
-<p class="text-xs text-on-surface-variant">Ingresa tu región y comuna para evaluar qué especies se adaptan mejor según su autoecología.</p>
+<p class="text-xs text-on-surface-variant">Selecciona tu región y tu comuna para conocer el nivel de aptitud de cada especie en tu zona.</p>
 </div>
 
 <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
 <div class="sm:col-span-5">
-<label for="cb-region" class="block font-label-caps text-[10px] text-on-surface-variant mb-1">1. Tu Región</label>
+<label for="cb-region" class="block font-label-caps text-[10px] text-on-surface-variant mb-1">1. Región</label>
 <select id="cb-region" class="w-full bg-surface-container-low border border-tarro-nativo/15 rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-reforestacion-pack transition">
-<option value="">Selecciona tu región…</option>
+<option value="">Selecciona una región…</option>
 <option value="AP">XV · Arica y Parinacota</option>
 <option value="TA">I · Tarapacá</option>
 <option value="AN">II · Antofagasta</option>
@@ -427,24 +427,10 @@
 </select>
 </div>
 <div class="sm:col-span-5">
-<label for="cb-comuna" class="block font-label-caps text-[10px] text-on-surface-variant mb-1">2. Tu Comuna o Localidad</label>
-<input id="cb-comuna" type="text" list="cb-comunas-list" placeholder="Ej. Villarrica, Algarrobo, Punta Arenas…" class="w-full bg-surface-container-low border border-tarro-nativo/15 rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-reforestacion-pack placeholder-on-surface-variant/60 transition"/>
-<datalist id="cb-comunas-list">
-<option value="Arica"></option><option value="Putre"></option><option value="Iquique"></option><option value="Pica"></option>
-<option value="Antofagasta"></option><option value="San Pedro de Atacama"></option><option value="Copiapó"></option><option value="Vallenar"></option>
-<option value="La Serena"></option><option value="Coquimbo"></option><option value="Ovalle"></option><option value="Illapel"></option>
-<option value="Valparaíso"></option><option value="Viña del Mar"></option><option value="Algarrobo"></option><option value="Zapallar"></option><option value="Catapilco"></option><option value="Olmué"></option><option value="Quillota"></option>
-<option value="Santiago"></option><option value="Pirque"></option><option value="San José de Maipo"></option><option value="Paine"></option><option value="Colina"></option><option value="Melipilla"></option><option value="San Bernardo"></option>
-<option value="Rancagua"></option><option value="Pichilemu"></option><option value="Machalí"></option><option value="San Fernando"></option>
-<option value="Talca"></option><option value="Curicó"></option><option value="Constitución"></option><option value="Linares"></option>
-<option value="Chillán"></option><option value="Pinto"></option><option value="Cobquecura"></option><option value="San Fabián"></option>
-<option value="Concepción"></option><option value="Los Ángeles"></option><option value="Cabrero"></option><option value="Arauco"></option>
-<option value="Temuco"></option><option value="Villarrica"></option><option value="Pucón"></option><option value="Curacautín"></option><option value="Angol"></option>
-<option value="Valdivia"></option><option value="Panguipulli"></option><option value="La Unión"></option>
-<option value="Puerto Montt"></option><option value="Puerto Varas"></option><option value="Osorno"></option><option value="Castro"></option><option value="Chaitén"></option>
-<option value="Coyhaique"></option><option value="Puerto Aysén"></option><option value="Chile Chico"></option>
-<option value="Punta Arenas"></option><option value="Puerto Natales"></option><option value="Porvenir"></option>
-</datalist>
+<label for="cb-comuna" class="block font-label-caps text-[10px] text-on-surface-variant mb-1">2. Comuna</label>
+<select id="cb-comuna" disabled class="w-full bg-surface-container-low border border-tarro-nativo/15 rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-reforestacion-pack disabled:opacity-50 disabled:cursor-not-allowed transition">
+<option value="">Primero elige tu región…</option>
+</select>
 </div>
 <div class="sm:col-span-2 flex gap-1.5">
 <button id="cb-btn" type="button" class="w-full bg-tarro-nativo text-on-primary hover:bg-surface-tint px-3 py-2.5 rounded-xl font-label-caps text-[11px] transition-colors shadow-sm">Consultar</button>
@@ -455,25 +441,32 @@
 </div>
 </div>
 
-<!-- Panel desplegable con el diagnóstico autoecológico y especies recomendadas -->
+<!-- Panel desplegable con el diagnóstico de aptitud ecológica -->
 <div id="cb-result" class="hidden mt-5 pt-5 border-t border-tarro-nativo/10 space-y-4">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-surface-container-low rounded-xl p-4 border border-tarro-nativo/10">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-container-low rounded-xl p-4 border border-tarro-nativo/10">
 <div class="space-y-1">
 <div class="flex items-center gap-2 flex-wrap">
-<span id="cb-res-badge" class="bg-tarro-nativo text-solar-accent px-2.5 py-0.5 rounded-full font-label-caps text-[10px]"></span>
-<h4 id="cb-res-title" class="font-display text-sm font-bold text-tarro-nativo"></h4>
+<span id="cb-res-badge" class="inline-flex items-center gap-1 bg-reforestacion-pack/15 text-reforestacion-pack border border-reforestacion-pack/25 px-2.5 py-0.5 rounded-full font-label-caps text-[10px]"></span>
+<h4 id="cb-res-title" class="font-display text-base font-bold text-tarro-nativo"></h4>
 </div>
 <p id="cb-res-note" class="font-body-md text-xs text-on-surface-variant leading-relaxed"></p>
 </div>
-<button id="cb-to-project" type="button" class="shrink-0 inline-flex items-center gap-1.5 bg-reforestacion-pack text-on-primary hover:bg-leaf-highlight px-3.5 py-2 rounded-lg font-label-caps text-[10px] transition-colors shadow-sm">
-<span class="material-symbols-outlined text-sm">edit_Calendar</span>Cotizar para esta ubicación
+<button id="cb-to-project" type="button" class="shrink-0 inline-flex items-center gap-1.5 bg-reforestacion-pack text-on-primary hover:bg-leaf-highlight px-4 py-2.5 rounded-xl font-label-caps text-[11px] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm">chat</span>Cotizar para esta zona
 </button>
 </div>
 
-<div>
-<p id="cb-res-subtitle" class="font-label-caps text-[11px] text-tarro-nativo mb-2.5"></p>
-<div id="cb-res-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+<!-- Leyenda rápida de niveles de aptitud -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<p id="cb-res-subtitle" class="font-label-caps text-[11px] text-tarro-nativo">Nivel de aptitud por especie (toca cualquiera para ver su ficha y mapa):</p>
+<div class="flex flex-wrap items-center gap-2 text-[11px]">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-reforestacion-pack/15 text-reforestacion-pack border border-reforestacion-pack/30 font-semibold">● Muy apta</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-container-high text-tarro-nativo border border-tarro-nativo/15 font-medium">● Apta</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-medium">● Apta con manejo</span>
 </div>
+</div>
+
+<div id="cb-res-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
 </div>
 </div>
 
@@ -890,123 +883,164 @@
 </a>
 
 <!-- ============ MODAL FICHA BOTÁNICA + MAPA DE DISTRIBUCIÓN NATURAL ============ -->
-<div id="species-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sm-name">
+<div id="species-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="sm-name">
 <div id="sm-backdrop" class="absolute inset-0 bg-primary/70 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
-<div id="sm-panel" class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-surface rounded-2xl shadow-2xl opacity-0 scale-95 translate-y-2 transition-all duration-300">
-<button id="sm-close" type="button" aria-label="Cerrar ficha" class="absolute top-3.5 right-3.5 z-30 w-10 h-10 flex items-center justify-center rounded-full bg-background/95 text-tarro-nativo hover:bg-tarro-nativo hover:text-on-primary border border-tarro-nativo/10 shadow-md transition-colors">
-<span class="material-symbols-outlined">close</span>
+<div id="sm-panel" class="relative w-full max-w-5xl max-h-[94vh] overflow-y-auto bg-surface rounded-2xl shadow-2xl opacity-0 scale-95 translate-y-2 transition-all duration-300">
+<button id="sm-close" type="button" aria-label="Cerrar ficha" class="absolute top-3.5 right-3.5 z-30 w-9 h-9 flex items-center justify-center rounded-full bg-background/95 text-tarro-nativo hover:bg-tarro-nativo hover:text-on-primary border border-tarro-nativo/10 shadow-md transition-colors">
+<span class="material-symbols-outlined text-xl">close</span>
 </button>
 
-<div class="grid grid-cols-1 lg:grid-cols-12">
-<!-- Izquierda: Ficha Botánica -->
-<div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-tarro-nativo/10 flex flex-col justify-between">
+<div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+<!-- Columna Izquierda (6 cols): Foto + Fichas de Especie + Fichas Prácticas de Manejo -->
+<div class="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-tarro-nativo/10 flex flex-col justify-between">
 <div>
-<div class="relative h-64 sm:h-72 w-full overflow-hidden bg-surface-container-high img-skeleton">
+<div class="relative h-52 sm:h-56 w-full overflow-hidden bg-surface-container-high img-skeleton">
 <img id="sm-img" src="" alt="" class="w-full h-full object-cover"/>
-<div class="absolute inset-0 bg-gradient-to-t from-tarro-nativo/85 via-tarro-nativo/15 to-transparent"></div>
-<span id="sm-badge" class="hidden absolute top-4 left-4 bg-error text-white px-3 py-1 rounded-full font-label-caps text-[11px] shadow-md"></span>
-<div class="absolute bottom-4 left-6 right-6">
-<h3 id="sm-name" class="font-display text-2xl sm:text-[28px] font-bold text-on-primary drop-shadow leading-tight"></h3>
-<p id="sm-sci" class="text-sm italic text-surface-bright/90 mt-0.5"></p>
+<div class="absolute inset-0 bg-gradient-to-t from-tarro-nativo/90 via-tarro-nativo/20 to-transparent"></div>
+<span id="sm-badge" class="hidden absolute top-3.5 left-4 bg-error text-white px-3 py-1 rounded-full font-label-caps text-[11px] shadow-md"></span>
+<div class="absolute bottom-3.5 left-5 right-5 flex items-end justify-between gap-3">
+<div>
+<h3 id="sm-name" class="font-display text-2xl sm:text-[26px] font-bold text-on-primary drop-shadow leading-tight"></h3>
+<p id="sm-sci" class="text-xs sm:text-sm italic text-surface-bright/90 mt-0.5"></p>
 </div>
+<div class="text-right shrink-0 bg-tarro-nativo/85 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/15">
+<span id="sm-price" class="font-display text-lg sm:text-xl font-bold text-solar-accent block leading-none"></span>
+<span class="text-[10px] text-on-primary/80">Bolsa 14×21 cm</span>
 </div>
-
-<div class="p-6 space-y-4">
-<div class="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-tarro-nativo/10">
-<div class="flex items-baseline gap-2">
-<span id="sm-price" class="font-display text-2xl font-bold text-reforestacion-pack"></span>
-<span class="text-xs text-on-surface-variant">por árbol</span>
-</div>
-<span class="inline-flex items-center gap-1.5 bg-surface-container-low border border-tarro-nativo/10 px-3 py-1 rounded-full font-label-caps text-[11px] text-tarro-nativo">
-<span class="material-symbols-outlined text-sm text-reforestacion-pack" style="font-variation-settings:'FILL' 1;">potted_plant</span>Bolsa 14×21 cm · Pack de 5
-</span>
-</div>
-
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-<div class="bg-surface-container-low rounded-xl p-4 border border-tarro-nativo/10">
-<div class="flex items-center gap-2 text-surface-tint mb-1"><span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">water_drop</span><span class="font-label-caps text-[11px]">Requerimiento hídrico</span></div>
-<p id="sm-agua" class="font-body-md text-tarro-nativo font-semibold text-sm leading-snug"></p>
-</div>
-<div class="bg-surface-container-low rounded-xl p-4 border border-tarro-nativo/10">
-<div class="flex items-center gap-2 text-surface-tint mb-1"><span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">wb_sunny</span><span class="font-label-caps text-[11px]">Exposición solar</span></div>
-<p id="sm-sombra" class="font-body-md text-tarro-nativo font-semibold text-sm leading-snug"></p>
 </div>
 </div>
 
-<div class="bg-reforestacion-pack/10 rounded-xl p-4 border border-reforestacion-pack/20">
-<div class="flex items-center gap-2 text-reforestacion-pack mb-1.5"><span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">eco</span><span class="font-label-caps text-[11px]">Valor ecológico y paisajístico</span></div>
-<p id="sm-dato" class="font-body-md text-sm text-on-surface-variant leading-relaxed"></p>
+<div class="p-5 space-y-3.5">
+<!-- Fichas base de la especie -->
+<div class="grid grid-cols-2 gap-2.5">
+<div class="bg-surface-container-low rounded-xl p-3 border border-tarro-nativo/10">
+<div class="flex items-center gap-1.5 text-surface-tint mb-0.5"><span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">water_drop</span><span class="font-label-caps text-[10px]">Requerimiento hídrico</span></div>
+<p id="sm-agua" class="font-body-md text-tarro-nativo font-semibold text-xs sm:text-sm leading-snug"></p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3 border border-tarro-nativo/10">
+<div class="flex items-center gap-1.5 text-surface-tint mb-0.5"><span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">wb_sunny</span><span class="font-label-caps text-[10px]">Exposición solar</span></div>
+<p id="sm-sombra" class="font-body-md text-tarro-nativo font-semibold text-xs sm:text-sm leading-snug"></p>
+</div>
 </div>
 
-<div id="sm-status" class="hidden items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
-  <span class="material-symbols-outlined text-amber-600 text-xl shrink-0" style="font-variation-settings:'FILL' 1;">yard</span>
+<div class="bg-reforestacion-pack/10 rounded-xl p-3.5 border border-reforestacion-pack/20">
+<div class="flex items-center gap-1.5 text-reforestacion-pack mb-1"><span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">eco</span><span class="font-label-caps text-[10px]">Valor ecológico y paisajístico</span></div>
+<p id="sm-dato" class="font-body-md text-xs sm:text-sm text-on-surface-variant leading-relaxed"></p>
+</div>
+
+<!-- 4 Mini-Fichas prácticas de cuidado y plantación (se adaptan dinámicamente a la zona elegida) -->
+<div id="sm-manejo-cards-section" class="pt-0.5 space-y-2">
+  <div class="flex items-center justify-between gap-2">
+    <span id="sm-cards-heading" class="font-label-caps text-[10px] text-tarro-nativo flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm text-reforestacion-pack" style="font-variation-settings:'FILL' 1;">potted_plant</span>
+      <span id="sm-cards-heading-text">Guía rápida de plantación</span>
+    </span>
+    <span id="sm-cards-loc-pill" class="text-[11px] font-semibold text-reforestacion-pack truncate"></span>
+  </div>
+  <div id="sm-manejo-details" class="grid grid-cols-2 gap-2.5">
+    <div id="sm-card-riego" class="bg-surface-container-low rounded-xl p-3 border border-tarro-nativo/10">
+      <div class="flex items-center gap-1.5 text-reforestacion-pack mb-0.5">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">water_drop</span>
+        <span class="font-label-caps text-[10px]">Riego práctico</span>
+      </div>
+      <p id="sm-man-riego" class="text-xs text-tarro-nativo font-semibold leading-snug"></p>
+    </div>
+    <div id="sm-card-sol" class="bg-surface-container-low rounded-xl p-3 border border-tarro-nativo/10">
+      <div class="flex items-center gap-1.5 text-amber-600 mb-0.5">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">wb_sunny</span>
+        <span class="font-label-caps text-[10px]">Ubicación ideal</span>
+      </div>
+      <p id="sm-man-sol" class="text-xs text-tarro-nativo font-semibold leading-snug"></p>
+    </div>
+    <div id="sm-card-suelo" class="bg-surface-container-low rounded-xl p-3 border border-tarro-nativo/10">
+      <div class="flex items-center gap-1.5 text-emerald-700 mb-0.5">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">landscape</span>
+        <span class="font-label-caps text-[10px]">Suelo y drenaje</span>
+      </div>
+      <p id="sm-man-suelo" class="text-xs text-tarro-nativo font-semibold leading-snug"></p>
+    </div>
+    <div id="sm-card-estab" class="bg-surface-container-low rounded-xl p-3 border border-tarro-nativo/10">
+      <div class="flex items-center gap-1.5 text-surface-tint mb-0.5">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">shield</span>
+        <span class="font-label-caps text-[10px]">Tip clave</span>
+      </div>
+      <p id="sm-man-estab" class="text-xs text-tarro-nativo font-semibold leading-snug"></p>
+    </div>
+  </div>
+</div>
+
+<div id="sm-status" class="hidden items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl p-3">
+  <span class="material-symbols-outlined text-amber-600 text-lg shrink-0" style="font-variation-settings:'FILL' 1;">yard</span>
   <div>
-    <p class="font-semibold text-amber-800 text-sm">Especie en crecimiento</p>
-    <p class="text-amber-700 text-xs mt-0.5">Esta especie está en crecimiento en vivero. Escríbenos y te avisamos en cuanto esté disponible.</p>
+    <p class="font-semibold text-amber-800 text-xs">Especie en crecimiento en vivero</p>
+    <p class="text-amber-700 text-[11px]">Escríbenos y te avisamos apenas esté disponible.</p>
   </div>
 </div>
 </div>
 </div>
 
-<div class="px-6 pb-6">
-<button id="sm-wa" type="button" class="w-full flex items-center justify-center gap-2 bg-tarro-nativo text-on-primary py-3.5 rounded-xl font-label-caps text-label-caps hover:bg-surface-tint transition-colors shadow-sm">
+<div class="px-5 pb-5 pt-1">
+<button id="sm-wa" type="button" class="w-full flex items-center justify-center gap-2 bg-tarro-nativo text-on-primary py-3 rounded-xl font-label-caps text-label-caps hover:bg-surface-tint transition-colors shadow-sm">
   <span class="material-symbols-outlined text-base">forest</span>Incluir en mi pack
 </button>
-<button id="sm-wa-aviso" type="button" class="hidden w-full flex items-center justify-center gap-2 bg-amber-500 text-white py-3.5 rounded-xl font-label-caps text-label-caps hover:bg-amber-600 transition-colors shadow-sm">
+<button id="sm-wa-aviso" type="button" class="hidden w-full flex items-center justify-center gap-2 bg-amber-500 text-white py-3 rounded-xl font-label-caps text-label-caps hover:bg-amber-600 transition-colors shadow-sm">
   <span class="material-symbols-outlined text-base">notifications_active</span>Avísame cuando esté disponible
 </button>
 </div>
 </div>
 
-<!-- Derecha: Cartografía Botánica de Distribución Natural en Chile -->
-<div class="lg:col-span-5 bg-surface-container-low/50 p-6 flex flex-col justify-between space-y-4">
-<div class="space-y-4">
-<!-- Cabecera limpia y alineada, con espacio libre a la derecha para el botón cerrar -->
-<div class="pr-12 border-b border-tarro-nativo/10 pb-3.5">
-<div class="flex items-center gap-2 mb-1">
-<span id="sm-map-origin" class="inline-flex items-center gap-1 bg-reforestacion-pack/15 text-reforestacion-pack border border-reforestacion-pack/25 px-2.5 py-0.5 rounded-full font-label-caps text-[10px]">Especie Nativa</span>
-<span class="font-label-caps text-[10px] text-on-surface-variant">Chile continental</span>
+<!-- Columna Derecha (6 cols): Mapa de Distribución + Evaluador de Terreno (aprovechando el espacio inferior) -->
+<div class="lg:col-span-6 bg-surface-container-low/50 p-5 flex flex-col justify-between space-y-3">
+<div class="space-y-3">
+<!-- Cabecera alineada con margen para el botón cerrar -->
+<div class="pr-10 flex items-center justify-between gap-2 border-b border-tarro-nativo/10 pb-2">
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<span id="sm-map-origin" class="inline-flex items-center gap-1 bg-reforestacion-pack/15 text-reforestacion-pack border border-reforestacion-pack/25 px-2 py-0.5 rounded-full font-label-caps text-[9px]">Especie Nativa</span>
+<span class="font-label-caps text-[9px] text-on-surface-variant">iNaturalist Chile</span>
 </div>
-<h4 class="font-display text-xl font-bold text-tarro-nativo leading-tight">Distribución Natural</h4>
+<h4 class="font-display text-lg font-bold text-tarro-nativo leading-tight">Distribución Natural en Chile</h4>
+</div>
 </div>
 
 <!-- Barra de gradiente latitudinal Norte -> Sur -->
-<div class="bg-surface rounded-xl px-4 py-3 border border-tarro-nativo/10 shadow-sm">
-<div class="flex items-center justify-between text-[11px] font-medium text-on-surface-variant mb-2">
+<div class="bg-surface rounded-xl px-3.5 py-2 border border-tarro-nativo/10 shadow-2xs">
+<div class="flex items-center justify-between text-[11px] font-medium text-on-surface-variant mb-1">
 <span>Arica (XV)</span>
-<span class="text-tarro-nativo font-bold"><span id="sm-map-reg-count">0</span> de 16 regiones</span>
+<span class="text-tarro-nativo font-bold"><span id="sm-map-reg-count">0</span> de 16 regiones con presencia</span>
 <span>Magallanes (XII)</span>
 </div>
-<div id="modal-map-bar" class="grid gap-1 h-2.5 rounded-full overflow-hidden bg-surface-container-highest p-0.5" style="grid-template-columns: repeat(16, minmax(0, 1fr));"></div>
+<div id="modal-map-bar" class="grid gap-1 h-2 rounded-full overflow-hidden bg-surface-container-highest p-0.5" style="grid-template-columns: repeat(16, minmax(0, 1fr));"></div>
 </div>
 
-<div class="grid grid-cols-12 gap-4 items-stretch">
-<div id="modal-map-svg-wrap" class="col-span-6 atlas-canvas rounded-xl p-2.5 border border-tarro-nativo/15 flex items-center justify-center h-[360px] shadow-inner"></div>
+<!-- Mapa + Rango y Regiones -->
+<div class="grid grid-cols-12 gap-3 items-stretch">
+<div id="modal-map-svg-wrap" class="col-span-5 atlas-canvas rounded-xl p-2 border border-tarro-nativo/15 flex items-center justify-center h-[255px] shadow-inner"></div>
 
-<div class="col-span-6 flex flex-col justify-between space-y-3">
-<div class="space-y-3">
-<div class="bg-surface rounded-xl p-3.5 border border-tarro-nativo/10 shadow-sm">
-<div class="flex items-center gap-1.5 text-reforestacion-pack mb-1">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">explore</span>
-<span class="font-label-caps text-[10px]">Rango geográfico</span>
+<div class="col-span-7 flex flex-col justify-between space-y-2">
+<div class="space-y-2">
+<div class="bg-surface rounded-xl p-2.5 border border-tarro-nativo/10 shadow-2xs">
+<div class="flex items-center gap-1 text-reforestacion-pack mb-0.5">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings:'FILL' 1;">explore</span>
+<span class="font-label-caps text-[9px]">Hábitat natural</span>
 </div>
-<p id="sm-map-range" class="font-display text-sm font-bold text-tarro-nativo leading-snug"></p>
-<p id="sm-map-lat" class="text-xs text-on-surface-variant mt-1 leading-snug"></p>
+<p id="sm-map-range" class="font-display text-xs sm:text-sm font-bold text-tarro-nativo leading-snug"></p>
+<p id="sm-map-lat" class="text-[11px] text-on-surface-variant mt-0.5 leading-snug"></p>
 </div>
 
 <div>
-<span class="font-label-caps text-[10px] text-on-surface-variant block mb-1.5">Regiones con presencia</span>
-<div id="sm-map-regions" class="flex flex-wrap gap-1.5 max-h-[160px] overflow-y-auto pr-1"></div>
+<span class="font-label-caps text-[9px] text-on-surface-variant block mb-1">Regiones nativas</span>
+<div id="sm-map-regions" class="flex flex-wrap gap-1 max-h-[105px] overflow-y-auto pr-1"></div>
 </div>
 </div>
 
-<div class="bg-surface rounded-xl p-3 border border-tarro-nativo/10 shadow-sm space-y-1.5 text-xs text-on-surface-variant">
-<div class="flex items-center gap-2">
-<span class="w-3 h-3 rounded bg-tarro-nativo inline-block shrink-0"></span>
+<div class="bg-surface rounded-xl px-3 py-2 border border-tarro-nativo/10 shadow-2xs flex items-center justify-between gap-2 text-[11px] text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-xs bg-tarro-nativo inline-block shrink-0"></span>
 <span class="font-medium text-tarro-nativo">Núcleo principal</span>
 </div>
-<div class="flex items-center gap-2">
-<span class="w-3 h-3 rounded bg-reforestacion-pack/80 inline-block shrink-0"></span>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-xs bg-reforestacion-pack/80 inline-block shrink-0"></span>
 <span>Rango nativo</span>
 </div>
 </div>
@@ -1014,9 +1048,81 @@
 </div>
 </div>
 
-<div class="pt-3 border-t border-tarro-nativo/10 flex items-center justify-center gap-1.5 text-xs text-on-surface-variant">
-<span class="material-symbols-outlined text-sm text-reforestacion-pack" style="font-variation-settings:'FILL' 1;">verified</span>
-<span>Ejemplares silvestres · Grado de investigación iNaturalist</span>
+<!-- Tarjeta Interactiva de Compatibilidad en tu Terreno (Debajo del mapa, rellenando el espacio blanco) -->
+<div id="sm-manejo-wrap" class="rounded-2xl border border-tarro-nativo/15 bg-surface p-4 space-y-2.5 shadow-xs transition-all">
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <span id="sm-zone-icon-box" class="w-7 h-7 rounded-lg bg-reforestacion-pack/15 text-reforestacion-pack flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1;">location_on</span>
+      </span>
+      <div class="min-w-0">
+        <h5 class="font-display text-sm font-bold text-tarro-nativo leading-tight">¿Cómo se da en tu terreno?</h5>
+        <p id="sm-apt-place" class="text-[11px] text-on-surface-variant leading-tight truncate">Elige tu región y comuna para evaluar</p>
+      </div>
+    </div>
+    <span id="sm-apt-badge" class="hidden shrink-0 px-2.5 py-1 rounded-full font-label-caps text-[10px]"></span>
+  </div>
+
+  <!-- Selectores en fila de 2 columnas limpias -->
+  <div class="grid grid-cols-2 gap-2">
+    <div>
+      <select id="sm-reg-sel" aria-label="Tu Región" class="w-full bg-surface-container-low border border-tarro-nativo/15 rounded-xl px-2.5 py-2 text-xs text-ink font-medium focus:outline-none focus:ring-2 focus:ring-reforestacion-pack">
+        <option value="">1. Elige región…</option>
+        <option value="AP">XV · Arica y Parinacota</option>
+        <option value="TA">I · Tarapacá</option>
+        <option value="AN">II · Antofagasta</option>
+        <option value="AT">III · Atacama</option>
+        <option value="CO">IV · Coquimbo</option>
+        <option value="VA">V · Valparaíso</option>
+        <option value="RM">RM · Metropolitana</option>
+        <option value="OH">VI · O'Higgins</option>
+        <option value="MA">VII · Maule</option>
+        <option value="NU">XVI · Ñuble</option>
+        <option value="BI">VIII · Biobío</option>
+        <option value="AR">IX · La Araucanía</option>
+        <option value="LR">XIV · Los Ríos</option>
+        <option value="LL">X · Los Lagos</option>
+        <option value="AY">XI · Aysén</option>
+        <option value="MG">XII · Magallanes</option>
+      </select>
+    </div>
+    <div>
+      <select id="sm-com-sel" aria-label="Tu Comuna" disabled class="w-full bg-surface-container-low border border-tarro-nativo/15 rounded-xl px-2.5 py-2 text-xs text-ink font-medium focus:outline-none focus:ring-2 focus:ring-reforestacion-pack disabled:opacity-50">
+        <option value="">2. Comuna…</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Mensaje inicial cuando aún no selecciona región -->
+  <div id="sm-manejo-empty" class="bg-surface-container-low/80 rounded-xl p-2.5 text-xs text-on-surface-variant flex items-center gap-2 border border-tarro-nativo/5">
+    <span class="material-symbols-outlined text-base text-reforestacion-pack shrink-0">touch_app</span>
+    <span>Selecciona tu región y comuna arriba para ver qué tan apta es en tu zona y cómo cuidarla.</span>
+  </div>
+
+  <!-- Resultado conciso, visual y fácil de leer -->
+  <div id="sm-manejo-content" class="hidden space-y-2">
+    <!-- 3 Fichas mini con el clima de la zona -->
+    <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+      <div class="bg-surface-container-low rounded-lg px-2.5 py-1.5 border border-tarro-nativo/10">
+        <span class="text-[9px] font-label-caps text-on-surface-variant block">Lluvia anual</span>
+        <span id="sm-clima-pp" class="font-semibold text-tarro-nativo block truncate"></span>
+      </div>
+      <div class="bg-surface-container-low rounded-lg px-2.5 py-1.5 border border-tarro-nativo/10">
+        <span class="text-[9px] font-label-caps text-on-surface-variant block">Clima local</span>
+        <span id="sm-clima-temp" class="font-semibold text-tarro-nativo block truncate"></span>
+      </div>
+      <div class="bg-surface-container-low rounded-lg px-2.5 py-1.5 border border-tarro-nativo/10">
+        <span class="text-[9px] font-label-caps text-on-surface-variant block">Tipo de suelo</span>
+        <span id="sm-clima-suelo" class="font-semibold text-tarro-nativo block truncate"></span>
+      </div>
+    </div>
+
+    <!-- Explicación breve y directa (máximo 2 líneas naturales) -->
+    <div id="sm-justificacion-box" class="rounded-xl p-2.5 text-xs leading-snug border">
+      <p id="sm-just-title" class="font-semibold mb-0.5"></p>
+      <p id="sm-just-text"></p>
+    </div>
+  </div>
 </div>
 </div>
 </div>
@@ -1188,9 +1294,12 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
         { name: 'Maitén', sci: 'Maytenus boaria', price: 4500, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/maiten.jpg', stock: true,
           agua: 'Bajo-medio · muy adaptable', sombra: 'Pleno sol a media sombra',
           dato: 'Árbol siempreverde de ramas péndulas elegantes y rápido desarrollo, ideal para sombra suave en jardines y parcelas.' },
-        { name: 'Roble hualle', sci: 'Nothofagus obliqua', price: 6000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/roble-hualle.jpg', stock: true,
+        { name: 'Roble hualle', sci: 'Nothofagus obliqua', price: 8000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/roble-hualle.jpg', stock: true,
           agua: 'Medio', sombra: 'Heliófita · pleno sol',
           dato: 'Caducifolio noble cuyo follaje se tiñe de tonos dorados y rojizos en otoño antes de renovar su copa en primavera.' },
+        { name: 'Radal', sci: 'Lomatia hirsuta', price: 4500, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/radal.jpg', stock: true, maxStock: 3, badge: '¡Últimas unidades!',
+          agua: 'Medio · adaptable con buen drenaje', sombra: 'Pleno sol a semisombra',
+          dato: 'Árbol siempreverde de hojas grandes, brillantes y aserradas. Muy valorado en restauración, medicina tradicional y jardines por su rusticidad y rápido rebrote. ¡Últimas unidades!' },
         { name: 'Maqui', sci: 'Aristotelia chilensis', price: 5000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/maqui.jpg', stock: true,
           agua: 'Medio', sombra: 'Especie pionera de rápido crecimiento',
           dato: 'Sus bayas poseen una de las mayores concentraciones de antioxidantes del mundo y atraen gran cantidad de aves nativas.' },
@@ -1284,7 +1393,7 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
     /* Mapa de Chile Continental (16 Regiones actuales) + Polígonos de Distribución Natural iNaturalist */
     const CHILE_REGIONS = [{"code": "AP", "num": "XV", "name": "Arica y Parinacota", "y": 24.1, "d": "M31.5,9.0L30.0,9.0L29.0,10.0L28.0,18.5L25.5,21.0L20.0,23.0L20.0,30.5L21.0,31.0L21.0,34.5L22.0,33.5L28.5,33.5L29.0,32.5L35.5,32.5L36.0,31.5L39.5,31.5L39.5,29.0L38.5,28.5L38.5,22.0L37.5,21.5L35.5,16.0L32.5,13.5Z"}, {"code": "TA", "num": "I", "name": "Tarapacá", "y": 49.0, "d": "M46.5,34.0L39.0,33.0L38.5,34.0L32.0,34.0L31.5,35.0L25.0,35.0L24.5,36.0L22.0,36.0L23.0,37.0L23.0,40.5L24.0,41.0L24.0,45.5L25.0,46.0L24.0,47.0L24.0,59.5L25.0,60.0L26.0,65.5L33.5,65.5L34.0,66.5L35.5,66.5L36.0,64.5L37.5,64.5L38.0,63.5L41.5,63.5L42.0,62.5L46.5,61.5L47.5,60.5L46.5,59.5L46.5,58.0L45.5,57.5L45.5,54.0L43.5,53.5L43.5,47.0L42.5,46.5L42.5,45.0L44.5,43.5L43.5,39.0L45.5,37.5Z"}, {"code": "AN", "num": "II", "name": "Antofagasta", "y": 98.3, "d": "M50.5,62.0L49.5,63.0L48.0,63.0L47.5,64.0L45.0,64.0L42.5,66.0L38.0,66.0L38.0,67.5L35.5,70.0L34.0,70.0L31.5,67.0L27.0,68.0L26.0,82.5L25.0,83.0L26.0,91.5L22.0,94.0L22.0,97.5L24.0,98.0L24.0,117.5L25.0,118.0L25.0,120.5L26.0,121.0L26.0,128.5L24.0,130.0L24.0,132.5L23.0,133.0L23.0,134.5L24.0,135.5L25.5,135.5L26.0,134.5L30.5,135.5L33.0,133.5L39.5,133.5L40.0,132.5L44.5,131.5L46.5,126.0L49.5,125.5L50.5,122.0L52.5,120.5L52.5,118.0L50.5,115.5L50.5,113.0L53.0,110.5L54.5,110.5L56.0,108.5L59.5,107.5L61.0,105.5L64.5,104.5L66.5,102.5L66.5,99.0L67.5,98.5L67.5,95.0L68.5,94.5L68.5,88.0L65.0,88.0L64.5,89.0L59.0,89.0L57.5,87.5L57.5,84.0L56.5,83.5L56.5,78.0L55.5,77.5L55.5,76.0L53.5,73.5L53.5,70.0L52.5,69.5L51.5,63.0Z"}, {"code": "AT", "num": "III", "name": "Atacama", "y": 156.9, "d": "M50.5,128.0L49.0,128.0L47.0,130.0L47.0,132.5L43.5,135.0L40.0,135.0L39.5,136.0L33.0,136.0L30.5,138.0L25.0,138.0L25.0,145.5L24.0,146.0L24.0,150.5L23.0,151.0L24.0,161.5L23.0,162.0L23.0,164.5L22.0,165.0L22.0,175.5L21.0,176.0L21.0,178.5L19.0,181.0L19.0,183.5L21.5,183.5L22.5,184.5L23.0,182.5L24.5,182.5L25.0,181.5L28.5,181.5L30.0,185.5L34.5,185.5L35.0,186.5L37.5,186.5L38.5,185.5L38.5,182.0L39.5,181.5L39.5,179.0L40.5,178.5L40.5,170.0L44.5,166.5L45.5,163.0L47.5,161.5L47.5,159.0L48.5,158.5L48.5,156.0L49.5,155.5L49.5,152.0L52.0,149.5L54.5,149.5L55.5,148.5L55.5,147.0L51.5,142.5L51.5,138.0L53.5,137.5L53.5,134.0L52.5,133.5L51.5,129.0Z"}, {"code": "CO", "num": "IV", "name": "Coquimbo", "y": 204.1, "d": "M27.5,184.0L26.0,184.0L25.0,185.0L25.0,187.5L22.0,190.0L22.0,193.5L23.0,194.0L23.0,200.5L19.0,204.0L20.0,205.0L19.0,206.0L20.0,207.0L20.0,213.5L22.0,216.0L22.0,218.5L23.0,219.0L23.0,221.5L24.0,222.0L24.0,225.5L27.0,222.5L33.5,222.5L34.0,223.5L36.5,223.5L34.5,222.5L34.5,220.0L33.5,219.5L33.5,214.0L34.5,213.5L34.5,212.0L36.5,209.5L36.5,206.0L35.5,205.5L35.5,204.0L36.5,203.5L36.5,202.0L39.5,199.5L39.5,198.0L38.5,197.5L38.5,190.0L37.5,189.0L34.0,189.0L33.5,188.0L31.0,188.0L30.0,189.0L27.5,186.5Z"}, {"code": "VA", "num": "V", "name": "Valparaíso", "y": 235.1, "d": "M32.5,225.0L28.0,225.0L26.5,227.0L25.0,227.0L24.0,228.0L25.0,229.0L25.0,231.5L26.0,232.0L26.0,245.5L25.0,246.0L25.0,249.5L26.0,250.0L27.0,253.5L28.5,244.0L31.0,240.5L32.5,240.5L33.0,239.5L38.5,239.5L39.0,240.5L41.5,240.5L42.5,239.5L42.5,236.0L41.5,235.5L41.5,234.0L38.5,231.5L37.5,228.0L36.5,227.0L35.0,227.0L34.5,226.0L33.0,226.0Z"}, {"code": "RM", "num": "RM", "name": "Metropolitana", "y": 250.2, "d": "M32.0,243.0L31.0,249.5L30.0,250.0L30.0,253.5L29.0,254.0L28.0,257.5L29.5,257.5L31.0,259.5L33.5,259.5L36.0,255.5L45.5,255.5L46.0,256.5L48.5,256.5L47.5,255.5L46.5,249.0L45.5,248.5L45.5,245.0L43.5,243.0L41.0,243.0L40.5,244.0L39.5,243.0L38.0,243.0L37.5,242.0L34.0,242.0L33.5,243.0Z"}, {"code": "OH", "num": "VI", "name": "O'Higgins", "y": 263.4, "d": "M45.5,259.0L44.0,259.0L43.5,258.0L37.0,258.0L37.0,260.5L34.0,261.0L33.5,262.0L30.0,262.0L27.5,259.0L24.0,259.0L24.0,267.5L27.5,267.5L28.0,268.5L40.5,268.5L41.5,267.5L42.5,268.5L43.5,267.5L43.5,264.0L45.5,261.5Z"}, {"code": "MA", "num": "VII", "name": "Maule", "y": 280.1, "d": "M23.0,270.0L23.0,274.5L22.0,275.0L22.0,277.5L21.0,278.0L21.0,283.5L19.0,285.0L19.0,286.5L20.0,287.5L22.5,287.5L23.0,288.5L24.0,286.5L26.5,286.5L32.0,290.5L35.5,290.5L36.0,289.5L42.5,290.5L42.5,288.0L45.5,285.5L44.5,281.0L43.5,280.5L43.5,277.0L41.5,274.5L41.5,273.0L43.5,271.5L43.5,270.0L42.5,271.0L27.0,271.0L26.5,270.0Z"}, {"code": "NU", "num": "XVI", "name": "Ñuble", "y": 297.5, "d": "M19.0,290.0L19.0,294.5L18.0,295.0L18.0,301.5L17.0,302.5L22.5,302.5L23.0,303.5L28.5,303.5L29.0,304.5L34.5,304.5L35.0,305.5L38.5,305.5L37.5,297.0L38.5,296.5L38.5,295.0L39.5,294.0L37.5,292.0L36.5,293.0L31.0,293.0L25.5,289.0L24.5,291.0L21.0,291.0L20.5,290.0Z"}, {"code": "BI", "num": "VIII", "name": "Biobío", "y": 312.0, "d": "M12.0,310.0L12.0,312.5L13.0,313.0L13.0,317.5L16.0,321.0L16.0,326.5L17.5,326.5L18.5,325.5L18.5,323.0L17.5,322.5L17.5,321.0L18.5,320.5L18.5,318.0L17.5,317.5L17.5,313.0L19.0,311.5L22.5,311.5L28.0,316.5L30.5,316.5L31.0,317.5L35.5,317.5L37.0,319.5L38.5,319.5L39.5,318.5L39.5,317.0L40.5,316.5L38.5,307.0L33.0,307.0L32.5,306.0L27.0,306.0L26.5,305.0L20.0,305.0L19.5,304.0L16.0,304.0L17.0,305.0L16.0,309.5Z"}, {"code": "AR", "num": "IX", "name": "La Araucanía", "y": 328.8, "d": "M20.0,314.0L20.0,316.5L22.0,318.0L22.0,319.5L21.0,320.0L21.0,325.5L20.0,326.0L20.0,327.5L17.0,330.0L17.0,331.5L21.0,336.0L21.0,338.5L22.0,337.5L23.5,337.5L24.0,338.5L26.0,339.0L26.0,340.5L27.5,340.5L28.0,339.5L29.0,340.5L33.5,340.5L34.0,339.5L37.5,339.5L38.0,340.5L39.5,340.5L40.5,339.5L40.5,330.0L45.5,325.5L44.5,324.5L44.5,323.0L42.5,321.5L42.5,318.0L40.5,322.0L37.0,323.0L34.5,320.0L30.0,320.0L29.5,319.0L24.0,317.0L22.5,315.0L21.0,315.0Z"}, {"code": "LR", "num": "XIV", "name": "Los Ríos", "y": 350.5, "d": "M23.0,341.0L22.0,342.0L22.0,347.5L19.0,350.0L19.0,356.5L20.5,356.5L21.0,357.5L27.5,357.5L28.0,358.5L34.5,358.5L35.0,359.5L39.5,359.5L39.5,350.0L38.5,349.5L39.5,345.0L38.5,344.5L38.5,343.0L37.5,342.0L34.0,342.0L33.5,343.0L24.0,343.0Z"}, {"code": "LL", "num": "X", "name": "Los Lagos", "y": 379.1, "d": "M20.0,379.0L20.0,391.5L21.0,392.0L21.0,399.5L22.0,400.5L23.5,400.5L24.0,401.5L26.5,401.5L27.5,400.5L27.5,398.0L26.5,397.0L28.5,395.5L26.5,393.5L26.5,392.0L24.5,391.5L24.5,387.0L26.5,385.5L26.5,382.0L25.5,381.5L25.5,380.0L24.5,379.0L23.5,380.0L22.5,379.0Z M19.0,359.0L19.0,365.5L20.0,366.0L20.0,369.5L21.0,370.0L21.0,371.5L24.0,374.0L24.0,375.5L28.5,374.5L28.5,372.0L30.0,370.5L34.5,371.5L37.0,367.5L39.0,369.0L38.0,373.5L37.0,374.5L39.0,375.0L38.0,379.5L39.0,380.0L39.0,384.5L40.0,385.0L40.0,386.5L36.0,387.0L37.0,388.0L37.0,390.5L38.0,391.0L38.0,394.5L37.0,395.0L36.0,399.5L40.0,402.5L42.0,400.5L43.5,400.5L45.0,402.5L47.5,402.5L46.5,401.5L46.5,397.0L47.5,396.5L47.5,395.0L46.5,394.0L43.5,393.5L43.5,389.0L42.5,388.5L42.5,379.0L43.5,378.5L44.5,374.0L40.5,368.5L40.5,362.0L39.0,362.0L38.5,361.0L32.0,361.0L31.5,360.0L25.0,360.0L24.5,359.0Z"}, {"code": "AY", "num": "XI", "name": "Aysén", "y": 444.9, "d": "M35.0,473.0L35.0,477.5L36.5,477.5L37.5,478.5L37.5,477.0L36.5,476.5L36.5,475.0Z M27.0,472.0L28.0,475.5L29.0,476.5L30.5,476.5L31.0,477.5L32.5,477.5L30.5,475.0L29.0,475.0L28.5,473.0Z M40.5,415.0L38.0,415.0L36.0,417.0L36.0,420.5L37.0,421.5L38.5,421.5L40.5,419.5Z M38.0,404.0L38.0,408.5L37.0,409.0L37.0,410.5L38.5,410.5L41.0,412.5L42.0,411.5L43.5,411.5L45.0,413.0L44.0,414.0L44.0,417.5L45.0,418.0L45.0,419.5L40.5,424.0L39.0,424.0L38.0,425.0L40.0,426.5L43.0,427.0L43.0,429.5L41.0,430.0L42.0,431.0L42.0,432.5L40.0,434.0L41.0,438.5L40.0,439.0L39.0,446.5L37.5,448.0L36.0,448.0L35.5,445.0L32.0,445.0L31.5,442.0L30.5,441.0L26.0,440.0L24.0,441.5L27.0,442.0L27.0,445.5L23.0,448.0L23.0,450.5L24.5,450.5L25.0,449.5L26.5,449.5L28.0,451.5L29.5,451.5L30.0,450.5L33.5,450.5L38.0,454.0L37.0,455.0L38.0,456.5L35.0,460.0L38.0,463.0L37.0,464.5L39.5,464.5L40.0,463.5L44.5,463.5L47.0,466.0L47.0,468.5L45.5,470.0L40.0,470.0L40.0,471.5L41.0,472.5L44.0,473.0L44.0,475.5L42.0,476.0L41.0,477.0L41.0,478.5L42.0,479.5L43.5,479.5L44.0,480.5L49.5,481.5L51.0,483.5L52.5,483.5L55.5,480.5L55.5,477.0L56.5,476.5L56.5,466.0L54.5,464.5L53.5,461.0L54.5,460.5L54.5,456.0L57.5,453.5L56.5,452.5L56.5,445.0L58.5,443.5L58.5,442.0L57.5,441.5L57.5,440.0L55.5,437.5L55.5,435.0L56.5,434.5L56.5,433.0L55.5,432.5L55.5,426.0L56.5,425.5L57.5,422.0L56.5,421.0L52.0,421.0L51.5,420.0L50.0,420.0L48.5,418.5L48.5,417.0L52.0,414.5L57.5,413.5L57.5,412.0L52.0,412.0L50.5,410.5L50.5,409.0L46.5,406.5L46.5,405.0L44.0,405.0L43.5,404.0L39.0,405.0Z"}, {"code": "MG", "num": "XII", "name": "Magallanes", "y": 526.8, "d": "M112.5,562.0L111.0,562.0L110.0,563.0L107.0,560.0L106.5,561.0L102.0,562.0L100.0,563.5L104.5,565.5L105.0,562.5L109.5,562.5L110.0,564.5L112.5,564.5Z M83.0,550.0L83.0,551.5L84.0,552.5L86.5,552.5L86.5,550.0L85.5,551.0L84.5,550.0Z M78.0,549.0L77.0,550.5L80.5,552.5L80.5,550.0L79.5,549.0Z M63.0,546.0L64.0,547.0L64.0,548.5L67.0,551.5L75.5,551.5L75.5,547.0L73.0,547.0L72.5,546.0L71.0,547.0L68.5,545.0L67.0,545.0L66.5,546.0Z M90.0,542.0L89.0,547.5L90.5,548.5L91.5,547.5L91.5,546.0L90.5,545.5Z M53.0,539.0L53.0,540.5L54.0,541.5L56.5,541.5L57.0,542.5L62.5,542.5L63.0,543.5L64.5,542.5L61.0,542.0L60.5,541.0L55.0,541.0Z M78.5,531.0L73.0,532.0L72.5,535.0L68.0,535.0L68.0,538.5L70.0,540.5L67.0,541.5L70.5,543.5L70.5,540.0L73.0,537.5L75.5,537.5L75.5,536.0L77.5,534.5Z M104.5,526.0L98.0,527.0L96.0,525.0L96.0,529.5L92.0,530.0L93.0,531.0L93.0,532.5L91.0,533.0L91.0,538.5L95.5,538.5L97.0,536.5L99.5,536.5L101.0,538.0L97.5,542.0L96.0,542.0L95.0,543.0L95.0,546.5L99.0,549.5L103.5,550.5L104.0,554.5L103.0,555.0L101.5,553.5L101.5,552.0L97.0,552.0L97.0,553.5L94.0,554.0L93.5,556.0L91.0,556.0L90.5,555.0L89.5,556.0L85.0,556.0L83.5,558.0L82.0,558.5L87.5,557.5L88.0,558.5L95.5,559.5L98.0,557.5L103.5,557.5L104.0,558.5L107.5,558.5L108.0,557.5L109.5,557.5L109.5,556.0L108.5,555.5L108.5,550.0L107.5,549.5L107.5,545.0L106.5,544.5L106.5,539.0L105.5,538.5L105.5,533.0L104.5,532.5Z M43.0,509.0L42.0,510.0L43.0,511.0L43.0,512.5L45.5,512.5L46.5,513.5L45.5,510.0L44.0,510.0Z M40.0,481.0L41.0,482.0L41.0,483.5L43.0,485.0L42.0,486.0L43.0,487.0L43.0,488.5L44.5,488.5L45.0,484.5L47.0,485.0L47.0,489.5L48.0,490.0L48.0,491.5L49.0,492.0L49.0,493.5L50.0,494.5L48.0,495.0L46.5,493.5L46.5,492.0L45.0,492.0L45.0,498.5L43.0,500.0L43.0,501.5L48.5,503.5L51.0,500.5L52.0,501.0L52.0,504.5L50.0,505.0L50.0,506.5L51.5,506.5L52.5,505.5L53.0,509.5L50.0,511.5L51.0,512.5L52.0,511.5L54.0,512.0L54.0,513.5L56.0,516.0L56.0,518.5L55.0,519.0L54.0,518.0L54.0,519.5L55.5,519.5L59.0,523.0L59.0,524.5L59.5,522.0L58.5,521.0L60.0,519.5L61.0,520.0L61.0,521.5L63.0,519.5L64.5,519.5L63.5,518.0L60.5,517.5L62.0,515.5L65.5,516.5L68.0,519.5L71.0,520.0L71.0,521.5L69.0,522.0L70.0,527.5L69.0,528.0L68.5,530.0L67.5,529.5L67.5,526.0L66.5,525.5L66.5,524.0L65.5,528.0L63.5,526.0L62.5,528.0L60.0,528.0L61.0,529.0L60.0,530.5L62.0,531.0L61.0,532.0L61.0,534.5L65.0,535.0L65.0,536.5L63.0,538.5L66.5,538.5L66.5,534.0L69.0,530.5L70.5,530.5L71.0,529.5L72.5,530.5L73.0,529.5L75.5,529.5L76.0,528.5L80.5,529.5L81.0,531.5L82.5,531.5L84.0,533.5L83.0,534.0L83.0,535.5L80.0,538.0L80.0,541.5L78.0,542.0L75.5,540.0L73.0,541.5L74.0,542.0L74.0,543.5L75.5,543.5L76.0,544.5L77.5,544.5L80.0,546.5L85.5,546.5L86.5,545.5L86.5,542.0L85.5,541.5L85.5,533.0L84.5,532.5L84.5,530.0L88.5,528.5L90.0,526.5L93.5,525.5L96.0,520.5L97.5,520.5L98.0,519.5L101.5,519.5L102.0,520.5L104.5,520.0L103.0,520.0L102.5,519.0L93.0,519.0L92.5,518.0L90.0,518.0L89.5,519.0L81.0,520.0L80.5,521.0L78.0,521.0L77.5,522.0L73.0,522.0L70.5,519.0L69.0,519.0L68.5,517.0L67.5,516.5L67.5,509.0L66.5,508.5L66.5,505.0L65.5,504.5L65.5,503.0L63.0,503.0L59.5,507.0L57.0,507.0L55.5,505.5L55.5,504.0L53.5,501.5L53.5,499.0L52.5,498.5L52.5,494.0L51.5,493.5L51.5,487.0L52.5,486.0L51.0,486.0L48.5,484.0L46.0,484.0L45.5,483.0Z M35.0,481.0L35.0,483.5L37.0,485.0L37.0,489.5L32.0,490.5L34.0,492.5L36.0,493.0L36.0,496.5L37.5,495.5L37.5,494.0L36.5,493.5L36.5,492.0L37.5,491.5L39.0,493.0L40.0,498.5L41.5,498.5L42.5,494.0L41.5,493.5L41.5,491.0L40.5,490.5L40.5,486.0L38.5,484.5L38.5,481.0Z"}];
 
-    const SPECIES_DIST = {"Palma chilena": {"origin": "Endémica de Chile", "shortRange": "IV a VII Región", "range": "Coquimbo a Maule", "lat": "31°S – 35°S · Cordillera de la Costa y valles", "regions": ["CO", "VA", "RM", "OH", "MA"], "core": ["VA", "OH"], "taxonId": 135733, "poly": "M18.8,212L19.8,215L20.8,218L21.8,221L22.8,224L23.8,227L23.8,230L24.8,233L24.8,236L24.8,239L24.8,242L24.8,245L23.8,248L24.8,251L27.8,254L26.8,257L22.8,260L22.8,263L22.8,266L21.8,272L20.8,275L34.8,275L35.2,272L36.2,266L36.8,263L37.4,260L32.7,257L40.6,254L38.8,251L37.8,248L38.2,245L33.6,242L36.5,239L36.5,236L35.3,233L33.7,230L32.6,227L26.4,224L30.6,221L29.6,218L29.2,215L29.3,212Z", "corePoly": "M23.4,228L24.4,231L25.6,234L25.6,237L25.6,240L25.7,243L24.8,246L35.8,246L35.4,243L34.4,240L34.9,237L34.4,234L32.4,231L31.4,228Z M27.7,257L25.9,260L25.8,263L25.7,266L35.1,266L35.6,263L36.1,260L32.3,257Z", "pts": [[23.3, 217], [26.0, 225], [31.0, 232], [28.4, 240], [30.9, 248], [36.5, 256], [28.0, 263], [29.6, 271]]}, "Araucaria": {"origin": "Nativa · Monumento Natural", "shortRange": "VIII a XIV Región", "range": "Biobío a Los Ríos", "lat": "37°S – 40°S · Andes y Cordillera de Nahuelbuta", "regions": ["BI", "AR", "LR"], "core": ["AR", "BI"], "taxonId": 64538, "poly": "M10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L26.9,330L29.9,327L27.8,324L27.1,321L25.8,318L24.5,315L23.5,312Z M26.2,307L24.8,310L25.3,313L25.8,316L27.8,319L28.8,322L29.9,325L29.8,328L27.8,331L28.7,334L29.7,337L31.6,340L29.1,343L29.6,346L40.2,346L39.2,343L40.2,340L41.2,337L41.2,334L41.2,331L43.2,328L46.2,325L44.2,322L43.2,319L41.2,316L40.2,313L40.2,310L39.2,307Z", "corePoly": "M13.2,315L14.2,318L16.1,321L16.2,324L25.6,324L25.0,321L23.6,318L22.3,315Z M28.5,316L30.5,319L31.5,322L32.8,325L32.1,328L30.1,331L30.8,334L31.6,337L32.9,340L40.2,340L41.2,337L41.2,334L41.2,331L43.2,328L46.2,325L44.2,322L43.2,319L41.2,316Z", "pts": [[16.1, 317], [20.7, 321], [22.9, 325], [30.7, 313], [35.3, 318], [39.6, 324], [34.2, 329], [35.7, 335], [37.3, 340]]}, "Avellano chileno": {"origin": "Nativa de Bosques Templados", "shortRange": "VII a X Región", "range": "Maule a Los Lagos", "lat": "35°S – 44°S · Bosque templado húmedo", "regions": ["MA", "NU", "BI", "AR", "LR", "LL"], "core": ["AR", "LR", "LL"], "taxonId": 320055, "poly": "M21.8,272L20.8,275L19.8,278L19.8,281L18.8,284L18.8,287L17.8,290L17.8,293L16.8,296L16.8,299L15.8,302L15.8,305L14.8,308L10.8,311L11.8,314L11.8,317L13.8,320L14.8,323L14.8,326L16.8,329L16.8,332L18.8,335L19.8,338L21.8,341L20.8,344L20.8,347L17.8,350L17.8,353L17.8,356L17.8,359L17.8,362L17.8,365L18.8,368L19.8,371L22.8,374L37.8,377L18.8,380L18.8,383L18.8,386L18.8,389L19.8,392L19.8,395L19.8,398L22.8,401L36.8,404L36.8,407L35.8,410L50.6,410L47.8,407L44.0,404L46.1,401L46.0,398L46.9,395L43.1,392L43.0,389L42.1,386L42.1,383L42.1,380L44.0,377L44.2,374L42.2,371L40.2,368L40.2,365L40.2,362L39.2,359L39.2,356L39.2,353L39.2,350L38.4,347L38.4,344L26.1,341L40.2,338L40.2,335L40.1,332L41.0,329L43.8,326L43.8,323L41.9,320L38.9,317L39.9,314L38.9,311L38.1,308L38.2,305L38.2,302L37.2,299L38.2,296L38.2,293L42.0,290L43.0,287L45.0,284L44.0,281L43.1,278L42.2,275L42.2,272Z", "corePoly": "M17.5,305L16.6,308L13.0,311L14.0,314L13.9,317L16.0,320L17.0,323L17.0,326L18.6,329L18.6,332L20.4,335L21.3,338L22.0,341L22.1,344L22.1,347L19.4,350L19.4,353L19.4,356L19.4,359L19.5,362L19.5,365L20.4,368L21.5,371L24.4,374L38.1,377L20.6,380L20.6,383L20.6,386L20.6,389L21.6,392L21.9,395L45.1,395L41.6,392L41.4,389L40.6,386L40.6,383L40.6,380L43.7,377L42.8,374L40.7,371L38.8,368L38.7,365L38.7,362L37.8,359L37.8,356L37.8,353L37.8,350L37.3,347L37.3,344L26.0,341L38.9,338L38.8,335L38.6,332L39.4,329L41.8,326L41.8,323L40.0,320L37.1,317L38.0,314L37.0,311L36.6,308L36.7,305Z", "pts": [[25.0, 278], [28.2, 290], [30.1, 302], [19.6, 314], [29.1, 326], [34.1, 338], [25.2, 351], [30.2, 363], [39.1, 375], [28.3, 387], [36.0, 399]]}, "Coihue": {"origin": "Nativa de Bosques Australes", "shortRange": "VI a XI Región", "range": "O'Higgins a Aysén", "lat": "34°S – 47°S · Precordillera y bosques húmedos", "regions": ["OH", "MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["AR", "LR", "LL", "AY"], "taxonId": 125824, "poly": "M31.6,260L31.2,263L30.8,266L29.8,272L29.2,275L29.0,278L29.5,281L29.3,284L28.5,287L27.5,290L25.8,293L25.2,296L24.8,299L24.6,302L39.2,302L38.2,299L39.2,296L39.2,293L43.2,290L44.2,287L46.2,284L45.2,281L44.2,278L43.2,275L43.2,272L44.2,266L45.2,263L46.2,260Z M16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L36.8,408L37.8,411L42.8,414L34.8,417L34.8,420L39.8,423L38.8,426L41.8,429L40.8,432L38.8,435L39.8,438L22.8,441L25.8,444L22.8,447L21.8,450L35.8,453L36.8,456L34.8,459L35.8,462L44.8,465L45.8,468L57.2,468L56.2,465L54.2,462L55.2,459L55.2,456L58.2,453L57.2,450L57.2,447L58.2,444L58.2,441L57.2,438L56.2,435L56.2,432L56.2,429L56.2,426L58.2,423L52.2,420L49.2,417L55.2,414L52.2,411L50.2,408L47.2,405L48.2,402L47.2,399L48.2,396L44.2,393L44.2,390L43.2,387L43.2,384L43.2,381L44.2,378L45.2,375L44.2,372L42.2,369L41.2,366L41.2,363L32.2,360L40.2,357L40.2,354L40.2,351L39.2,348L40.2,345L38.2,342L41.2,339L41.2,336L41.2,333L41.2,330L44.2,327L45.2,324L43.2,321L43.2,318L41.2,315L40.2,312L39.2,309L33.2,306L39.2,303L38.2,300Z", "corePoly": "M15.0,315L16.2,318L17.9,321L18.2,324L21.6,327L18.6,330L20.3,333L22.1,336L26.5,339L22.6,342L22.8,345L21.8,348L20.2,351L20.2,354L22.0,357L19.2,360L20.3,363L21.2,366L21.3,369L23.3,372L25.2,375L37.4,378L21.4,381L21.4,384L21.4,387L21.6,390L22.4,393L22.9,396L22.8,399L39.6,402L37.8,405L38.1,408L39.2,411L44.0,414L36.2,417L36.6,420L41.7,423L40.6,426L43.2,429L42.4,432L40.6,435L41.6,438L26.8,441L29.4,444L55.8,444L55.6,441L56.0,438L55.0,435L55.2,432L55.2,429L55.0,426L56.9,423L51.0,420L48.2,417L54.4,414L51.2,411L49.3,408L46.6,405L47.6,402L45.2,399L46.1,396L42.4,393L42.4,390L41.4,387L41.4,384L41.4,381L43.8,378L43.6,375L42.5,372L40.5,369L39.6,366L39.5,363L31.2,360L38.8,357L38.6,354L38.6,351L37.8,348L38.8,345L37.0,342L40.1,339L39.7,336L39.5,333L39.4,330L42.4,327L43.0,324L41.1,321L41.0,318L39.0,315Z", "pts": [[34.5, 267], [36.2, 282], [32.7, 297], [20.4, 307], [27.6, 322], [33.5, 337], [24.4, 352], [30.0, 367], [36.0, 382], [29.4, 397], [50.1, 412], [52.5, 427], [39.5, 442], [47.8, 457]]}, "Arrayán": {"origin": "Nativa de Bosques Húmedos", "shortRange": "V a XI Región", "range": "Valparaíso a Aysén", "lat": "33°S – 45°S · Quebradas y bordes de agua", "regions": ["VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["AR", "LR", "LL"], "taxonId": 83063, "poly": "M24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L22.8,259L22.8,262L22.8,265L26.8,268L21.8,271L37.2,271L38.3,268L37.6,265L38.2,262L38.9,259L42.2,256L41.2,253L40.2,250L39.2,247L38.9,244L29.8,241L37.6,238L37.0,235L35.7,232Z M21.8,270L21.8,273L20.8,276L19.8,279L19.8,282L17.8,285L21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L36.8,408L37.8,411L42.8,414L34.8,417L34.8,420L39.8,423L38.8,426L41.8,429L40.8,432L38.8,435L39.8,438L22.8,441L25.8,444L22.8,447L21.8,450L35.8,453L56.6,453L54.6,450L54.6,447L55.8,444L55.6,441L56.0,438L55.0,435L55.2,432L55.2,429L55.0,426L56.9,423L51.0,420L48.2,417L54.4,414L51.2,411L49.3,408L46.6,405L47.6,402L45.2,399L46.1,396L42.4,393L42.4,390L41.4,387L41.4,384L41.4,381L43.8,378L43.6,375L42.5,372L40.5,369L39.6,366L39.5,363L31.2,360L38.8,357L38.6,354L38.6,351L37.8,348L38.8,345L37.0,342L40.1,339L39.7,336L39.5,333L39.4,330L42.4,327L43.0,324L41.1,321L41.0,318L39.0,315L38.0,312L37.4,309L32.0,306L38.0,303L36.7,300L36.7,297L38.6,294L28.5,291L41.7,288L44.1,285L43.4,282L42.4,279L41.6,276L40.8,273L42.6,270Z", "corePoly": "M12.2,310L13.1,313L13.2,316L15.2,319L16.2,322L16.2,325L18.9,328L16.9,331L18.9,334L20.8,337L25.4,340L21.6,343L21.7,346L19.7,349L18.8,352L18.8,355L27.4,358L18.8,361L18.9,364L19.8,367L20.8,370L22.8,373L38.0,376L19.9,379L19.9,382L19.9,385L19.9,388L19.9,391L21.1,394L21.1,397L22.0,400L43.6,400L43.5,397L43.5,394L40.8,391L39.9,388L39.9,385L39.9,382L39.9,379L43.6,376L41.2,373L39.2,370L38.2,367L38.0,364L36.4,361L38.6,358L37.2,355L37.2,352L36.5,349L37.7,346L36.8,343L38.2,340L38.4,337L38.0,334L37.8,331L39.8,328L41.9,325L40.2,322L39.2,319L37.2,316L36.3,313L36.2,310Z", "pts": [[28.4, 238], [35.7, 255], [34.3, 272], [28.7, 289], [23.6, 306], [34.5, 323], [29.7, 340], [30.1, 357], [38.5, 374], [28.0, 391], [44.3, 408], [41.5, 425], [39.8, 442]]}, "Roble hualle": {"origin": "Nativa de Chile y Argentina", "shortRange": "V a X Región", "range": "Valparaíso a Los Lagos", "lat": "33°S – 41°S · Valle central y montaña", "regions": ["VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL"], "core": ["MA", "NU", "BI", "AR", "LR"], "taxonId": 209062, "poly": "M27.1,232L27.5,235L27.7,238L25.5,241L28.0,244L27.4,247L28.4,250L29.4,253L30.4,256L26.6,259L41.0,259L44.2,256L43.2,253L42.2,250L41.2,247L40.7,244L30.2,241L39.2,238L38.5,235L37.0,232Z M29.4,258L23.9,261L23.8,264L23.8,267L22.8,270L22.7,273L21.8,276L20.9,279L20.9,282L19.1,285L22.8,288L18.2,291L18.8,294L17.8,297L17.8,300L22.6,303L16.6,306L15.9,309L12.2,312L13.2,315L14.2,318L16.1,321L16.2,324L19.9,327L16.9,330L18.9,333L20.8,336L25.5,339L21.6,342L21.7,345L20.7,348L18.8,351L18.8,354L20.7,357L18.4,360L18.9,363L19.8,366L19.9,369L21.9,372L23.8,375L37.0,378L19.9,381L19.9,384L19.9,387L19.9,390L20.9,393L42.4,393L42.4,390L41.4,387L41.4,384L41.4,381L43.8,378L43.6,375L42.5,372L40.5,369L39.6,366L39.5,363L31.2,360L38.8,357L38.6,354L38.6,351L37.8,348L38.8,345L37.0,342L40.1,339L39.7,336L39.5,333L39.4,330L42.4,327L43.0,324L41.1,321L41.0,318L39.0,315L38.0,312L37.4,309L32.0,306L38.0,303L36.7,300L36.7,297L38.6,294L28.5,291L41.7,288L44.1,285L43.4,282L42.4,279L41.6,276L40.8,273L42.6,270L42.7,267L42.7,264L44.5,261L43.2,258Z", "corePoly": "M23.8,275L23.1,278L23.2,281L22.6,284L22.2,287L21.2,290L20.7,293L19.8,296L19.7,299L18.9,302L18.9,305L18.1,308L14.9,311L15.9,314L15.7,317L17.9,320L19.0,323L19.0,326L20.2,329L20.1,332L21.8,335L22.7,338L22.1,341L23.2,344L23.2,347L20.8,350L20.8,353L20.8,356L20.8,359L20.9,362L20.9,365L37.4,365L37.4,362L36.6,359L36.6,356L36.6,353L36.6,350L36.3,347L36.3,344L25.8,341L37.8,338L37.6,335L37.2,332L38.1,329L40.2,326L40.2,323L38.3,320L35.5,317L36.3,314L35.3,311L35.2,308L35.4,305L35.4,302L34.8,299L35.6,296L35.8,293L39.1,290L40.1,287L41.7,284L41.1,281L40.2,278L39.6,275Z", "pts": [[29.5, 239], [35.5, 252], [36.1, 266], [27.2, 279], [28.3, 293], [27.4, 306], [24.3, 320], [30.6, 333], [34.1, 347], [23.9, 360], [36.2, 374], [25.7, 387]]}, "Peumo": {"origin": "Endémica de Chile", "shortRange": "IV a IX Región", "range": "Coquimbo a La Araucanía", "lat": "30°S – 39°S · Bosque esclerófilo y quebradas", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR"], "core": ["VA", "RM", "OH", "MA"], "taxonId": 125826, "poly": "M19.8,202L18.8,205L18.8,208L18.8,211L19.8,214L20.8,217L21.8,220L22.8,223L25.8,226L23.8,229L24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L22.8,259L22.8,262L22.8,265L26.8,268L21.8,271L21.8,274L20.8,277L19.8,280L19.8,283L17.8,286L23.8,289L17.8,292L16.8,295L16.8,298L16.8,301L14.8,304L14.8,307L10.8,310L11.8,313L11.8,316L13.8,319L14.8,322L14.8,325L17.8,328L15.8,331L17.8,334L19.8,337L37.8,337L37.4,334L37.1,331L39.1,328L41.0,325L39.3,322L38.3,319L36.3,316L35.5,313L35.3,310L35.2,307L35.2,304L34.8,301L34.8,298L35.6,295L35.0,292L40.1,289L40.7,286L41.1,283L40.2,280L40.4,277L39.0,274L40.6,271L40.7,268L40.8,265L41.6,262L42.4,259L45.6,256L44.6,253L43.6,250L42.6,247L42.0,244L30.5,241L40.3,238L39.5,235L37.9,232L36.0,229L33.9,226L35.0,223L33.2,220L32.2,217L32.0,214L33.5,211L34.3,208L33.5,205L34.5,202Z", "corePoly": "M26.2,226L24.4,229L25.4,232L25.6,235L25.6,238L25.0,241L25.7,244L24.8,247L25.8,250L26.8,253L27.8,256L23.9,259L23.8,262L23.8,265L27.5,268L22.8,271L22.7,274L21.9,277L20.9,280L20.9,283L19.1,286L24.7,289L18.7,292L17.8,295L17.8,298L32.9,298L33.6,295L33.2,292L38.4,289L38.2,286L38.8,283L38.0,280L38.3,277L37.2,274L38.6,271L39.3,268L38.9,265L39.6,262L40.3,259L43.6,256L42.6,253L41.6,250L40.6,247L40.2,244L30.1,241L38.7,238L38.0,235L36.6,232L34.8,229L33.2,226Z", "pts": [[22.2, 208], [26.8, 220], [33.8, 233], [29.8, 245], [30.5, 257], [35.3, 270], [27.1, 282], [28.4, 294], [27.2, 306], [23.8, 319], [29.2, 331]]}, "Murta": {"origin": "Nativa del Sur de Chile", "shortRange": "VII a XI Región", "range": "Maule a Aysén", "lat": "35°S – 45°S · Cordillera de la Costa y valles", "regions": ["MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["BI", "AR", "LR", "LL"], "taxonId": 125823, "poly": "M20.8,276L19.8,279L19.8,282L17.8,285L21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L36.8,408L37.8,411L42.8,414L34.8,417L34.8,420L39.8,423L38.8,426L41.8,429L40.8,432L38.8,435L52.9,435L53.3,432L53.6,429L52.9,426L54.7,423L48.9,420L46.6,417L53.0,414L49.6,411L47.8,408L45.4,405L46.7,402L41.7,399L42.5,396L39.4,393L39.1,390L38.4,387L38.4,384L38.4,381L43.1,378L40.8,375L39.6,372L37.6,369L36.8,366L36.6,363L29.6,360L36.2,357L35.8,354L35.8,351L35.5,348L36.5,345L34.9,342L38.1,339L37.0,336L36.6,333L36.1,330L39.1,327L39.0,324L37.5,321L37.0,318L35.3,315L34.3,312L34.4,309L29.9,306L35.9,303L34.0,300L34.0,297L35.8,294L27.2,291L39.0,288L40.5,285L40.1,282L39.4,279L38.8,276Z", "corePoly": "M14.8,308L10.8,311L11.8,314L11.8,317L13.8,320L14.8,323L14.8,326L16.8,329L16.8,332L18.8,335L19.8,338L21.8,341L20.8,344L20.8,347L17.8,350L17.8,353L17.8,356L17.8,359L17.8,362L17.8,365L18.8,368L19.8,371L22.8,374L37.8,377L18.8,380L18.8,383L18.8,386L18.8,389L19.8,392L19.8,395L19.8,398L22.8,401L40.2,401L39.2,398L39.9,395L37.2,392L36.8,389L36.2,386L36.2,383L36.2,380L42.9,377L38.8,374L36.5,371L34.8,368L34.5,365L34.5,362L33.8,359L33.8,356L33.8,353L33.8,350L34.1,347L34.1,344L25.6,341L35.1,338L34.8,335L34.2,332L34.8,329L36.2,326L36.2,323L34.6,320L31.9,317L32.6,314L31.6,311L32.2,308Z", "pts": [[23.3, 283], [23.6, 297], [25.1, 311], [20.4, 326], [30.5, 340], [29.8, 354], [24.3, 368], [28.9, 382], [36.0, 397], [42.3, 411], [46.4, 425]]}, "Belloto del Norte": {"origin": "Endémica · Monumento Natural", "shortRange": "IV a VI Región", "range": "Coquimbo a O'Higgins", "lat": "31°S – 34°S · Quebradas húmedas costeras", "regions": ["CO", "VA", "RM", "OH"], "core": ["VA", "RM"], "taxonId": 715315, "poly": "M20.8,218L21.8,221L22.8,224L23.8,227L23.8,230L24.8,233L24.8,236L24.8,239L24.8,242L24.8,245L23.8,248L24.8,251L27.8,254L26.8,257L22.8,260L22.8,263L22.8,266L35.1,266L35.6,263L36.1,260L32.3,257L39.6,254L37.6,251L36.6,248L37.1,245L32.9,242L35.5,239L35.5,236L34.5,233L33.0,230L31.9,227L26.2,224L29.9,221L28.9,218Z", "corePoly": "M23.4,228L24.4,231L25.6,234L25.6,237L25.6,240L25.7,243L24.8,246L24.9,249L26.8,252L28.7,255L38.1,255L37.0,252L35.4,249L35.0,246L34.7,243L33.8,240L34.2,237L33.8,234L31.9,231L30.9,228Z", "pts": [[25.2, 223], [27.6, 229], [31.1, 235], [27.5, 242], [30.1, 248], [35.7, 254], [27.6, 260]]}, "Maqui": {"origin": "Nativa de Chile y Argentina", "shortRange": "IV a XI Región", "range": "Coquimbo a Aysén", "lat": "30°S – 46°S · Valles, riberas y quebradas", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["MA", "NU", "BI", "AR", "LR", "LL"], "taxonId": 120088, "poly": "M21.8,198L20.8,201L17.8,204L18.8,207L18.8,210L18.8,213L20.8,216L21.8,219L22.8,222L22.8,225L22.8,228L23.8,231L24.8,234L24.8,237L24.8,240L24.8,243L23.8,246L23.8,249L25.8,252L27.8,255L28.8,258L22.8,261L22.8,264L22.8,267L21.8,270L21.8,273L20.8,276L19.8,279L19.8,282L17.8,285L21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L36.8,408L37.8,411L42.8,414L34.8,417L34.8,420L39.8,423L38.8,426L41.8,429L40.8,432L38.8,435L39.8,438L22.8,441L25.8,444L22.8,447L54.0,447L55.2,444L54.9,441L55.7,438L54.7,435L54.9,432L55.0,429L54.7,426L56.6,423L50.7,420L48.0,417L54.2,414L51.0,411L49.1,408L46.4,405L47.5,402L44.7,399L45.6,396L42.0,393L41.9,390L41.0,387L41.0,384L41.0,381L43.7,378L43.2,375L42.1,372L40.1,369L39.2,366L39.1,363L31.0,360L38.4,357L38.2,354L38.2,351L37.5,348L38.5,345L36.7,342L39.8,339L39.3,336L39.1,333L38.9,330L41.9,327L42.4,324L40.6,321L40.4,318L38.5,315L37.5,312L37.0,309L31.7,306L37.7,303L36.3,300L36.3,297L38.2,294L28.3,291L41.3,288L43.6,285L42.9,282L42.0,279L41.2,276L40.4,273L42.2,270L42.3,267L42.3,264L44.1,261L42.9,258L46.4,255L46.2,252L45.1,249L44.2,246L42.5,243L40.7,240L41.6,237L40.7,234L37.9,231L36.9,228L32.4,225L34.2,222L33.2,219L33.1,216L33.8,213L34.7,210L35.6,207L34.6,204L36.7,201L38.6,198Z", "corePoly": "M26.0,235L26.1,238L25.1,241L26.2,244L25.4,247L26.4,250L27.4,253L28.4,256L24.5,259L24.4,262L24.3,265L27.9,268L23.4,271L23.2,274L22.5,277L21.6,280L21.6,283L19.8,286L25.2,289L19.2,292L18.4,295L18.3,298L18.3,301L16.6,304L16.6,307L13.0,310L13.9,313L14.0,316L16.0,319L17.0,322L17.1,325L19.6,328L17.6,331L19.5,334L21.3,337L25.8,340L22.1,343L22.2,346L20.2,349L19.4,352L19.4,355L27.7,358L19.3,361L19.5,364L20.4,367L21.4,370L23.4,373L38.1,376L20.6,379L20.6,382L20.6,385L20.6,388L20.6,391L21.8,394L21.8,397L42.7,397L42.7,394L40.1,391L39.2,388L39.2,385L39.2,382L39.2,379L43.5,376L40.6,373L38.6,370L37.6,367L37.4,364L35.8,361L38.2,358L36.6,355L36.6,352L36.0,349L37.1,346L36.3,343L37.9,340L37.8,337L37.4,334L37.1,331L39.1,328L41.0,325L39.3,322L38.3,319L36.3,316L35.5,313L35.3,310L35.2,307L35.2,304L34.8,301L34.8,298L35.6,295L35.0,292L40.1,289L40.7,286L41.1,283L40.2,280L40.4,277L39.0,274L40.6,271L40.7,268L40.8,265L41.6,262L42.4,259L45.6,256L44.6,253L43.6,250L42.6,247L42.0,244L30.5,241L40.3,238L39.5,235Z", "pts": [[22.4, 207], [27.1, 225], [32.8, 242], [28.6, 260], [31.0, 278], [31.7, 295], [20.5, 313], [29.0, 331], [33.6, 349], [27.2, 366], [33.0, 384], [41.4, 402], [41.6, 419], [50.2, 437]]}, "Maitén": {"origin": "Nativa de Amplia Distribución", "shortRange": "III a XI Región", "range": "Atacama a Aysén", "lat": "28°S – 45°S · Precordillera y valle central", "regions": ["AT", "CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["VA", "RM", "OH", "MA", "NU", "BI"], "taxonId": 120087, "poly": "M21.7,172L21.7,175L20.8,178L18.8,181L21.6,184L23.9,187L21.6,190L21.6,193L22.6,196L22.6,199L20.6,202L19.6,205L19.6,208L19.6,211L20.4,214L21.4,217L22.4,220L23.4,223L26.2,226L24.4,229L25.4,232L25.6,235L25.6,238L25.0,241L25.7,244L24.8,247L25.8,250L26.8,253L27.8,256L23.9,259L23.8,262L23.8,265L27.5,268L22.8,271L22.7,274L21.9,277L20.9,280L20.9,283L19.1,286L24.7,289L18.7,292L17.8,295L17.8,298L17.8,301L15.9,304L15.9,307L12.2,310L13.1,313L13.2,316L15.2,319L16.2,322L16.2,325L18.9,328L16.9,331L18.9,334L20.8,337L25.4,340L21.6,343L21.7,346L19.7,349L18.8,352L18.8,355L27.4,358L18.8,361L18.9,364L19.8,367L20.8,370L22.8,373L38.0,376L19.9,379L19.9,382L19.9,385L19.9,388L19.9,391L21.1,394L21.1,397L22.0,400L37.2,406L36.4,409L40.6,412L37.4,415L35.4,418L36.8,421L38.6,424L42.4,427L40.5,430L40.5,433L40.5,436L39.6,439L27.4,442L56.7,442L55.9,439L55.1,436L56.0,433L55.1,430L55.2,427L55.8,424L55.7,421L48.2,418L51.2,415L56.9,412L50.2,409L46.6,406L45.3,400L45.2,397L45.2,394L42.4,391L41.4,388L41.4,385L41.4,382L41.4,379L43.9,376L42.6,373L40.6,370L39.6,367L39.5,364L37.7,361L39.3,358L38.6,355L38.6,352L37.8,349L38.8,346L37.9,343L39.2,340L39.7,337L39.5,334L39.4,331L41.4,328L43.9,325L42.0,322L41.0,319L39.0,316L38.1,313L38.0,310L37.4,307L37.4,304L36.7,301L36.7,298L37.6,295L36.8,292L41.8,289L43.2,286L43.4,283L42.4,280L42.5,277L40.8,274L42.6,271L42.1,268L42.7,265L43.6,262L44.5,259L47.6,256L46.6,253L45.6,250L44.6,247L43.8,244L30.9,241L41.9,238L41.0,235L39.2,232L37.2,229L34.6,226L36.2,223L34.3,220L33.3,217L33.2,214L35.0,211L35.9,208L35.0,205L36.0,202L38.9,199L38.0,196L37.9,193L37.9,190L29.0,187L37.9,184L38.6,181L39.7,178L39.8,175L39.8,172Z", "corePoly": "M23.8,225L24.4,228L25.4,231L26.6,234L26.7,237L26.6,240L26.8,243L26.2,246L26.3,249L28.2,252L30.0,255L30.4,258L25.3,261L25.1,264L25.1,267L24.2,270L24.0,273L23.2,276L22.4,279L22.6,282L20.9,285L24.1,288L18.9,291L20.2,294L19.1,297L19.1,300L23.6,303L17.6,306L17.4,309L14.0,312L15.0,315L16.2,318L17.9,321L18.2,324L21.6,327L18.6,330L20.3,333L22.1,336L26.5,339L22.6,342L22.8,345L21.8,348L20.2,351L20.2,354L22.0,357L19.2,360L30.4,360L37.5,357L37.2,354L37.2,351L36.7,348L37.7,345L36.0,342L39.1,339L38.4,336L38.0,333L37.8,330L40.8,327L41.0,324L39.3,321L39.0,318L37.2,315L36.2,312L35.9,309L30.9,306L37.0,303L35.4,300L35.4,297L37.2,294L27.8,291L40.4,288L42.3,285L41.8,282L40.9,279L40.2,276L39.5,273L41.2,270L41.4,267L41.4,264L43.0,261L42.2,258L45.5,255L45.2,252L44.0,249L43.2,246L41.7,243L40.0,240L40.8,237L40.0,234L37.2,231L36.2,228L32.0,225Z", "pts": [[23.0, 181], [29.3, 200], [29.4, 219], [30.3, 238], [30.9, 257], [36.2, 276], [24.6, 295], [28.0, 315], [35.3, 334], [27.0, 353], [35.0, 372], [25.6, 391], [43.0, 410], [51.2, 429]]}, "Litre": {"origin": "Endémica de Chile", "shortRange": "IV a IX Región", "range": "Coquimbo a La Araucanía", "lat": "30°S – 38°S · Matorral y bosque esclerófilo", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR"], "core": ["CO", "VA", "RM", "OH", "MA"], "taxonId": 120086, "poly": "M20.8,192L21.8,195L21.8,198L20.8,201L17.8,204L18.8,207L18.8,210L18.8,213L20.8,216L21.8,219L22.8,222L22.8,225L22.8,228L23.8,231L24.8,234L24.8,237L24.8,240L24.8,243L23.8,246L23.8,249L25.8,252L27.8,255L28.8,258L22.8,261L22.8,264L22.8,267L21.8,270L21.8,273L20.8,276L19.8,279L19.8,282L17.8,285L21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L38.0,333L37.8,330L40.8,327L41.0,324L39.3,321L39.0,318L37.2,315L36.2,312L35.9,309L30.9,306L37.0,303L35.4,300L35.4,297L37.2,294L27.8,291L40.4,288L42.3,285L41.8,282L40.9,279L40.2,276L39.5,273L41.2,270L41.4,267L41.4,264L43.0,261L42.2,258L45.5,255L45.2,252L44.0,249L43.2,246L41.7,243L40.0,240L40.8,237L40.0,234L37.2,231L36.2,228L32.0,225L33.7,222L32.7,219L32.6,216L33.1,213L34.0,210L34.8,207L33.8,204L36.0,201L37.8,198L37.0,195L36.8,192Z", "corePoly": "M21.4,218L22.4,221L22.9,224L24.4,227L24.4,230L25.5,233L25.6,236L25.6,239L25.4,242L25.8,245L24.8,248L25.8,251L28.7,254L27.1,257L23.9,260L23.8,263L23.8,266L22.8,272L21.8,275L20.9,278L20.9,281L20.1,284L19.9,287L18.9,290L18.8,293L35.0,293L38.1,290L39.1,287L40.7,284L40.1,281L39.4,278L38.8,275L39.0,272L40.0,266L40.8,263L41.6,260L33.9,257L44.2,254L42.8,251L41.8,248L42.0,245L35.8,242L39.7,239L39.7,236L38.1,233L36.3,230L34.8,227L26.8,224L32.8,221L31.8,218Z", "pts": [[25.2, 199], [25.1, 212], [28.7, 225], [29.3, 237], [34.6, 250], [37.0, 263], [27.4, 276], [33.4, 289], [31.6, 301], [22.1, 314], [32.9, 327]]}, "Huilmo": {"origin": "Nativa de Chile y Argentina", "shortRange": "IV a IX Región", "range": "Coquimbo a La Araucanía", "lat": "30°S – 39°S · Laderas soleadas y praderas", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR"], "core": ["VA", "RM", "OH", "MA", "BI"], "taxonId": 79134, "poly": "M21.8,196L21.8,199L19.8,202L18.8,205L18.8,208L18.8,211L19.8,214L20.8,217L21.8,220L22.8,223L25.8,226L23.8,229L24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L22.8,259L22.8,262L22.8,265L26.8,268L21.8,271L21.8,274L20.8,277L19.8,280L19.8,283L17.8,286L23.8,289L17.8,292L16.8,295L16.8,298L16.8,301L14.8,304L14.8,307L10.8,310L11.8,313L11.8,316L13.8,319L14.8,322L14.8,325L17.8,328L15.8,331L17.8,334L19.8,337L37.8,337L37.4,334L37.1,331L39.1,328L41.0,325L39.3,322L38.3,319L36.3,316L35.5,313L35.3,310L35.2,307L35.2,304L34.8,301L34.8,298L35.6,295L35.0,292L40.1,289L40.7,286L41.1,283L40.2,280L40.4,277L39.0,274L40.6,271L40.7,268L40.8,265L41.6,262L42.4,259L45.6,256L44.6,253L43.6,250L42.6,247L42.0,244L30.5,241L40.3,238L39.5,235L37.9,232L36.0,229L33.9,226L35.0,223L33.2,220L32.2,217L32.0,214L33.5,211L34.3,208L33.5,205L34.5,202L37.3,199L36.5,196Z", "corePoly": "M26.4,226L24.8,229L25.8,232L26.0,235L26.1,238L25.1,241L26.2,244L25.4,247L26.4,250L27.4,253L28.4,256L24.5,259L24.4,262L24.3,265L27.9,268L23.4,271L23.2,274L22.5,277L21.6,280L21.6,283L19.8,286L25.2,289L19.2,292L18.4,295L18.3,298L18.3,301L16.6,304L16.6,307L13.0,310L13.9,313L32.9,313L32.6,310L33.0,307L33.0,304L32.9,301L32.9,298L33.6,295L33.2,292L38.4,289L38.2,286L38.8,283L38.0,280L38.3,277L37.2,274L38.6,271L39.3,268L38.9,265L39.6,262L40.3,259L43.6,256L42.6,253L41.6,250L40.6,247L40.2,244L30.1,241L38.7,238L38.0,235L36.6,232L34.8,229L33.2,226Z", "pts": [[22.6, 203], [26.0, 217], [32.3, 231], [30.2, 245], [32.8, 259], [34.1, 273], [26.4, 287], [27.1, 301], [31.3, 315], [25.8, 329]]}, "Quebracho": {"origin": "Endémica de Chile", "shortRange": "IV a VI Región", "range": "Coquimbo a O'Higgins", "lat": "30°S – 34°S · Laderas costeras e interiores", "regions": ["CO", "VA", "RM", "OH"], "core": ["CO", "VA", "RM"], "taxonId": 332567, "poly": "M20.8,190L20.8,193L21.8,196L21.8,199L19.8,202L18.8,205L18.8,208L18.8,211L19.8,214L20.8,217L21.8,220L22.8,223L25.8,226L23.8,229L24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L22.8,259L22.8,262L22.8,265L26.8,268L21.8,271L37.2,271L38.3,268L37.6,265L38.2,262L38.9,259L42.2,256L41.2,253L40.2,250L39.2,247L38.9,244L29.8,241L37.6,238L37.0,235L35.7,232L34.0,229L32.8,226L33.0,223L31.3,220L30.3,217L30.0,214L30.9,211L31.6,208L30.9,205L31.9,202L34.6,199L34.0,196L33.6,193L33.6,190Z", "corePoly": "M18.8,205L18.8,208L18.8,211L19.8,214L20.8,217L21.8,220L22.8,223L25.8,226L23.8,229L24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L39.2,256L38.2,253L37.2,250L36.2,247L36.2,244L29.2,241L35.2,238L34.7,235L33.7,232L32.2,229L31.7,226L31.2,223L29.7,220L28.7,217L28.2,214L28.7,211L29.2,208L28.7,205Z", "pts": [[24.5, 197], [23.2, 206], [26.4, 216], [25.2, 225], [30.4, 235], [33.9, 244], [32.4, 254], [30.7, 263]]}, "Quillay": {"origin": "Endémica de Chile", "shortRange": "IV a IX Región", "range": "Coquimbo a La Araucanía", "lat": "30°S – 38°S · Valle central y laderas", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR"], "core": ["VA", "RM", "OH", "MA", "NU", "BI"], "taxonId": 78823, "poly": "M22.6,196L22.6,199L20.6,202L19.6,205L19.6,208L19.6,211L20.4,214L21.4,217L22.4,220L23.4,223L26.2,226L24.4,229L25.4,232L25.6,235L25.6,238L25.0,241L25.7,244L24.8,247L25.8,250L26.8,253L27.8,256L23.9,259L23.8,262L23.8,265L27.5,268L22.8,271L22.7,274L21.9,277L20.9,280L20.9,283L19.1,286L24.7,289L18.7,292L17.8,295L17.8,298L17.8,301L15.9,304L15.9,307L12.2,310L13.1,313L13.2,316L15.2,319L16.2,322L16.2,325L18.9,328L16.9,331L18.9,334L39.1,334L38.9,331L40.9,328L43.3,325L41.5,322L40.5,319L38.5,316L37.6,313L37.5,310L37.0,307L37.0,304L36.3,301L36.3,298L37.2,295L36.4,292L41.5,289L42.7,286L42.9,283L42.0,280L42.1,277L40.4,274L42.2,271L41.8,268L42.3,265L43.2,262L44.1,259L47.2,256L46.2,253L45.2,250L44.2,247L43.4,244L30.8,241L41.6,238L40.7,235L38.9,232L37.0,229L34.5,226L36.0,223L34.1,220L33.1,217L33.0,214L34.7,211L35.6,208L34.7,205L35.7,202L38.6,199L37.7,196Z", "corePoly": "M26.5,226L25.0,229L26.1,232L26.3,235L26.4,238L25.2,241L26.6,244L25.8,247L26.8,250L27.8,253L28.8,256L24.9,259L24.8,262L24.7,265L28.2,268L23.8,271L23.6,274L22.9,277L22.0,280L22.1,283L20.3,286L25.5,289L19.6,292L18.8,295L18.7,298L18.7,301L17.0,304L17.0,307L13.5,310L35.3,310L35.2,307L35.2,304L34.8,301L34.8,298L35.6,295L35.0,292L40.1,289L40.7,286L41.1,283L40.2,280L40.4,277L39.0,274L40.6,271L40.7,268L40.8,265L41.6,262L42.4,259L45.6,256L44.6,253L43.6,250L42.6,247L42.0,244L30.5,241L40.3,238L39.5,235L37.9,232L36.0,229L33.9,226Z", "pts": [[22.9, 203], [26.4, 216], [32.1, 228], [27.0, 241], [36.4, 253], [37.1, 266], [27.9, 279], [23.8, 291], [32.6, 304], [23.2, 316], [31.8, 329]]}, "Olivillo": {"origin": "Nativa Relicta de Bosques Húmedos", "shortRange": "IV y V a X Región", "range": "Coquimbo (Fray Jorge) a Los Lagos", "lat": "30°S – 43°S · Bosques costeros y templados", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL"], "core": ["CO", "BI", "AR", "LR", "LL"], "taxonId": 120089, "poly": "M21.8,200L18.8,203L17.8,206L18.8,209L18.8,212L19.8,215L26.4,215L26.1,212L26.8,209L26.1,206L26.8,203L29.4,200Z M23.8,230L24.8,233L24.8,236L24.8,239L24.8,242L24.8,245L23.8,248L24.8,251L27.8,254L26.8,257L22.8,260L22.8,263L22.8,266L21.8,272L20.8,275L19.8,278L19.8,281L18.8,284L18.8,287L29.9,287L30.7,284L30.9,281L30.6,278L30.8,275L31.4,272L32.4,266L32.8,263L33.2,260L31.5,257L37.0,254L34.8,251L33.8,248L34.4,245L31.4,242L33.3,239L33.3,236L32.5,233L31.1,230Z M21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L45.4,405L46.7,402L41.7,399L42.5,396L39.4,393L39.1,390L38.4,387L38.4,384L38.4,381L43.1,378L40.8,375L39.6,372L37.6,369L36.8,366L36.6,363L29.6,360L36.2,357L35.8,354L35.8,351L35.5,348L36.5,345L34.9,342L38.1,339L37.0,336L36.6,333L36.1,330L39.1,327L39.0,324L37.5,321L37.0,318L35.3,315L34.3,312L34.4,309L29.9,306L35.9,303L34.0,300L34.0,297L35.8,294L27.2,291L39.0,288Z", "corePoly": "M18.8,203L17.8,206L18.8,209L18.8,212L25.1,212L25.7,209L25.0,206L25.7,203Z M15.8,305L14.8,308L10.8,311L11.8,314L11.8,317L13.8,320L14.8,323L14.8,326L16.8,329L16.8,332L18.8,335L19.8,338L21.8,341L20.8,344L20.8,347L17.8,350L17.8,353L17.8,356L17.8,359L17.8,362L17.8,365L18.8,368L19.8,371L22.8,374L37.8,377L18.8,380L18.8,383L18.8,386L18.8,389L19.8,392L19.8,395L39.1,395L36.5,392L36.2,389L35.5,386L35.5,383L35.5,380L42.8,377L38.2,374L35.9,371L34.2,368L33.9,365L33.9,362L33.2,359L33.2,356L33.2,353L33.2,350L33.6,347L33.6,344L25.5,341L34.6,338L34.2,335L33.5,332L34.2,329L35.4,326L35.4,323L33.8,320L31.1,317L31.8,314L30.8,311L31.5,308L31.8,305Z", "pts": [[20.4, 206], [22.1, 210], [27.3, 237], [32.1, 258], [26.3, 279], [20.3, 298], [20.2, 312], [29.7, 326], [28.3, 340], [26.2, 353], [30.9, 367], [25.1, 381], [31.8, 395]]}, "Espino": {"origin": "Nativa de la Zona Central", "shortRange": "III a VIII Región", "range": "Atacama a Biobío", "lat": "28°S – 37°S · Estepa y valle central", "regions": ["AT", "CO", "VA", "RM", "OH", "MA", "NU", "BI"], "core": ["CO", "VA", "RM", "OH", "MA"], "taxonId": 135730, "poly": "M22.2,170L22.2,173L21.3,176L20.3,179L19.3,182L24.8,185L23.5,188L22.1,191L23.0,194L23.0,197L23.0,200L20.1,203L19.2,206L20.1,209L19.9,212L20.8,215L21.7,218L22.7,221L23.0,224L24.7,227L24.8,230L25.9,233L26.1,236L26.1,239L25.7,242L26.3,245L25.4,248L26.4,251L29.2,254L27.3,257L24.5,260L24.4,263L24.3,266L23.3,272L22.4,275L21.6,278L21.6,281L20.8,284L20.6,287L19.6,290L19.3,293L18.4,296L18.3,299L17.5,302L17.5,305L16.6,308L13.0,311L14.0,314L13.9,317L16.0,320L17.0,323L40.2,323L38.3,320L35.5,317L36.3,314L35.3,311L35.2,308L35.4,305L35.4,302L34.8,299L35.6,296L35.8,293L39.1,290L40.1,287L41.7,284L41.1,281L40.2,278L39.6,275L39.8,272L40.8,266L41.6,263L42.4,260L34.1,257L45.0,254L43.6,251L42.6,248L42.8,245L36.2,242L40.3,239L40.3,236L38.7,233L36.9,230L35.2,227L26.8,224L33.2,221L32.2,218L32.0,215L32.7,212L34.3,209L34.1,206L34.3,203L36.5,200L36.5,197L36.5,194L36.3,191L32.6,188L36.9,185L35.8,182L36.8,179L37.8,176L38.0,173L38.0,170Z", "corePoly": "M21.1,210L20.9,213L22.4,216L23.3,219L24.3,222L24.0,225L24.8,228L25.8,231L27.1,234L27.2,237L27.1,240L27.4,243L26.8,246L26.9,249L28.8,252L30.5,255L30.8,258L25.9,261L25.7,264L25.7,267L24.8,270L24.5,273L23.8,276L23.1,279L23.2,282L21.7,285L24.7,288L19.2,291L20.8,294L35.2,294L26.9,291L38.5,288L39.7,285L39.5,282L38.7,279L38.2,276L37.7,273L39.2,270L39.5,267L39.5,264L41.0,261L41.0,258L43.7,255L43.2,252L42.0,249L41.2,246L40.0,243L38.5,240L39.2,237L38.5,234L36.0,231L35.0,228L31.2,225L32.7,222L31.7,219L31.4,216L31.7,213L32.5,210Z", "pts": [[23.8, 179], [28.3, 193], [29.4, 207], [25.8, 220], [32.7, 234], [37.8, 248], [30.3, 262], [32.1, 276], [36.9, 289], [28.6, 303], [27.7, 317]]}};
+    const SPECIES_DIST = {"Palma chilena": {"origin": "Endémica de Chile", "shortRange": "IV a VII Región", "range": "Coquimbo a Maule", "lat": "31°S – 35°S · Cordillera de la Costa y valles", "regions": ["CO", "VA", "RM", "OH", "MA"], "core": ["VA", "OH"], "taxonId": 135733, "poly": "M18.8,212L19.8,215L20.8,218L21.8,221L22.8,224L23.8,227L23.8,230L24.8,233L24.8,236L24.8,239L24.8,242L24.8,245L23.8,248L24.8,251L27.8,254L26.8,257L22.8,260L22.8,263L22.8,266L21.8,272L20.8,275L34.8,275L35.2,272L36.2,266L36.8,263L37.4,260L32.7,257L40.6,254L38.8,251L37.8,248L38.2,245L33.6,242L36.5,239L36.5,236L35.3,233L33.7,230L32.6,227L26.4,224L30.6,221L29.6,218L29.2,215L29.3,212Z", "corePoly": "M23.4,228L24.4,231L25.6,234L25.6,237L25.6,240L25.7,243L24.8,246L35.8,246L35.4,243L34.4,240L34.9,237L34.4,234L32.4,231L31.4,228Z M27.7,257L25.9,260L25.8,263L25.7,266L35.1,266L35.6,263L36.1,260L32.3,257Z", "pts": [[23.3, 217], [26.0, 225], [31.0, 232], [28.4, 240], [30.9, 248], [36.5, 256], [28.0, 263], [29.6, 271]]}, "Araucaria": {"origin": "Nativa · Monumento Natural", "shortRange": "VIII a XIV Región", "range": "Biobío a Los Ríos", "lat": "37°S – 40°S · Andes y Cordillera de Nahuelbuta", "regions": ["BI", "AR", "LR"], "core": ["AR", "BI"], "taxonId": 64538, "poly": "M10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L26.9,330L29.9,327L27.8,324L27.1,321L25.8,318L24.5,315L23.5,312Z M26.2,307L24.8,310L25.3,313L25.8,316L27.8,319L28.8,322L29.9,325L29.8,328L27.8,331L28.7,334L29.7,337L31.6,340L29.1,343L29.6,346L40.2,346L39.2,343L40.2,340L41.2,337L41.2,334L41.2,331L43.2,328L46.2,325L44.2,322L43.2,319L41.2,316L40.2,313L40.2,310L39.2,307Z", "corePoly": "M13.2,315L14.2,318L16.1,321L16.2,324L25.6,324L25.0,321L23.6,318L22.3,315Z M28.5,316L30.5,319L31.5,322L32.8,325L32.1,328L30.1,331L30.8,334L31.6,337L32.9,340L40.2,340L41.2,337L41.2,334L41.2,331L43.2,328L46.2,325L44.2,322L43.2,319L41.2,316Z", "pts": [[16.1, 317], [20.7, 321], [22.9, 325], [30.7, 313], [35.3, 318], [39.6, 324], [34.2, 329], [35.7, 335], [37.3, 340]]}, "Avellano chileno": {"origin": "Nativa de Bosques Templados", "shortRange": "VII a X Región", "range": "Maule a Los Lagos", "lat": "35°S – 44°S · Bosque templado húmedo", "regions": ["MA", "NU", "BI", "AR", "LR", "LL"], "core": ["AR", "LR", "LL"], "taxonId": 320055, "poly": "M21.8,272L20.8,275L19.8,278L19.8,281L18.8,284L18.8,287L17.8,290L17.8,293L16.8,296L16.8,299L15.8,302L15.8,305L14.8,308L10.8,311L11.8,314L11.8,317L13.8,320L14.8,323L14.8,326L16.8,329L16.8,332L18.8,335L19.8,338L21.8,341L20.8,344L20.8,347L17.8,350L17.8,353L17.8,356L17.8,359L17.8,362L17.8,365L18.8,368L19.8,371L22.8,374L37.8,377L18.8,380L18.8,383L18.8,386L18.8,389L19.8,392L19.8,395L19.8,398L22.8,401L36.8,404L36.8,407L35.8,410L50.6,410L47.8,407L44.0,404L46.1,401L46.0,398L46.9,395L43.1,392L43.0,389L42.1,386L42.1,383L42.1,380L44.0,377L44.2,374L42.2,371L40.2,368L40.2,365L40.2,362L39.2,359L39.2,356L39.2,353L39.2,350L38.4,347L38.4,344L26.1,341L40.2,338L40.2,335L40.1,332L41.0,329L43.8,326L43.8,323L41.9,320L38.9,317L39.9,314L38.9,311L38.1,308L38.2,305L38.2,302L37.2,299L38.2,296L38.2,293L42.0,290L43.0,287L45.0,284L44.0,281L43.1,278L42.2,275L42.2,272Z", "corePoly": "M17.5,305L16.6,308L13.0,311L14.0,314L13.9,317L16.0,320L17.0,323L17.0,326L18.6,329L18.6,332L20.4,335L21.3,338L22.0,341L22.1,344L22.1,347L19.4,350L19.4,353L19.4,356L19.4,359L19.5,362L19.5,365L20.4,368L21.5,371L24.4,374L38.1,377L20.6,380L20.6,383L20.6,386L20.6,389L21.6,392L21.9,395L45.1,395L41.6,392L41.4,389L40.6,386L40.6,383L40.6,380L43.7,377L42.8,374L40.7,371L38.8,368L38.7,365L38.7,362L37.8,359L37.8,356L37.8,353L37.8,350L37.3,347L37.3,344L26.0,341L38.9,338L38.8,335L38.6,332L39.4,329L41.8,326L41.8,323L40.0,320L37.1,317L38.0,314L37.0,311L36.6,308L36.7,305Z", "pts": [[25.0, 278], [28.2, 290], [30.1, 302], [19.6, 314], [29.1, 326], [34.1, 338], [25.2, 351], [30.2, 363], [39.1, 375], [28.3, 387], [36.0, 399]]}, "Coihue": {"origin": "Nativa de Bosques Australes", "shortRange": "VI a XI Región", "range": "O'Higgins a Aysén", "lat": "34°S – 47°S · Precordillera y bosques húmedos", "regions": ["OH", "MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["AR", "LR", "LL", "AY"], "taxonId": 125824, "poly": "M31.6,260L31.2,263L30.8,266L29.8,272L29.2,275L29.0,278L29.5,281L29.3,284L28.5,287L27.5,290L25.8,293L25.2,296L24.8,299L24.6,302L39.2,302L38.2,299L39.2,296L39.2,293L43.2,290L44.2,287L46.2,284L45.2,281L44.2,278L43.2,275L43.2,272L44.2,266L45.2,263L46.2,260Z M16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L36.8,408L37.8,411L42.8,414L34.8,417L34.8,420L39.8,423L38.8,426L41.8,429L40.8,432L38.8,435L39.8,438L22.8,441L25.8,444L22.8,447L21.8,450L35.8,453L36.8,456L34.8,459L35.8,462L44.8,465L45.8,468L57.2,468L56.2,465L54.2,462L55.2,459L55.2,456L58.2,453L57.2,450L57.2,447L58.2,444L58.2,441L57.2,438L56.2,435L56.2,432L56.2,429L56.2,426L58.2,423L52.2,420L49.2,417L55.2,414L52.2,411L50.2,408L47.2,405L48.2,402L47.2,399L48.2,396L44.2,393L44.2,390L43.2,387L43.2,384L43.2,381L44.2,378L45.2,375L44.2,372L42.2,369L41.2,366L41.2,363L32.2,360L40.2,357L40.2,354L40.2,351L39.2,348L40.2,345L38.2,342L41.2,339L41.2,336L41.2,333L41.2,330L44.2,327L45.2,324L43.2,321L43.2,318L41.2,315L40.2,312L39.2,309L33.2,306L39.2,303L38.2,300Z", "corePoly": "M15.0,315L16.2,318L17.9,321L18.2,324L21.6,327L18.6,330L20.3,333L22.1,336L26.5,339L22.6,342L22.8,345L21.8,348L20.2,351L20.2,354L22.0,357L19.2,360L20.3,363L21.2,366L21.3,369L23.3,372L25.2,375L37.4,378L21.4,381L21.4,384L21.4,387L21.6,390L22.4,393L22.9,396L22.8,399L39.6,402L37.8,405L38.1,408L39.2,411L44.0,414L36.2,417L36.6,420L41.7,423L40.6,426L43.2,429L42.4,432L40.6,435L41.6,438L26.8,441L29.4,444L55.8,444L55.6,441L56.0,438L55.0,435L55.2,432L55.2,429L55.0,426L56.9,423L51.0,420L48.2,417L54.4,414L51.2,411L49.3,408L46.6,405L47.6,402L45.2,399L46.1,396L42.4,393L42.4,390L41.4,387L41.4,384L41.4,381L43.8,378L43.6,375L42.5,372L40.5,369L39.6,366L39.5,363L31.2,360L38.8,357L38.6,354L38.6,351L37.8,348L38.8,345L37.0,342L40.1,339L39.7,336L39.5,333L39.4,330L42.4,327L43.0,324L41.1,321L41.0,318L39.0,315Z", "pts": [[34.5, 267], [36.2, 282], [32.7, 297], [20.4, 307], [27.6, 322], [33.5, 337], [24.4, 352], [30.0, 367], [36.0, 382], [29.4, 397], [50.1, 412], [52.5, 427], [39.5, 442], [47.8, 457]]}, "Arrayán": {"origin": "Nativa de Bosques Húmedos", "shortRange": "V a XI Región", "range": "Valparaíso a Aysén", "lat": "33°S – 45°S · Quebradas y bordes de agua", "regions": ["VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["AR", "LR", "LL"], "taxonId": 83063, "poly": "M24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L22.8,259L22.8,262L22.8,265L26.8,268L21.8,271L37.2,271L38.3,268L37.6,265L38.2,262L38.9,259L42.2,256L41.2,253L40.2,250L39.2,247L38.9,244L29.8,241L37.6,238L37.0,235L35.7,232Z M21.8,270L21.8,273L20.8,276L19.8,279L19.8,282L17.8,285L21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L36.8,408L37.8,411L42.8,414L34.8,417L34.8,420L39.8,423L38.8,426L41.8,429L40.8,432L38.8,435L39.8,438L22.8,441L25.8,444L22.8,447L21.8,450L35.8,453L56.6,453L54.6,450L54.6,447L55.8,444L55.6,441L56.0,438L55.0,435L55.2,432L55.2,429L55.0,426L56.9,423L51.0,420L48.2,417L54.4,414L51.2,411L49.3,408L46.6,405L47.6,402L45.2,399L46.1,396L42.4,393L42.4,390L41.4,387L41.4,384L41.4,381L43.8,378L43.6,375L42.5,372L40.5,369L39.6,366L39.5,363L31.2,360L38.8,357L38.6,354L38.6,351L37.8,348L38.8,345L37.0,342L40.1,339L39.7,336L39.5,333L39.4,330L42.4,327L43.0,324L41.1,321L41.0,318L39.0,315L38.0,312L37.4,309L32.0,306L38.0,303L36.7,300L36.7,297L38.6,294L28.5,291L41.7,288L44.1,285L43.4,282L42.4,279L41.6,276L40.8,273L42.6,270Z", "corePoly": "M12.2,310L13.1,313L13.2,316L15.2,319L16.2,322L16.2,325L18.9,328L16.9,331L18.9,334L20.8,337L25.4,340L21.6,343L21.7,346L19.7,349L18.8,352L18.8,355L27.4,358L18.8,361L18.9,364L19.8,367L20.8,370L22.8,373L38.0,376L19.9,379L19.9,382L19.9,385L19.9,388L19.9,391L21.1,394L21.1,397L22.0,400L43.6,400L43.5,397L43.5,394L40.8,391L39.9,388L39.9,385L39.9,382L39.9,379L43.6,376L41.2,373L39.2,370L38.2,367L38.0,364L36.4,361L38.6,358L37.2,355L37.2,352L36.5,349L37.7,346L36.8,343L38.2,340L38.4,337L38.0,334L37.8,331L39.8,328L41.9,325L40.2,322L39.2,319L37.2,316L36.3,313L36.2,310Z", "pts": [[28.4, 238], [35.7, 255], [34.3, 272], [28.7, 289], [23.6, 306], [34.5, 323], [29.7, 340], [30.1, 357], [38.5, 374], [28.0, 391], [44.3, 408], [41.5, 425], [39.8, 442]]}, "Roble hualle": {"origin": "Nativa de Chile y Argentina", "shortRange": "V a X Región", "range": "Valparaíso a Los Lagos", "lat": "33°S – 41°S · Valle central y montaña", "regions": ["VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL"], "core": ["MA", "NU", "BI", "AR", "LR"], "taxonId": 209062, "poly": "M27.1,232L27.5,235L27.7,238L25.5,241L28.0,244L27.4,247L28.4,250L29.4,253L30.4,256L26.6,259L41.0,259L44.2,256L43.2,253L42.2,250L41.2,247L40.7,244L30.2,241L39.2,238L38.5,235L37.0,232Z M29.4,258L23.9,261L23.8,264L23.8,267L22.8,270L22.7,273L21.8,276L20.9,279L20.9,282L19.1,285L22.8,288L18.2,291L18.8,294L17.8,297L17.8,300L22.6,303L16.6,306L15.9,309L12.2,312L13.2,315L14.2,318L16.1,321L16.2,324L19.9,327L16.9,330L18.9,333L20.8,336L25.5,339L21.6,342L21.7,345L20.7,348L18.8,351L18.8,354L20.7,357L18.4,360L18.9,363L19.8,366L19.9,369L21.9,372L23.8,375L37.0,378L19.9,381L19.9,384L19.9,387L19.9,390L20.9,393L42.4,393L42.4,390L41.4,387L41.4,384L41.4,381L43.8,378L43.6,375L42.5,372L40.5,369L39.6,366L39.5,363L31.2,360L38.8,357L38.6,354L38.6,351L37.8,348L38.8,345L37.0,342L40.1,339L39.7,336L39.5,333L39.4,330L42.4,327L43.0,324L41.1,321L41.0,318L39.0,315L38.0,312L37.4,309L32.0,306L38.0,303L36.7,300L36.7,297L38.6,294L28.5,291L41.7,288L44.1,285L43.4,282L42.4,279L41.6,276L40.8,273L42.6,270L42.7,267L42.7,264L44.5,261L43.2,258Z", "corePoly": "M23.8,275L23.1,278L23.2,281L22.6,284L22.2,287L21.2,290L20.7,293L19.8,296L19.7,299L18.9,302L18.9,305L18.1,308L14.9,311L15.9,314L15.7,317L17.9,320L19.0,323L19.0,326L20.2,329L20.1,332L21.8,335L22.7,338L22.1,341L23.2,344L23.2,347L20.8,350L20.8,353L20.8,356L20.8,359L20.9,362L20.9,365L37.4,365L37.4,362L36.6,359L36.6,356L36.6,353L36.6,350L36.3,347L36.3,344L25.8,341L37.8,338L37.6,335L37.2,332L38.1,329L40.2,326L40.2,323L38.3,320L35.5,317L36.3,314L35.3,311L35.2,308L35.4,305L35.4,302L34.8,299L35.6,296L35.8,293L39.1,290L40.1,287L41.7,284L41.1,281L40.2,278L39.6,275Z", "pts": [[29.5, 239], [35.5, 252], [36.1, 266], [27.2, 279], [28.3, 293], [27.4, 306], [24.3, 320], [30.6, 333], [34.1, 347], [23.9, 360], [36.2, 374], [25.7, 387]]}, "Peumo": {"origin": "Endémica de Chile", "shortRange": "IV a IX Región", "range": "Coquimbo a La Araucanía", "lat": "30°S – 39°S · Bosque esclerófilo y quebradas", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR"], "core": ["VA", "RM", "OH", "MA"], "taxonId": 125826, "poly": "M19.8,202L18.8,205L18.8,208L18.8,211L19.8,214L20.8,217L21.8,220L22.8,223L25.8,226L23.8,229L24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L22.8,259L22.8,262L22.8,265L26.8,268L21.8,271L21.8,274L20.8,277L19.8,280L19.8,283L17.8,286L23.8,289L17.8,292L16.8,295L16.8,298L16.8,301L14.8,304L14.8,307L10.8,310L11.8,313L11.8,316L13.8,319L14.8,322L14.8,325L17.8,328L15.8,331L17.8,334L19.8,337L37.8,337L37.4,334L37.1,331L39.1,328L41.0,325L39.3,322L38.3,319L36.3,316L35.5,313L35.3,310L35.2,307L35.2,304L34.8,301L34.8,298L35.6,295L35.0,292L40.1,289L40.7,286L41.1,283L40.2,280L40.4,277L39.0,274L40.6,271L40.7,268L40.8,265L41.6,262L42.4,259L45.6,256L44.6,253L43.6,250L42.6,247L42.0,244L30.5,241L40.3,238L39.5,235L37.9,232L36.0,229L33.9,226L35.0,223L33.2,220L32.2,217L32.0,214L33.5,211L34.3,208L33.5,205L34.5,202Z", "corePoly": "M26.2,226L24.4,229L25.4,232L25.6,235L25.6,238L25.0,241L25.7,244L24.8,247L25.8,250L26.8,253L27.8,256L23.9,259L23.8,262L23.8,265L27.5,268L22.8,271L22.7,274L21.9,277L20.9,280L20.9,283L19.1,286L24.7,289L18.7,292L17.8,295L17.8,298L32.9,298L33.6,295L33.2,292L38.4,289L38.2,286L38.8,283L38.0,280L38.3,277L37.2,274L38.6,271L39.3,268L38.9,265L39.6,262L40.3,259L43.6,256L42.6,253L41.6,250L40.6,247L40.2,244L30.1,241L38.7,238L38.0,235L36.6,232L34.8,229L33.2,226Z", "pts": [[22.2, 208], [26.8, 220], [33.8, 233], [29.8, 245], [30.5, 257], [35.3, 270], [27.1, 282], [28.4, 294], [27.2, 306], [23.8, 319], [29.2, 331]]}, "Murta": {"origin": "Nativa del Sur de Chile", "shortRange": "VII a XI Región", "range": "Maule a Aysén", "lat": "35°S – 45°S · Cordillera de la Costa y valles", "regions": ["MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["BI", "AR", "LR", "LL"], "taxonId": 125823, "poly": "M20.8,276L19.8,279L19.8,282L17.8,285L21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L36.8,408L37.8,411L42.8,414L34.8,417L34.8,420L39.8,423L38.8,426L41.8,429L40.8,432L38.8,435L52.9,435L53.3,432L53.6,429L52.9,426L54.7,423L48.9,420L46.6,417L53.0,414L49.6,411L47.8,408L45.4,405L46.7,402L41.7,399L42.5,396L39.4,393L39.1,390L38.4,387L38.4,384L38.4,381L43.1,378L40.8,375L39.6,372L37.6,369L36.8,366L36.6,363L29.6,360L36.2,357L35.8,354L35.8,351L35.5,348L36.5,345L34.9,342L38.1,339L37.0,336L36.6,333L36.1,330L39.1,327L39.0,324L37.5,321L37.0,318L35.3,315L34.3,312L34.4,309L29.9,306L35.9,303L34.0,300L34.0,297L35.8,294L27.2,291L39.0,288L40.5,285L40.1,282L39.4,279L38.8,276Z", "corePoly": "M14.8,308L10.8,311L11.8,314L11.8,317L13.8,320L14.8,323L14.8,326L16.8,329L16.8,332L18.8,335L19.8,338L21.8,341L20.8,344L20.8,347L17.8,350L17.8,353L17.8,356L17.8,359L17.8,362L17.8,365L18.8,368L19.8,371L22.8,374L37.8,377L18.8,380L18.8,383L18.8,386L18.8,389L19.8,392L19.8,395L19.8,398L22.8,401L40.2,401L39.2,398L39.9,395L37.2,392L36.8,389L36.2,386L36.2,383L36.2,380L42.9,377L38.8,374L36.5,371L34.8,368L34.5,365L34.5,362L33.8,359L33.8,356L33.8,353L33.8,350L34.1,347L34.1,344L25.6,341L35.1,338L34.8,335L34.2,332L34.8,329L36.2,326L36.2,323L34.6,320L31.9,317L32.6,314L31.6,311L32.2,308Z", "pts": [[23.3, 283], [23.6, 297], [25.1, 311], [20.4, 326], [30.5, 340], [29.8, 354], [24.3, 368], [28.9, 382], [36.0, 397], [42.3, 411], [46.4, 425]]}, "Belloto del Norte": {"origin": "Endémica · Monumento Natural", "shortRange": "IV a VI Región", "range": "Coquimbo a O'Higgins", "lat": "31°S – 34°S · Quebradas húmedas costeras", "regions": ["CO", "VA", "RM", "OH"], "core": ["VA", "RM"], "taxonId": 715315, "poly": "M20.8,218L21.8,221L22.8,224L23.8,227L23.8,230L24.8,233L24.8,236L24.8,239L24.8,242L24.8,245L23.8,248L24.8,251L27.8,254L26.8,257L22.8,260L22.8,263L22.8,266L35.1,266L35.6,263L36.1,260L32.3,257L39.6,254L37.6,251L36.6,248L37.1,245L32.9,242L35.5,239L35.5,236L34.5,233L33.0,230L31.9,227L26.2,224L29.9,221L28.9,218Z", "corePoly": "M23.4,228L24.4,231L25.6,234L25.6,237L25.6,240L25.7,243L24.8,246L24.9,249L26.8,252L28.7,255L38.1,255L37.0,252L35.4,249L35.0,246L34.7,243L33.8,240L34.2,237L33.8,234L31.9,231L30.9,228Z", "pts": [[25.2, 223], [27.6, 229], [31.1, 235], [27.5, 242], [30.1, 248], [35.7, 254], [27.6, 260]]}, "Maqui": {"origin": "Nativa de Chile y Argentina", "shortRange": "IV a XI Región", "range": "Coquimbo a Aysén", "lat": "30°S – 46°S · Valles, riberas y quebradas", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["MA", "NU", "BI", "AR", "LR", "LL"], "taxonId": 120088, "poly": "M21.8,198L20.8,201L17.8,204L18.8,207L18.8,210L18.8,213L20.8,216L21.8,219L22.8,222L22.8,225L22.8,228L23.8,231L24.8,234L24.8,237L24.8,240L24.8,243L23.8,246L23.8,249L25.8,252L27.8,255L28.8,258L22.8,261L22.8,264L22.8,267L21.8,270L21.8,273L20.8,276L19.8,279L19.8,282L17.8,285L21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L36.8,408L37.8,411L42.8,414L34.8,417L34.8,420L39.8,423L38.8,426L41.8,429L40.8,432L38.8,435L39.8,438L22.8,441L25.8,444L22.8,447L54.0,447L55.2,444L54.9,441L55.7,438L54.7,435L54.9,432L55.0,429L54.7,426L56.6,423L50.7,420L48.0,417L54.2,414L51.0,411L49.1,408L46.4,405L47.5,402L44.7,399L45.6,396L42.0,393L41.9,390L41.0,387L41.0,384L41.0,381L43.7,378L43.2,375L42.1,372L40.1,369L39.2,366L39.1,363L31.0,360L38.4,357L38.2,354L38.2,351L37.5,348L38.5,345L36.7,342L39.8,339L39.3,336L39.1,333L38.9,330L41.9,327L42.4,324L40.6,321L40.4,318L38.5,315L37.5,312L37.0,309L31.7,306L37.7,303L36.3,300L36.3,297L38.2,294L28.3,291L41.3,288L43.6,285L42.9,282L42.0,279L41.2,276L40.4,273L42.2,270L42.3,267L42.3,264L44.1,261L42.9,258L46.4,255L46.2,252L45.1,249L44.2,246L42.5,243L40.7,240L41.6,237L40.7,234L37.9,231L36.9,228L32.4,225L34.2,222L33.2,219L33.1,216L33.8,213L34.7,210L35.6,207L34.6,204L36.7,201L38.6,198Z", "corePoly": "M26.0,235L26.1,238L25.1,241L26.2,244L25.4,247L26.4,250L27.4,253L28.4,256L24.5,259L24.4,262L24.3,265L27.9,268L23.4,271L23.2,274L22.5,277L21.6,280L21.6,283L19.8,286L25.2,289L19.2,292L18.4,295L18.3,298L18.3,301L16.6,304L16.6,307L13.0,310L13.9,313L14.0,316L16.0,319L17.0,322L17.1,325L19.6,328L17.6,331L19.5,334L21.3,337L25.8,340L22.1,343L22.2,346L20.2,349L19.4,352L19.4,355L27.7,358L19.3,361L19.5,364L20.4,367L21.4,370L23.4,373L38.1,376L20.6,379L20.6,382L20.6,385L20.6,388L20.6,391L21.8,394L21.8,397L42.7,397L42.7,394L40.1,391L39.2,388L39.2,385L39.2,382L39.2,379L43.5,376L40.6,373L38.6,370L37.6,367L37.4,364L35.8,361L38.2,358L36.6,355L36.6,352L36.0,349L37.1,346L36.3,343L37.9,340L37.8,337L37.4,334L37.1,331L39.1,328L41.0,325L39.3,322L38.3,319L36.3,316L35.5,313L35.3,310L35.2,307L35.2,304L34.8,301L34.8,298L35.6,295L35.0,292L40.1,289L40.7,286L41.1,283L40.2,280L40.4,277L39.0,274L40.6,271L40.7,268L40.8,265L41.6,262L42.4,259L45.6,256L44.6,253L43.6,250L42.6,247L42.0,244L30.5,241L40.3,238L39.5,235Z", "pts": [[22.4, 207], [27.1, 225], [32.8, 242], [28.6, 260], [31.0, 278], [31.7, 295], [20.5, 313], [29.0, 331], [33.6, 349], [27.2, 366], [33.0, 384], [41.4, 402], [41.6, 419], [50.2, 437]]}, "Maitén": {"origin": "Nativa de Amplia Distribución", "shortRange": "III a XI Región", "range": "Atacama a Aysén", "lat": "28°S – 45°S · Precordillera y valle central", "regions": ["AT", "CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL", "AY"], "core": ["VA", "RM", "OH", "MA", "NU", "BI"], "taxonId": 120087, "poly": "M21.7,172L21.7,175L20.8,178L18.8,181L21.6,184L23.9,187L21.6,190L21.6,193L22.6,196L22.6,199L20.6,202L19.6,205L19.6,208L19.6,211L20.4,214L21.4,217L22.4,220L23.4,223L26.2,226L24.4,229L25.4,232L25.6,235L25.6,238L25.0,241L25.7,244L24.8,247L25.8,250L26.8,253L27.8,256L23.9,259L23.8,262L23.8,265L27.5,268L22.8,271L22.7,274L21.9,277L20.9,280L20.9,283L19.1,286L24.7,289L18.7,292L17.8,295L17.8,298L17.8,301L15.9,304L15.9,307L12.2,310L13.1,313L13.2,316L15.2,319L16.2,322L16.2,325L18.9,328L16.9,331L18.9,334L20.8,337L25.4,340L21.6,343L21.7,346L19.7,349L18.8,352L18.8,355L27.4,358L18.8,361L18.9,364L19.8,367L20.8,370L22.8,373L38.0,376L19.9,379L19.9,382L19.9,385L19.9,388L19.9,391L21.1,394L21.1,397L22.0,400L37.2,406L36.4,409L40.6,412L37.4,415L35.4,418L36.8,421L38.6,424L42.4,427L40.5,430L40.5,433L40.5,436L39.6,439L27.4,442L56.7,442L55.9,439L55.1,436L56.0,433L55.1,430L55.2,427L55.8,424L55.7,421L48.2,418L51.2,415L56.9,412L50.2,409L46.6,406L45.3,400L45.2,397L45.2,394L42.4,391L41.4,388L41.4,385L41.4,382L41.4,379L43.9,376L42.6,373L40.6,370L39.6,367L39.5,364L37.7,361L39.3,358L38.6,355L38.6,352L37.8,349L38.8,346L37.9,343L39.2,340L39.7,337L39.5,334L39.4,331L41.4,328L43.9,325L42.0,322L41.0,319L39.0,316L38.1,313L38.0,310L37.4,307L37.4,304L36.7,301L36.7,298L37.6,295L36.8,292L41.8,289L43.2,286L43.4,283L42.4,280L42.5,277L40.8,274L42.6,271L42.1,268L42.7,265L43.6,262L44.5,259L47.6,256L46.6,253L45.6,250L44.6,247L43.8,244L30.9,241L41.9,238L41.0,235L39.2,232L37.2,229L34.6,226L36.2,223L34.3,220L33.3,217L33.2,214L35.0,211L35.9,208L35.0,205L36.0,202L38.9,199L38.0,196L37.9,193L37.9,190L29.0,187L37.9,184L38.6,181L39.7,178L39.8,175L39.8,172Z", "corePoly": "M23.8,225L24.4,228L25.4,231L26.6,234L26.7,237L26.6,240L26.8,243L26.2,246L26.3,249L28.2,252L30.0,255L30.4,258L25.3,261L25.1,264L25.1,267L24.2,270L24.0,273L23.2,276L22.4,279L22.6,282L20.9,285L24.1,288L18.9,291L20.2,294L19.1,297L19.1,300L23.6,303L17.6,306L17.4,309L14.0,312L15.0,315L16.2,318L17.9,321L18.2,324L21.6,327L18.6,330L20.3,333L22.1,336L26.5,339L22.6,342L22.8,345L21.8,348L20.2,351L20.2,354L22.0,357L19.2,360L30.4,360L37.5,357L37.2,354L37.2,351L36.7,348L37.7,345L36.0,342L39.1,339L38.4,336L38.0,333L37.8,330L40.8,327L41.0,324L39.3,321L39.0,318L37.2,315L36.2,312L35.9,309L30.9,306L37.0,303L35.4,300L35.4,297L37.2,294L27.8,291L40.4,288L42.3,285L41.8,282L40.9,279L40.2,276L39.5,273L41.2,270L41.4,267L41.4,264L43.0,261L42.2,258L45.5,255L45.2,252L44.0,249L43.2,246L41.7,243L40.0,240L40.8,237L40.0,234L37.2,231L36.2,228L32.0,225Z", "pts": [[23.0, 181], [29.3, 200], [29.4, 219], [30.3, 238], [30.9, 257], [36.2, 276], [24.6, 295], [28.0, 315], [35.3, 334], [27.0, 353], [35.0, 372], [25.6, 391], [43.0, 410], [51.2, 429]]}, "Litre": {"origin": "Endémica de Chile", "shortRange": "IV a IX Región", "range": "Coquimbo a La Araucanía", "lat": "30°S – 38°S · Matorral y bosque esclerófilo", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR"], "core": ["CO", "VA", "RM", "OH", "MA"], "taxonId": 120086, "poly": "M20.8,192L21.8,195L21.8,198L20.8,201L17.8,204L18.8,207L18.8,210L18.8,213L20.8,216L21.8,219L22.8,222L22.8,225L22.8,228L23.8,231L24.8,234L24.8,237L24.8,240L24.8,243L23.8,246L23.8,249L25.8,252L27.8,255L28.8,258L22.8,261L22.8,264L22.8,267L21.8,270L21.8,273L20.8,276L19.8,279L19.8,282L17.8,285L21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L38.0,333L37.8,330L40.8,327L41.0,324L39.3,321L39.0,318L37.2,315L36.2,312L35.9,309L30.9,306L37.0,303L35.4,300L35.4,297L37.2,294L27.8,291L40.4,288L42.3,285L41.8,282L40.9,279L40.2,276L39.5,273L41.2,270L41.4,267L41.4,264L43.0,261L42.2,258L45.5,255L45.2,252L44.0,249L43.2,246L41.7,243L40.0,240L40.8,237L40.0,234L37.2,231L36.2,228L32.0,225L33.7,222L32.7,219L32.6,216L33.1,213L34.0,210L34.8,207L33.8,204L36.0,201L37.8,198L37.0,195L36.8,192Z", "corePoly": "M21.4,218L22.4,221L22.9,224L24.4,227L24.4,230L25.5,233L25.6,236L25.6,239L25.4,242L25.8,245L24.8,248L25.8,251L28.7,254L27.1,257L23.9,260L23.8,263L23.8,266L22.8,272L21.8,275L20.9,278L20.9,281L20.1,284L19.9,287L18.9,290L18.8,293L35.0,293L38.1,290L39.1,287L40.7,284L40.1,281L39.4,278L38.8,275L39.0,272L40.0,266L40.8,263L41.6,260L33.9,257L44.2,254L42.8,251L41.8,248L42.0,245L35.8,242L39.7,239L39.7,236L38.1,233L36.3,230L34.8,227L26.8,224L32.8,221L31.8,218Z", "pts": [[25.2, 199], [25.1, 212], [28.7, 225], [29.3, 237], [34.6, 250], [37.0, 263], [27.4, 276], [33.4, 289], [31.6, 301], [22.1, 314], [32.9, 327]]}, "Huilmo": {"origin": "Nativa de Chile y Argentina", "shortRange": "IV a IX Región", "range": "Coquimbo a La Araucanía", "lat": "30°S – 39°S · Laderas soleadas y praderas", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR"], "core": ["VA", "RM", "OH", "MA", "BI"], "taxonId": 79134, "poly": "M21.8,196L21.8,199L19.8,202L18.8,205L18.8,208L18.8,211L19.8,214L20.8,217L21.8,220L22.8,223L25.8,226L23.8,229L24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L22.8,259L22.8,262L22.8,265L26.8,268L21.8,271L21.8,274L20.8,277L19.8,280L19.8,283L17.8,286L23.8,289L17.8,292L16.8,295L16.8,298L16.8,301L14.8,304L14.8,307L10.8,310L11.8,313L11.8,316L13.8,319L14.8,322L14.8,325L17.8,328L15.8,331L17.8,334L19.8,337L37.8,337L37.4,334L37.1,331L39.1,328L41.0,325L39.3,322L38.3,319L36.3,316L35.5,313L35.3,310L35.2,307L35.2,304L34.8,301L34.8,298L35.6,295L35.0,292L40.1,289L40.7,286L41.1,283L40.2,280L40.4,277L39.0,274L40.6,271L40.7,268L40.8,265L41.6,262L42.4,259L45.6,256L44.6,253L43.6,250L42.6,247L42.0,244L30.5,241L40.3,238L39.5,235L37.9,232L36.0,229L33.9,226L35.0,223L33.2,220L32.2,217L32.0,214L33.5,211L34.3,208L33.5,205L34.5,202L37.3,199L36.5,196Z", "corePoly": "M26.4,226L24.8,229L25.8,232L26.0,235L26.1,238L25.1,241L26.2,244L25.4,247L26.4,250L27.4,253L28.4,256L24.5,259L24.4,262L24.3,265L27.9,268L23.4,271L23.2,274L22.5,277L21.6,280L21.6,283L19.8,286L25.2,289L19.2,292L18.4,295L18.3,298L18.3,301L16.6,304L16.6,307L13.0,310L13.9,313L32.9,313L32.6,310L33.0,307L33.0,304L32.9,301L32.9,298L33.6,295L33.2,292L38.4,289L38.2,286L38.8,283L38.0,280L38.3,277L37.2,274L38.6,271L39.3,268L38.9,265L39.6,262L40.3,259L43.6,256L42.6,253L41.6,250L40.6,247L40.2,244L30.1,241L38.7,238L38.0,235L36.6,232L34.8,229L33.2,226Z", "pts": [[22.6, 203], [26.0, 217], [32.3, 231], [30.2, 245], [32.8, 259], [34.1, 273], [26.4, 287], [27.1, 301], [31.3, 315], [25.8, 329]]}, "Quebracho": {"origin": "Endémica de Chile", "shortRange": "IV a VI Región", "range": "Coquimbo a O'Higgins", "lat": "30°S – 34°S · Laderas costeras e interiores", "regions": ["CO", "VA", "RM", "OH"], "core": ["CO", "VA", "RM"], "taxonId": 332567, "poly": "M20.8,190L20.8,193L21.8,196L21.8,199L19.8,202L18.8,205L18.8,208L18.8,211L19.8,214L20.8,217L21.8,220L22.8,223L25.8,226L23.8,229L24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L22.8,259L22.8,262L22.8,265L26.8,268L21.8,271L37.2,271L38.3,268L37.6,265L38.2,262L38.9,259L42.2,256L41.2,253L40.2,250L39.2,247L38.9,244L29.8,241L37.6,238L37.0,235L35.7,232L34.0,229L32.8,226L33.0,223L31.3,220L30.3,217L30.0,214L30.9,211L31.6,208L30.9,205L31.9,202L34.6,199L34.0,196L33.6,193L33.6,190Z", "corePoly": "M18.8,205L18.8,208L18.8,211L19.8,214L20.8,217L21.8,220L22.8,223L25.8,226L23.8,229L24.8,232L24.8,235L24.8,238L24.8,241L24.8,244L23.8,247L24.8,250L25.8,253L26.8,256L39.2,256L38.2,253L37.2,250L36.2,247L36.2,244L29.2,241L35.2,238L34.7,235L33.7,232L32.2,229L31.7,226L31.2,223L29.7,220L28.7,217L28.2,214L28.7,211L29.2,208L28.7,205Z", "pts": [[24.5, 197], [23.2, 206], [26.4, 216], [25.2, 225], [30.4, 235], [33.9, 244], [32.4, 254], [30.7, 263]]}, "Quillay": {"origin": "Endémica de Chile", "shortRange": "IV a IX Región", "range": "Coquimbo a La Araucanía", "lat": "30°S – 38°S · Valle central y laderas", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR"], "core": ["VA", "RM", "OH", "MA", "NU", "BI"], "taxonId": 78823, "poly": "M22.6,196L22.6,199L20.6,202L19.6,205L19.6,208L19.6,211L20.4,214L21.4,217L22.4,220L23.4,223L26.2,226L24.4,229L25.4,232L25.6,235L25.6,238L25.0,241L25.7,244L24.8,247L25.8,250L26.8,253L27.8,256L23.9,259L23.8,262L23.8,265L27.5,268L22.8,271L22.7,274L21.9,277L20.9,280L20.9,283L19.1,286L24.7,289L18.7,292L17.8,295L17.8,298L17.8,301L15.9,304L15.9,307L12.2,310L13.1,313L13.2,316L15.2,319L16.2,322L16.2,325L18.9,328L16.9,331L18.9,334L39.1,334L38.9,331L40.9,328L43.3,325L41.5,322L40.5,319L38.5,316L37.6,313L37.5,310L37.0,307L37.0,304L36.3,301L36.3,298L37.2,295L36.4,292L41.5,289L42.7,286L42.9,283L42.0,280L42.1,277L40.4,274L42.2,271L41.8,268L42.3,265L43.2,262L44.1,259L47.2,256L46.2,253L45.2,250L44.2,247L43.4,244L30.8,241L41.6,238L40.7,235L38.9,232L37.0,229L34.5,226L36.0,223L34.1,220L33.1,217L33.0,214L34.7,211L35.6,208L34.7,205L35.7,202L38.6,199L37.7,196Z", "corePoly": "M26.5,226L25.0,229L26.1,232L26.3,235L26.4,238L25.2,241L26.6,244L25.8,247L26.8,250L27.8,253L28.8,256L24.9,259L24.8,262L24.7,265L28.2,268L23.8,271L23.6,274L22.9,277L22.0,280L22.1,283L20.3,286L25.5,289L19.6,292L18.8,295L18.7,298L18.7,301L17.0,304L17.0,307L13.5,310L35.3,310L35.2,307L35.2,304L34.8,301L34.8,298L35.6,295L35.0,292L40.1,289L40.7,286L41.1,283L40.2,280L40.4,277L39.0,274L40.6,271L40.7,268L40.8,265L41.6,262L42.4,259L45.6,256L44.6,253L43.6,250L42.6,247L42.0,244L30.5,241L40.3,238L39.5,235L37.9,232L36.0,229L33.9,226Z", "pts": [[22.9, 203], [26.4, 216], [32.1, 228], [27.0, 241], [36.4, 253], [37.1, 266], [27.9, 279], [23.8, 291], [32.6, 304], [23.2, 316], [31.8, 329]]}, "Olivillo": {"origin": "Nativa Relicta de Bosques Húmedos", "shortRange": "IV y V a X Región", "range": "Coquimbo (Fray Jorge) a Los Lagos", "lat": "30°S – 43°S · Bosques costeros y templados", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL"], "core": ["CO", "BI", "AR", "LR", "LL"], "taxonId": 120089, "poly": "M21.8,200L18.8,203L17.8,206L18.8,209L18.8,212L19.8,215L26.4,215L26.1,212L26.8,209L26.1,206L26.8,203L29.4,200Z M23.8,230L24.8,233L24.8,236L24.8,239L24.8,242L24.8,245L23.8,248L24.8,251L27.8,254L26.8,257L22.8,260L22.8,263L22.8,266L21.8,272L20.8,275L19.8,278L19.8,281L18.8,284L18.8,287L29.9,287L30.7,284L30.9,281L30.6,278L30.8,275L31.4,272L32.4,266L32.8,263L33.2,260L31.5,257L37.0,254L34.8,251L33.8,248L34.4,245L31.4,242L33.3,239L33.3,236L32.5,233L31.1,230Z M21.8,288L17.8,291L17.8,294L16.8,297L16.8,300L21.8,303L15.8,306L14.8,309L10.8,312L11.8,315L12.8,318L14.8,321L14.8,324L18.8,327L15.8,330L17.8,333L19.8,336L24.8,339L20.8,342L20.8,345L19.8,348L17.8,351L17.8,354L19.8,357L17.8,360L17.8,363L18.8,366L18.8,369L20.8,372L22.8,375L36.8,378L18.8,381L18.8,384L18.8,387L18.8,390L19.8,393L19.8,396L19.8,399L38.8,402L36.8,405L45.4,405L46.7,402L41.7,399L42.5,396L39.4,393L39.1,390L38.4,387L38.4,384L38.4,381L43.1,378L40.8,375L39.6,372L37.6,369L36.8,366L36.6,363L29.6,360L36.2,357L35.8,354L35.8,351L35.5,348L36.5,345L34.9,342L38.1,339L37.0,336L36.6,333L36.1,330L39.1,327L39.0,324L37.5,321L37.0,318L35.3,315L34.3,312L34.4,309L29.9,306L35.9,303L34.0,300L34.0,297L35.8,294L27.2,291L39.0,288Z", "corePoly": "M18.8,203L17.8,206L18.8,209L18.8,212L25.1,212L25.7,209L25.0,206L25.7,203Z M15.8,305L14.8,308L10.8,311L11.8,314L11.8,317L13.8,320L14.8,323L14.8,326L16.8,329L16.8,332L18.8,335L19.8,338L21.8,341L20.8,344L20.8,347L17.8,350L17.8,353L17.8,356L17.8,359L17.8,362L17.8,365L18.8,368L19.8,371L22.8,374L37.8,377L18.8,380L18.8,383L18.8,386L18.8,389L19.8,392L19.8,395L39.1,395L36.5,392L36.2,389L35.5,386L35.5,383L35.5,380L42.8,377L38.2,374L35.9,371L34.2,368L33.9,365L33.9,362L33.2,359L33.2,356L33.2,353L33.2,350L33.6,347L33.6,344L25.5,341L34.6,338L34.2,335L33.5,332L34.2,329L35.4,326L35.4,323L33.8,320L31.1,317L31.8,314L30.8,311L31.5,308L31.8,305Z", "pts": [[20.4, 206], [22.1, 210], [27.3, 237], [32.1, 258], [26.3, 279], [20.3, 298], [20.2, 312], [29.7, 326], [28.3, 340], [26.2, 353], [30.9, 367], [25.1, 381], [31.8, 395]]}, "Espino": {"origin": "Nativa de la Zona Central", "shortRange": "III a VIII Región", "range": "Atacama a Biobío", "lat": "28°S – 37°S · Estepa y valle central", "regions": ["AT", "CO", "VA", "RM", "OH", "MA", "NU", "BI"], "core": ["CO", "VA", "RM", "OH", "MA"], "taxonId": 135730, "poly": "M22.2,170L22.2,173L21.3,176L20.3,179L19.3,182L24.8,185L23.5,188L22.1,191L23.0,194L23.0,197L23.0,200L20.1,203L19.2,206L20.1,209L19.9,212L20.8,215L21.7,218L22.7,221L23.0,224L24.7,227L24.8,230L25.9,233L26.1,236L26.1,239L25.7,242L26.3,245L25.4,248L26.4,251L29.2,254L27.3,257L24.5,260L24.4,263L24.3,266L23.3,272L22.4,275L21.6,278L21.6,281L20.8,284L20.6,287L19.6,290L19.3,293L18.4,296L18.3,299L17.5,302L17.5,305L16.6,308L13.0,311L14.0,314L13.9,317L16.0,320L17.0,323L40.2,323L38.3,320L35.5,317L36.3,314L35.3,311L35.2,308L35.4,305L35.4,302L34.8,299L35.6,296L35.8,293L39.1,290L40.1,287L41.7,284L41.1,281L40.2,278L39.6,275L39.8,272L40.8,266L41.6,263L42.4,260L34.1,257L45.0,254L43.6,251L42.6,248L42.8,245L36.2,242L40.3,239L40.3,236L38.7,233L36.9,230L35.2,227L26.8,224L33.2,221L32.2,218L32.0,215L32.7,212L34.3,209L34.1,206L34.3,203L36.5,200L36.5,197L36.5,194L36.3,191L32.6,188L36.9,185L35.8,182L36.8,179L37.8,176L38.0,173L38.0,170Z", "corePoly": "M21.1,210L20.9,213L22.4,216L23.3,219L24.3,222L24.0,225L24.8,228L25.8,231L27.1,234L27.2,237L27.1,240L27.4,243L26.8,246L26.9,249L28.8,252L30.5,255L30.8,258L25.9,261L25.7,264L25.7,267L24.8,270L24.5,273L23.8,276L23.1,279L23.2,282L21.7,285L24.7,288L19.2,291L20.8,294L35.2,294L26.9,291L38.5,288L39.7,285L39.5,282L38.7,279L38.2,276L37.7,273L39.2,270L39.5,267L39.5,264L41.0,261L41.0,258L43.7,255L43.2,252L42.0,249L41.2,246L40.0,243L38.5,240L39.2,237L38.5,234L36.0,231L35.0,228L31.2,225L32.7,222L31.7,219L31.4,216L31.7,213L32.5,210Z", "pts": [[23.8, 179], [28.3, 193], [29.4, 207], [25.8, 220], [32.7, 234], [37.8, 248], [30.3, 262], [32.1, 276], [36.9, 289], [28.6, 303], [27.7, 317]]}, "Radal": {"origin": "Nativa de Chile y Argentina", "shortRange": "IV a X Región", "range": "Coquimbo a Los Lagos", "lat": "30°S – 43°S · Faldeos cordilleranos y bosques", "regions": ["CO", "VA", "RM", "OH", "MA", "NU", "BI", "AR", "LR", "LL"], "core": ["MA", "NU", "BI", "AR", "LR"], "taxonId": 320056, "poly": "M20.3,205L20.4,208L20.3,211L21.0,214L21.9,217L22.9,220L24.0,223L26.5,226L25.0,229L26.1,232L26.3,235L26.4,238L25.2,241L26.6,244L25.8,247L26.8,250L27.8,253L28.8,256L24.9,259L24.8,262L24.7,265L28.2,268L41.1,268L41.4,265L42.2,262L43.0,259L46.2,256L45.2,253L44.2,250L43.2,247L42.5,244L30.6,241L40.8,238L40.0,235L38.2,232L36.4,229L34.2,226L35.4,223L33.6,220L32.6,217L32.4,214L34.0,211L34.8,208L34.0,205Z M23.8,266L22.8,272L21.8,275L20.9,278L20.9,281L20.1,284L19.9,287L18.9,290L18.8,293L17.8,296L17.8,299L16.9,302L16.9,305L15.9,308L12.2,311L13.2,314L13.1,317L15.2,320L16.2,323L16.2,326L17.9,329L17.9,332L19.8,335L20.8,338L21.9,341L21.6,344L21.6,347L18.8,350L18.8,353L18.8,356L18.8,359L18.9,362L18.9,365L19.8,368L20.9,371L23.8,374L38.0,377L19.9,380L19.9,383L19.9,386L19.9,389L20.9,392L21.1,395L21.1,398L23.9,401L37.0,404L44.0,404L46.1,401L46.0,398L46.9,395L43.1,392L43.0,389L42.1,386L42.1,383L42.1,380L44.0,377L44.2,374L42.2,371L40.2,368L40.2,365L40.2,362L39.2,359L39.2,356L39.2,353L39.2,350L38.4,347L38.4,344L26.1,341L40.2,338L40.2,335L40.1,332L41.0,329L43.8,326L43.8,323L41.9,320L38.9,317L39.9,314L38.9,311L38.1,308L38.2,305L38.2,302L37.2,299L38.2,296L38.2,293L42.0,290L43.0,287L45.0,284L44.0,281L43.1,278L42.2,275L42.2,272L43.2,266Z", "corePoly": "M24.7,272L23.8,275L23.1,278L23.2,281L22.6,284L22.2,287L21.2,290L20.7,293L19.8,296L19.7,299L18.9,302L18.9,305L18.1,308L14.9,311L15.9,314L15.7,317L17.9,320L19.0,323L19.0,326L20.2,329L20.1,332L21.8,335L22.7,338L22.1,341L23.2,344L23.2,347L20.8,350L20.8,353L20.8,356L20.8,359L20.9,362L20.9,365L21.8,368L39.2,368L39.1,365L39.1,362L38.2,359L38.2,356L38.2,353L38.2,350L37.6,347L37.6,344L26.0,341L39.3,338L39.2,335L39.0,332L39.9,329L42.4,326L42.4,323L40.5,320L37.6,317L38.5,314L37.5,311L37.0,308L37.1,305L37.1,302L36.3,299L37.2,296L37.3,293L40.9,290L41.9,287L43.7,284L42.9,281L42.0,278L41.2,275L41.3,272Z", "pts": [[22.7, 211], [29.4, 228], [38.4, 245], [29.0, 262], [31.7, 279], [32.5, 296], [20.7, 312], [30.8, 329], [35.5, 346], [27.2, 363], [33.8, 380], [26.6, 397]]}};
 
     /* Posiciones Y espaciadas para que las etiquetas de la zona central nunca se monten */
     const LABEL_Y_OVERRIDES = {
@@ -1476,108 +1585,595 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
 
     updateChileMap('side', SPECIES[0]);
 
-    /* Consultor Botánico Interactivo basado en Distribución Natural y Autoecología */
-    const COMUNA_TO_REG = {
-        'arica': { reg: 'AP', env: 'costa' }, 'putre': { reg: 'AP', env: 'andino' }, 'camarones': { reg: 'AP', env: 'interior' },
-        'iquique': { reg: 'TA', env: 'costa' }, 'alto hospicio': { reg: 'TA', env: 'costa' }, 'pica': { reg: 'TA', env: 'interior' }, 'pozo almonte': { reg: 'TA', env: 'interior' },
-        'antofagasta': { reg: 'AN', env: 'costa' }, 'calama': { reg: 'AN', env: 'andino' }, 'san pedro de atacama': { reg: 'AN', env: 'andino' }, 'taltal': { reg: 'AN', env: 'costa' }, 'tocopilla': { reg: 'AN', env: 'costa' },
-        'copiapo': { reg: 'AT', env: 'interior' }, 'vallenar': { reg: 'AT', env: 'interior' }, 'caldera': { reg: 'AT', env: 'costa' }, 'huasco': { reg: 'AT', env: 'costa' }, 'freirina': { reg: 'AT', env: 'interior' },
-        'la serena': { reg: 'CO', env: 'costa' }, 'coquimbo': { reg: 'CO', env: 'costa' }, 'ovalle': { reg: 'CO', env: 'interior' }, 'illapel': { reg: 'CO', env: 'interior' }, 'los vilos': { reg: 'CO', env: 'costa' }, 'combarbala': { reg: 'CO', env: 'interior' }, 'canela': { reg: 'CO', env: 'costa' }, 'vicuna': { reg: 'CO', env: 'interior' },
-        'valparaiso': { reg: 'VA', env: 'costa' }, 'vina del mar': { reg: 'VA', env: 'costa' }, 'renaca': { reg: 'VA', env: 'costa' }, 'concon': { reg: 'VA', env: 'costa' }, 'algarrobo': { reg: 'VA', env: 'costa' }, 'el quisco': { reg: 'VA', env: 'costa' }, 'el tabo': { reg: 'VA', env: 'costa' }, 'cartagena': { reg: 'VA', env: 'costa' }, 'san antonio': { reg: 'VA', env: 'costa' }, 'stodoming': { reg: 'VA', env: 'costa' }, 'santo domingo': { reg: 'VA', env: 'costa' }, 'zapallar': { reg: 'VA', env: 'costa' }, 'catapilco': { reg: 'VA', env: 'interior' }, 'papudo': { reg: 'VA', env: 'costa' }, 'la ligua': { reg: 'VA', env: 'interior' }, 'quillota': { reg: 'VA', env: 'interior' }, 'olmue': { reg: 'VA', env: 'interior' }, 'limache': { reg: 'VA', env: 'interior' }, 'villa alemana': { reg: 'VA', env: 'interior' }, 'quilpue': { reg: 'VA', env: 'interior' }, 'casablanca': { reg: 'VA', env: 'interior' }, 'los andes': { reg: 'VA', env: 'andino' }, 'san felipe': { reg: 'VA', env: 'interior' },
-        'santiago': { reg: 'RM', env: 'interior' }, 'pirque': { reg: 'RM', env: 'andino' }, 'san jose de maipo': { reg: 'RM', env: 'andino' }, 'cajon del maipo': { reg: 'RM', env: 'andino' }, 'puente alto': { reg: 'RM', env: 'interior' }, 'la florida': { reg: 'RM', env: 'interior' }, 'penalolen': { reg: 'RM', env: 'andino' }, 'la reina': { reg: 'RM', env: 'interior' }, 'las condes': { reg: 'RM', env: 'interior' }, 'vitacura': { reg: 'RM', env: 'interior' }, 'lo barnechea': { reg: 'RM', env: 'andino' }, 'huechuraba': { reg: 'RM', env: 'interior' }, 'colina': { reg: 'RM', env: 'interior' }, 'lampa': { reg: 'RM', env: 'interior' }, 'tiltil': { reg: 'RM', env: 'interior' }, 'nunoa': { reg: 'RM', env: 'interior' }, 'providencia': { reg: 'RM', env: 'interior' }, 'maipu': { reg: 'RM', env: 'interior' }, 'san bernardo': { reg: 'RM', env: 'interior' }, 'buin': { reg: 'RM', env: 'interior' }, 'paine': { reg: 'RM', env: 'interior' }, 'talagante': { reg: 'RM', env: 'interior' }, 'isla de maipo': { reg: 'RM', env: 'interior' }, 'el monte': { reg: 'RM', env: 'interior' }, 'penaflor': { reg: 'RM', env: 'interior' }, 'melipilla': { reg: 'RM', env: 'interior' }, 'curacavi': { reg: 'RM', env: 'interior' }, 'maria pinto': { reg: 'RM', env: 'interior' }, 'alhue': { reg: 'RM', env: 'interior' },
-        'rancagua': { reg: 'OH', env: 'interior' }, 'machali': { reg: 'OH', env: 'andino' }, 'san fernando': { reg: 'OH', env: 'interior' }, 'santa cruz': { reg: 'OH', env: 'interior' }, 'pichilemu': { reg: 'OH', env: 'costa' }, 'navidad': { reg: 'OH', env: 'costa' }, 'litueche': { reg: 'OH', env: 'costa' }, 'las cabras': { reg: 'OH', env: 'interior' }, 'rengo': { reg: 'OH', env: 'interior' }, 'san vicente': { reg: 'OH', env: 'interior' },
-        'talca': { reg: 'MA', env: 'interior' }, 'curico': { reg: 'MA', env: 'interior' }, 'linares': { reg: 'MA', env: 'interior' }, 'constitucion': { reg: 'MA', env: 'costa' }, 'pelluhue': { reg: 'MA', env: 'costa' }, 'vichuquen': { reg: 'MA', env: 'costa' }, 'molina': { reg: 'MA', env: 'andino' }, 'san clemente': { reg: 'MA', env: 'andino' }, 'colbun': { reg: 'MA', env: 'andino' }, 'parral': { reg: 'MA', env: 'interior' }, 'cauquenes': { reg: 'MA', env: 'interior' },
-        'chillan': { reg: 'NU', env: 'interior' }, 'pinto': { reg: 'NU', env: 'andino' }, 'san fabian': { reg: 'NU', env: 'andino' }, 'coihueco': { reg: 'NU', env: 'andino' }, 'cobquecura': { reg: 'NU', env: 'costa' }, 'san carlos': { reg: 'NU', env: 'interior' }, 'bulnes': { reg: 'NU', env: 'interior' }, 'quillón': { reg: 'NU', env: 'interior' }, 'quillon': { reg: 'NU', env: 'interior' },
-        'concepcion': { reg: 'BI', env: 'costa' }, 'talcahuano': { reg: 'BI', env: 'costa' }, 'san pedro de la paz': { reg: 'BI', env: 'costa' }, 'tome': { reg: 'BI', env: 'costa' }, 'coronel': { reg: 'BI', env: 'costa' }, 'arauco': { reg: 'BI', env: 'costa' }, 'lebu': { reg: 'BI', env: 'costa' }, 'canete': { reg: 'BI', env: 'costa' }, 'contulmo': { reg: 'BI', env: 'costa' }, 'los angeles': { reg: 'BI', env: 'interior' }, 'cabrero': { reg: 'BI', env: 'interior' }, 'laja': { reg: 'BI', env: 'interior' }, 'yumbel': { reg: 'BI', env: 'interior' }, 'mulchen': { reg: 'BI', env: 'interior' }, 'antuco': { reg: 'BI', env: 'andino' }, 'santa barbara': { reg: 'BI', env: 'andino' },
-        'temuco': { reg: 'AR', env: 'interior' }, 'villarrica': { reg: 'AR', env: 'andino' }, 'pucon': { reg: 'AR', env: 'andino' }, 'curarrehue': { reg: 'AR', env: 'andino' }, 'curacautin': { reg: 'AR', env: 'andino' }, 'lonquimay': { reg: 'AR', env: 'andino' }, 'melipeuco': { reg: 'AR', env: 'andino' }, 'cunco': { reg: 'AR', env: 'andino' }, 'angol': { reg: 'AR', env: 'interior' }, 'victoria': { reg: 'AR', env: 'interior' }, 'lautaro': { reg: 'AR', env: 'interior' }, 'carahue': { reg: 'AR', env: 'costa' }, 'puerto saavedra': { reg: 'AR', env: 'costa' }, 'tolten': { reg: 'AR', env: 'costa' },
-        'valdivia': { reg: 'LR', env: 'costa' }, 'corral': { reg: 'LR', env: 'costa' }, 'panguipulli': { reg: 'LR', env: 'andino' }, 'futrono': { reg: 'LR', env: 'andino' }, 'lago ranco': { reg: 'LR', env: 'andino' }, 'la union': { reg: 'LR', env: 'interior' }, 'rio bueno': { reg: 'LR', env: 'interior' }, 'mariquina': { reg: 'LR', env: 'costa' }, 'paillaco': { reg: 'LR', env: 'interior' },
-        'puerto montt': { reg: 'LL', env: 'costa' }, 'puerto varas': { reg: 'LL', env: 'interior' }, 'osorno': { reg: 'LL', env: 'interior' }, 'frutillar': { reg: 'LL', env: 'interior' }, 'llanquihue': { reg: 'LL', env: 'interior' }, 'puyehue': { reg: 'LL', env: 'andino' }, 'castro': { reg: 'LL', env: 'costa' }, 'ancud': { reg: 'LL', env: 'costa' }, 'quellon': { reg: 'LL', env: 'costa' }, 'chaiten': { reg: 'LL', env: 'andino' }, 'hornopiren': { reg: 'LL', env: 'andino' }, 'futaleufu': { reg: 'LL', env: 'andino' },
-        'coyhaique': { reg: 'AY', env: 'andino' }, 'puerto aysen': { reg: 'AY', env: 'costa' }, 'chile chico': { reg: 'AY', env: 'interior' }, 'cochrane': { reg: 'AY', env: 'andino' }, 'puyuhuapi': { reg: 'AY', env: 'costa' },
-        'punta arenas': { reg: 'MG', env: 'costa' }, 'puerto natales': { reg: 'MG', env: 'costa' }, 'porvenir': { reg: 'MG', env: 'costa' }, 'torres del paine': { reg: 'MG', env: 'andino' }, 'puerto williams': { reg: 'MG', env: 'costa' }
+    /* Consultor Botánico Interactivo con Comunas enlazadas por Región y Prescripción Silvicultural de Manejo */
+    const REGIONES_COMUNAS = {
+        'AP': [
+            { name: 'Arica', env: 'costa' }, { name: 'Camarones', env: 'interior' }, { name: 'General Lagos', env: 'andino' }, { name: 'Putre', env: 'andino' }
+        ],
+        'TA': [
+            { name: 'Alto Hospicio', env: 'costa' }, { name: 'Camiña', env: 'interior' }, { name: 'Colchane', env: 'andino' }, { name: 'Huara', env: 'interior' }, { name: 'Iquique', env: 'costa' }, { name: 'Pica', env: 'interior' }, { name: 'Pozo Almonte', env: 'interior' }
+        ],
+        'AN': [
+            { name: 'Antofagasta', env: 'costa' }, { name: 'Calama', env: 'andino' }, { name: 'María Elena', env: 'interior' }, { name: 'Mejillones', env: 'costa' }, { name: 'Ollagüe', env: 'andino' }, { name: 'San Pedro de Atacama', env: 'andino' }, { name: 'Sierra Gorda', env: 'interior' }, { name: 'Taltal', env: 'costa' }, { name: 'Tocopilla', env: 'costa' }
+        ],
+        'AT': [
+            { name: 'Alto del Carmen', env: 'andino' }, { name: 'Caldera', env: 'costa' }, { name: 'Chañaral', env: 'costa' }, { name: 'Copiapó', env: 'interior' }, { name: 'Diego de Almagro', env: 'interior' }, { name: 'Freirina', env: 'interior' }, { name: 'Huasco', env: 'costa' }, { name: 'Tierra Amarilla', env: 'interior' }, { name: 'Vallenar', env: 'interior' }
+        ],
+        'CO': [
+            { name: 'Andacollo', env: 'interior' }, { name: 'Canela', env: 'costa' }, { name: 'Combarbalá', env: 'interior' }, { name: 'Coquimbo', env: 'costa' }, { name: 'Illapel', env: 'interior' }, { name: 'La Higuera', env: 'costa' }, { name: 'La Serena', env: 'costa' }, { name: 'Los Vilos', env: 'costa' }, { name: 'Monte Patria', env: 'interior' }, { name: 'Ovalle', env: 'interior' }, { name: 'Paihuano', env: 'andino' }, { name: 'Punitaqui', env: 'interior' }, { name: 'Río Hurtado', env: 'andino' }, { name: 'Salamanca', env: 'interior' }, { name: 'Vicuña', env: 'interior' }
+        ],
+        'VA': [
+            { name: 'Algarrobo', env: 'costa' }, { name: 'Cabildo', env: 'interior' }, { name: 'Calera', env: 'interior' }, { name: 'Calle Larga', env: 'interior' }, { name: 'Cartagena', env: 'costa' }, { name: 'Casablanca', env: 'interior' }, { name: 'Catapilco (Zapallar)', env: 'interior' }, { name: 'Catemu', env: 'interior' }, { name: 'Concón', env: 'costa' }, { name: 'El Quisco', env: 'costa' }, { name: 'El Tabo', env: 'costa' }, { name: 'Hijuelas', env: 'interior' }, { name: 'La Cruz', env: 'interior' }, { name: 'La Ligua', env: 'interior' }, { name: 'Limache', env: 'interior' }, { name: 'Llay-Llay', env: 'interior' }, { name: 'Los Andes', env: 'andino' }, { name: 'Nogales', env: 'interior' }, { name: 'Olmué', env: 'interior' }, { name: 'Panquehue', env: 'interior' }, { name: 'Papudo', env: 'costa' }, { name: 'Petorca', env: 'interior' }, { name: 'Puchuncaví', env: 'costa' }, { name: 'Putaendo', env: 'interior' }, { name: 'Quillota', env: 'interior' }, { name: 'Quilpué', env: 'interior' }, { name: 'Quintero', env: 'costa' }, { name: 'Rinconada', env: 'interior' }, { name: 'San Antonio', env: 'costa' }, { name: 'San Esteban', env: 'andino' }, { name: 'San Felipe', env: 'interior' }, { name: 'Santa María', env: 'interior' }, { name: 'Santo Domingo', env: 'costa' }, { name: 'Valparaíso', env: 'costa' }, { name: 'Villa Alemana', env: 'interior' }, { name: 'Viña del Mar', env: 'costa' }, { name: 'Zapallar', env: 'costa' }
+        ],
+        'RM': [
+            { name: 'Alhué', env: 'interior' }, { name: 'Buin', env: 'interior' }, { name: 'Calera de Tango', env: 'interior' }, { name: 'Colina', env: 'interior' }, { name: 'Curacaví', env: 'interior' }, { name: 'El Monte', env: 'interior' }, { name: 'Huechuraba', env: 'interior' }, { name: 'Isla de Maipo', env: 'interior' }, { name: 'La Florida', env: 'interior' }, { name: 'La Reina', env: 'interior' }, { name: 'Lampa', env: 'interior' }, { name: 'Las Condes', env: 'interior' }, { name: 'Lo Barnechea', env: 'andino' }, { name: 'Maipú', env: 'interior' }, { name: 'María Pinto', env: 'interior' }, { name: 'Melipilla', env: 'interior' }, { name: 'Ñuñoa', env: 'interior' }, { name: 'Padre Hurtado', env: 'interior' }, { name: 'Paine', env: 'interior' }, { name: 'Peñaflor', env: 'interior' }, { name: 'Peñalolén', env: 'andino' }, { name: 'Pirque', env: 'andino' }, { name: 'Providencia', env: 'interior' }, { name: 'Pudahuel', env: 'interior' }, { name: 'Puente Alto', env: 'interior' }, { name: 'Quilicura', env: 'interior' }, { name: 'San Bernardo', env: 'interior' }, { name: 'San José de Maipo', env: 'andino' }, { name: 'San Pedro', env: 'costa' }, { name: 'Santiago', env: 'interior' }, { name: 'Talagante', env: 'interior' }, { name: 'Tiltil', env: 'interior' }, { name: 'Vitacura', env: 'interior' }
+        ],
+        'OH': [
+            { name: 'Chépica', env: 'interior' }, { name: 'Chimbarongo', env: 'interior' }, { name: 'Codegua', env: 'interior' }, { name: 'Coltauco', env: 'interior' }, { name: 'Doñihue', env: 'interior' }, { name: 'Graneros', env: 'interior' }, { name: 'Las Cabras', env: 'interior' }, { name: 'Litueche', env: 'costa' }, { name: 'Lolol', env: 'interior' }, { name: 'Machalí', env: 'andino' }, { name: 'Malloa', env: 'interior' }, { name: 'Marchigüe', env: 'costa' }, { name: 'Mostazal', env: 'interior' }, { name: 'Nancagua', env: 'interior' }, { name: 'Navidad', env: 'costa' }, { name: 'Palmilla', env: 'interior' }, { name: 'Paredones', env: 'costa' }, { name: 'Peralillo', env: 'interior' }, { name: 'Peumo', env: 'interior' }, { name: 'Pichidegua', env: 'interior' }, { name: 'Pichilemu', env: 'costa' }, { name: 'Pumanque', env: 'interior' }, { name: 'Rancagua', env: 'interior' }, { name: 'Rengo', env: 'interior' }, { name: 'Requínoa', env: 'interior' }, { name: 'San Fernando', env: 'interior' }, { name: 'San Vicente', env: 'interior' }, { name: 'Santa Cruz', env: 'interior' }
+        ],
+        'MA': [
+            { name: 'Cauquenes', env: 'interior' }, { name: 'Chanco', env: 'costa' }, { name: 'Colbún', env: 'andino' }, { name: 'Constitución', env: 'costa' }, { name: 'Curepto', env: 'costa' }, { name: 'Curicó', env: 'interior' }, { name: 'Hualañé', env: 'interior' }, { name: 'Licantén', env: 'costa' }, { name: 'Linares', env: 'interior' }, { name: 'Longaví', env: 'interior' }, { name: 'Maule', env: 'interior' }, { name: 'Molina', env: 'andino' }, { name: 'Parral', env: 'interior' }, { name: 'Pelarco', env: 'interior' }, { name: 'Pelluhue', env: 'costa' }, { name: 'Pencahue', env: 'interior' }, { name: 'Romeral', env: 'andino' }, { name: 'San Clemente', env: 'andino' }, { name: 'San Javier', env: 'interior' }, { name: 'Talca', env: 'interior' }, { name: 'Teno', env: 'interior' }, { name: 'Vichuquén', env: 'costa' }, { name: 'Villa Alegre', env: 'interior' }
+        ],
+        'NU': [
+            { name: 'Bulnes', env: 'interior' }, { name: 'Chillán', env: 'interior' }, { name: 'Chillán Viejo', env: 'interior' }, { name: 'Cobquecura', env: 'costa' }, { name: 'Coelemu', env: 'costa' }, { name: 'Coihueco', env: 'andino' }, { name: 'El Carmen', env: 'andino' }, { name: 'Ninhue', env: 'interior' }, { name: 'Ñiquén', env: 'interior' }, { name: 'Pemuco', env: 'interior' }, { name: 'Pinto', env: 'andino' }, { name: 'Portezuelo', env: 'interior' }, { name: 'Quillón', env: 'interior' }, { name: 'Quirihue', env: 'costa' }, { name: 'Ránquil', env: 'interior' }, { name: 'San Carlos', env: 'interior' }, { name: 'San Fabián', env: 'andino' }, { name: 'San Ignacio', env: 'interior' }, { name: 'San Nicolás', env: 'interior' }, { name: 'Treguaco', env: 'costa' }, { name: 'Yungay', env: 'andino' }
+        ],
+        'BI': [
+            { name: 'Alto Biobío', env: 'andino' }, { name: 'Antuco', env: 'andino' }, { name: 'Arauco', env: 'costa' }, { name: 'Cabrero', env: 'interior' }, { name: 'Cañete', env: 'costa' }, { name: 'Chiguayante', env: 'costa' }, { name: 'Concepción', env: 'costa' }, { name: 'Contulmo', env: 'costa' }, { name: 'Coronel', env: 'costa' }, { name: 'Curanilahue', env: 'costa' }, { name: 'Florida', env: 'interior' }, { name: 'Hualpén', env: 'costa' }, { name: 'Laja', env: 'interior' }, { name: 'Lebu', env: 'costa' }, { name: 'Los Álamos', env: 'costa' }, { name: 'Los Ángeles', env: 'interior' }, { name: 'Lota', env: 'costa' }, { name: 'Mulchén', env: 'interior' }, { name: 'Nacimiento', env: 'interior' }, { name: 'Penco', env: 'costa' }, { name: 'Quilleco', env: 'andino' }, { name: 'San Pedro de la Paz', env: 'costa' }, { name: 'Santa Bárbara', env: 'andino' }, { name: 'Santa Juana', env: 'interior' }, { name: 'Talcahuano', env: 'costa' }, { name: 'Tirúa', env: 'costa' }, { name: 'Tomé', env: 'costa' }, { name: 'Tucapel', env: 'andino' }, { name: 'Yumbel', env: 'interior' }
+        ],
+        'AR': [
+            { name: 'Angol', env: 'interior' }, { name: 'Carahue', env: 'costa' }, { name: 'Cholchol', env: 'interior' }, { name: 'Collipulli', env: 'interior' }, { name: 'Cunco', env: 'andino' }, { name: 'Curacautín', env: 'andino' }, { name: 'Curarrehue', env: 'andino' }, { name: 'Ercilla', env: 'interior' }, { name: 'Freire', env: 'interior' }, { name: 'Galvarino', env: 'interior' }, { name: 'Gorbea', env: 'interior' }, { name: 'Lautaro', env: 'interior' }, { name: 'Loncoche', env: 'interior' }, { name: 'Lonquimay', env: 'andino' }, { name: 'Los Sauces', env: 'interior' }, { name: 'Lumaco', env: 'interior' }, { name: 'Melipeuco', env: 'andino' }, { name: 'Nueva Imperial', env: 'interior' }, { name: 'Padre Las Casas', env: 'interior' }, { name: 'Perquenco', env: 'interior' }, { name: 'Pitrufquén', env: 'interior' }, { name: 'Pucón', env: 'andino' }, { name: 'Purén', env: 'costa' }, { name: 'Renaico', env: 'interior' }, { name: 'Saavedra', env: 'costa' }, { name: 'Temuco', env: 'interior' }, { name: 'Teodoro Schmidt', env: 'costa' }, { name: 'Toltén', env: 'costa' }, { name: 'Traiguén', env: 'interior' }, { name: 'Victoria', env: 'interior' }, { name: 'Vilcún', env: 'andino' }, { name: 'Villarrica', env: 'andino' }
+        ],
+        'LR': [
+            { name: 'Corral', env: 'costa' }, { name: 'Futrono', env: 'andino' }, { name: 'La Unión', env: 'interior' }, { name: 'Lago Ranco', env: 'andino' }, { name: 'Lanco', env: 'interior' }, { name: 'Los Lagos', env: 'interior' }, { name: 'Máfil', env: 'interior' }, { name: 'Mariquina', env: 'costa' }, { name: 'Paillaco', env: 'interior' }, { name: 'Panguipulli', env: 'andino' }, { name: 'Río Bueno', env: 'interior' }, { name: 'Valdivia', env: 'costa' }
+        ],
+        'LL': [
+            { name: 'Ancud', env: 'costa' }, { name: 'Calbuco', env: 'costa' }, { name: 'Castro', env: 'costa' }, { name: 'Chaitén', env: 'andino' }, { name: 'Chonchi', env: 'costa' }, { name: 'Cochamó', env: 'andino' }, { name: 'Dalcahue', env: 'costa' }, { name: 'Fresia', env: 'interior' }, { name: 'Frutillar', env: 'interior' }, { name: 'Futaleufú', env: 'andino' }, { name: 'Hualaihué (Hornopirén)', env: 'andino' }, { name: 'Llanquihue', env: 'interior' }, { name: 'Los Muermos', env: 'costa' }, { name: 'Maullín', env: 'costa' }, { name: 'Osorno', env: 'interior' }, { name: 'Palena', env: 'andino' }, { name: 'Puerto Montt', env: 'costa' }, { name: 'Puerto Octay', env: 'interior' }, { name: 'Puerto Varas', env: 'interior' }, { name: 'Purranque', env: 'interior' }, { name: 'Puyehue', env: 'andino' }, { name: 'Queilén', env: 'costa' }, { name: 'Quellón', env: 'costa' }, { name: 'Quemchi', env: 'costa' }, { name: 'Río Negro', env: 'interior' }, { name: 'San Juan de la Costa', env: 'costa' }, { name: 'San Pablo', env: 'interior' }
+        ],
+        'AY': [
+            { name: 'Aysén (Puerto Aysén)', env: 'costa' }, { name: 'Chile Chico', env: 'interior' }, { name: 'Cisnes (Puyuhuapi)', env: 'costa' }, { name: 'Cochrane', env: 'andino' }, { name: 'Coyhaique', env: 'andino' }, { name: 'Guaitecas', env: 'costa' }, { name: 'Lago Verde', env: 'andino' }, { name: "O'Higgins", env: 'andino' }, { name: 'Río Ibáñez', env: 'andino' }, { name: 'Tortel', env: 'costa' }
+        ],
+        'MG': [
+            { name: 'Cabo de Hornos (Puerto Williams)', env: 'costa' }, { name: 'Laguna Blanca', env: 'interior' }, { name: 'Natales (Puerto Natales)', env: 'costa' }, { name: 'Porvenir', env: 'costa' }, { name: 'Primavera', env: 'costa' }, { name: 'Punta Arenas', env: 'costa' }, { name: 'Río Verde', env: 'costa' }, { name: 'San Gregorio', env: 'interior' }, { name: 'Timaukel', env: 'interior' }, { name: 'Torres del Paine', env: 'andino' }
+        ]
     };
 
-    /* Condiciones autoecológicas especiales para zonas extremas sin presencia silvestre directa en el catálogo */
-    const EXTREME_ZONE_ADVICE = {
-        'MG': {
-            title: 'Adaptación autoecológica para Magallanes (Clima subantártico y estepa fría)',
-            note: 'Aunque las especies del catálogo tienen su límite natural en Aysén (XI), varias poseen tolerancia fisiológica a heladas intensas y nieve si se establecen con manejo microclimático específico:',
-            recs: [
-                { name: 'Araucaria', cond: 'Heliófita andina resistente a nieve y heladas severas (-15 °C). Ubicar a plena exposición solar, en suelo con drenaje rápido (sin anegamiento invernal) y protegida del viento desecante en su etapa juvenil.' },
-                { name: 'Coihue', cond: 'Alcanza naturalmente hasta Aysén. En Magallanes requiere suelo con humedad constante, buen drenaje y protección del viento austral directo (junto a cortavientos o edificaciones).' },
-                { name: 'Arrayán', cond: 'Alta tolerancia al frío húmedo. Ideal para rincones reparados del viento o invernaderos fríos/patios interiores luminosos con riego regular.' },
-                { name: 'Maitén', cond: 'Especie rústica que llega hasta Aysén; se adapta en sectores abrigados y soleados de menor exposición al viento.' },
-                { name: 'Maqui', cond: 'Pionera resistente a bajas temperaturas; ubicar en sectores soleados o de media sombra protegidos del viento estepario.' }
-            ]
+    /* Clima y suelo resumido en formato corto y fácil de leer para cada Región y Franja Comunal */
+    const BIOCLIMA_ZONAL = {
+        'AP': {
+            costa:    { zoneLabel: 'Costa norte',       pp: '1–3 mm (neblina)',     temp: 'Templado sin heladas',  suelo: 'Arenoso con sales' },
+            interior: { zoneLabel: 'Valle y pampa',     pp: '2–10 mm (árido)',      temp: 'Sol fuerte · Seco',     suelo: 'Franco-arenoso salino' },
+            andino:   { zoneLabel: 'Altiplano',         pp: '150–300 mm (verano)',  temp: 'Frío · Heladas',        suelo: 'Volcánico pedregoso' }
         },
-        'NORTH': {
-            title: 'Adaptación autoecológica para el Norte Grande (Clima árido costero e interior)',
-            note: 'En zonas desérticas al norte de Atacama no existen poblaciones silvestres de estas especies, pero aquellas con fisiología xerófita o esclerófila prosperan en jardines y proyectos con riego localizado:',
-            recs: [
-                { name: 'Espino', cond: 'Xerófita y fijadora de nitrógeno de raíz pivotante profunda. Tolera alta radiación solar, calor y baja humedad atmosférica con riegos profundos y espaciados.' },
-                { name: 'Quebracho', cond: 'Heliófita rústica de bajo requerimiento hídrico; excelente para suelos minerales bien drenados a pleno sol (especialmente en costa y valles templados).' },
-                { name: 'Litre', cond: 'Esclerófila de extrema resistencia a la sequía y radiación solar intensa una vez arraigada; requiere suelo bien drenado.' },
-                { name: 'Quillay', cond: 'Alta plasticidad térmica e hídrica; prospera a pleno sol con riego por goteo controlado y sustrato sin exceso de sales.' },
-                { name: 'Palma chilena', cond: 'Rústica y longeva; se adapta muy bien en valles soleados y zonas costeras del norte con riegos de apoyo periódicos.' },
-                { name: 'Maitén', cond: 'Su distribución natural llega hasta Atacama; funciona muy bien como árbol de sombra en jardines con riego moderado.' }
-            ]
+        'TA': {
+            costa:    { zoneLabel: 'Costa norte',       pp: '1–3 mm (camanchaca)',  temp: 'Templado sin heladas',  suelo: 'Arenoso costero' },
+            interior: { zoneLabel: 'Pampa y oasis',     pp: '2–15 mm (muy seco)',   temp: 'Calor diurno · Seco',   suelo: 'Arenoso con sales' },
+            andino:   { zoneLabel: 'Altiplano',         pp: '120–250 mm (verano)',  temp: 'Heladas frecuentes',    suelo: 'Pedregoso andino' }
+        },
+        'AN': {
+            costa:    { zoneLabel: 'Litoral norte',     pp: '3–15 mm (neblina)',    temp: 'Suave sin heladas',     suelo: 'Arenoso alcalino' },
+            interior: { zoneLabel: 'Desierto interior', pp: '0–5 mm (hiperárido)',  temp: 'Sol extremo · Seco',    suelo: 'Salino y seco' },
+            andino:   { zoneLabel: 'Precordillera/Salar', pp: '15–60 mm (muy seco)', temp: 'Heladas invernales',   suelo: 'Alcalino pedregoso' }
+        },
+        'AT': {
+            costa:    { zoneLabel: 'Costa de Atacama',  pp: '20–45 mm (camanchaca)', temp: 'Suave sin heladas',    suelo: 'Franco-arenoso' },
+            interior: { zoneLabel: 'Valle transversal', pp: '25–75 mm (10 m secos)', temp: 'Soleado y cálido',     suelo: 'Aluvial franco' },
+            andino:   { zoneLabel: 'Valle cordillerano', pp: '80–140 mm/año',        temp: 'Sol y heladas inv.',   suelo: 'Pedregoso drenante' }
+        },
+        'CO': {
+            costa:    { zoneLabel: 'Costa con neblina', pp: '85–170 mm/año',        temp: 'Fresco sin heladas',    suelo: 'Franco-arenoso' },
+            interior: { zoneLabel: 'Valle interior',    pp: '100–210 mm/año',       temp: 'Verano cálido y seco',  suelo: 'Franco-pedregoso' },
+            andino:   { zoneLabel: 'Valle cordillerano', pp: '140–240 mm/año',      temp: 'Seco · Heladas inv.',   suelo: 'Pedregoso bien drenado' }
+        },
+        'VA': {
+            costa:    { zoneLabel: 'Litoral central',   pp: '280–430 mm/año',       temp: 'Suave · Brisa marina',  suelo: 'Franco-arenoso costero' },
+            interior: { zoneLabel: 'Valle interior',    pp: '230–380 mm/año',       temp: 'Verano caluroso',       suelo: 'Franco a arcilloso' },
+            andino:   { zoneLabel: 'Precordillera',     pp: '320–480 mm/año',       temp: 'Heladas en invierno',   suelo: 'Franco-pedregoso' }
+        },
+        'RM': {
+            costa:    { zoneLabel: 'Secano costero',    pp: '360–460 mm/año',       temp: 'Templado moderado',     suelo: 'Granítico franco' },
+            interior: { zoneLabel: 'Valle de Santiago', pp: '260–340 mm/año',       temp: 'Verano seco (33 °C)',   suelo: 'Franco-arcilloso' },
+            andino:   { zoneLabel: 'Piedemonte/Cajón',  pp: '400–620 mm/año',       temp: 'Noches frescas · Heladas', suelo: 'Franco-pedregoso' }
+        },
+        'OH': {
+            costa:    { zoneLabel: 'Costa y secano',    pp: '460–620 mm/año',       temp: 'Templado ventoso',      suelo: 'Franco-arcilloso' },
+            interior: { zoneLabel: 'Valle central',     pp: '420–600 mm/año',       temp: 'Verano cálido · Heladas', suelo: 'Franco a arcilloso' },
+            andino:   { zoneLabel: 'Precordillera',     pp: '650–950 mm/año',       temp: 'Invierno frío',         suelo: 'Franco-pedregoso' }
+        },
+        'MA': {
+            costa:    { zoneLabel: 'Costa maulina',     pp: '650–920 mm/año',       temp: 'Húmedo sin heladas',    suelo: 'Franco ligeramente ácido' },
+            interior: { zoneLabel: 'Valle central',     pp: '580–800 mm/año',       temp: 'Verano cálido · Heladas', suelo: 'Franco-arcilloso' },
+            andino:   { zoneLabel: 'Precordillera',     pp: '950–1.450 mm/año',     temp: 'Fresco · Heladas inv.', suelo: 'Trumao volcánico' }
+        },
+        'NU': {
+            costa:    { zoneLabel: 'Costa de Ñuble',    pp: '750–1.050 mm/año',     temp: 'Suave oceánico',        suelo: 'Granítico franco' },
+            interior: { zoneLabel: 'Valle central',     pp: '820–1.050 mm/año',     temp: 'Verano cálido · Heladas', suelo: 'Trumao y franco-arcilloso' },
+            andino:   { zoneLabel: 'Cordillera',        pp: '1.250–1.850 mm/año',   temp: 'Frío · Nieve invernal', suelo: 'Trumao volcánico suelto' }
+        },
+        'BI': {
+            costa:    { zoneLabel: 'Costa y Nahuelbuta', pp: '1.050–1.650 mm/año',  temp: 'Templado húmedo',       suelo: 'Franco ácido forestal' },
+            interior: { zoneLabel: 'Valle central',     pp: '950–1.250 mm/año',     temp: 'Templado · Viento sur', suelo: 'Arenal o rojo-arcilloso' },
+            andino:   { zoneLabel: 'Precordillera',     pp: '1.500–2.400 mm/año',   temp: 'Frío y nieve invernal', suelo: 'Trumao volcánico' }
+        },
+        'AR': {
+            costa:    { zoneLabel: 'Costa araucana',    pp: '1.250–1.800 mm/año',   temp: 'Húmedo · Pocas heladas', suelo: 'Franco ácido costero' },
+            interior: { zoneLabel: 'Valle central',     pp: '950–1.450 mm/año',     temp: 'Templado · Heladas inv.', suelo: 'Trumao ácido profundo' },
+            andino:   { zoneLabel: 'Zona lacustre/Andes', pp: '1.800–3.000 mm/año', temp: 'Lluvioso · Heladas/nieve', suelo: 'Trumao volcánico poroso' }
+        },
+        'LR': {
+            costa:    { zoneLabel: 'Costa valdiviana',  pp: '2.000–2.800 mm/año',   temp: 'Lluvioso todo el año',  suelo: 'Trumao ácido húmedo' },
+            interior: { zoneLabel: 'Valle central',     pp: '1.350–1.850 mm/año',   temp: 'Templado lluvioso',     suelo: 'Trumao / sectores ñadi' },
+            andino:   { zoneLabel: 'Precordillera lacustre', pp: '2.200–3.400 mm/año', temp: 'Fresco · Heladas inv.', suelo: 'Trumao profundo drenante' }
+        },
+        'LL': {
+            costa:    { zoneLabel: 'Litoral y Chiloé',  pp: '1.800–2.600 mm/año',   temp: 'Húmedo marítimo',       suelo: 'Trumao ácido / ñadi' },
+            interior: { zoneLabel: 'Cuenca Osorno/Llanquihue', pp: '1.350–1.900 mm/año', temp: 'Invierno húmedo · Heladas', suelo: 'Trumao / bajos húmedos' },
+            andino:   { zoneLabel: 'Cordillera austral', pp: '2.500–4.000 mm/año',  temp: 'Hiperlluvioso y frío',  suelo: 'Volcánico orgánico ácido' }
+        },
+        'AY': {
+            costa:    { zoneLabel: 'Litoral y fiordos', pp: '2.500–3.800 mm/año',   temp: 'Muy lluvioso y fresco', suelo: 'Orgánico muy húmedo' },
+            interior: { zoneLabel: 'Microclima lacustre', pp: '250–380 mm/año',     temp: 'Soleado y ventoso',     suelo: 'Franco-arenoso drenante' },
+            andino:   { zoneLabel: 'Valles patagónicos', pp: '650–1.250 mm/año',    temp: 'Heladas fuertes y viento', suelo: 'Ceniza volcánica ácida' }
+        },
+        'MG': {
+            costa:    { zoneLabel: 'Costa magallánica', pp: '380–550 mm/año',       temp: 'Frío · Viento austral', suelo: 'Franco-orgánico ácido' },
+            interior: { zoneLabel: 'Estepa patagónica', pp: '250–380 mm/año',       temp: 'Viento fuerte y heladas', suelo: 'Estepario delgado' },
+            andino:   { zoneLabel: 'Precordillera austral', pp: '550–900 mm/año',   temp: 'Frío, nieve y viento',  suelo: 'Pedregoso bien drenado' }
         }
     };
 
+    /* Fichas base por defecto (cuando aún no se ha elegido región) */
+    function getDefaultCareCards(sp) {
+        return {
+            riego: sp.agua + ' · Regar profundo el 1° y 2° verano.',
+            sol:   sp.sombra + ' · Evitar muros calientes si es de bosque húmedo.',
+            suelo: 'Hoyo de 40×40 cm mezclando tierra local con 30% de compost.',
+            estab: 'Plantar idealmente en otoño-invierno y cubrir la base con mulch.'
+        };
+    }
+
+    /* Evaluación simple, natural y directa para cualquier comprador */
+    function evaluateSpeciesAptitude(sp, regCode, envType, comunaName) {
+        const dist = SPECIES_DIST[sp.name] || {};
+        const regObj = CHILE_REGIONS.find(r => r.code === regCode);
+        const regName = regObj ? regObj.name : regCode;
+        const bioReg = BIOCLIMA_ZONAL[regCode] || BIOCLIMA_ZONAL['RM'];
+        const bio = bioReg[envType] || bioReg.interior;
+        const shortLoc = comunaName ? `${comunaName} (${regName})` : `Región de ${regName}`;
+        const placeName = comunaName || `la Región de ${regName}`;
+
+        const isNative = (dist.regions || []).indexOf(regCode) !== -1;
+        const isCore   = (dist.core || []).indexOf(regCode) !== -1;
+
+        const isFarNorth = ['AP', 'TA', 'AN'].indexOf(regCode) !== -1;
+        const isAtacama  = regCode === 'AT';
+        const isCoquimbo = regCode === 'CO';
+        const isCentral  = ['VA', 'RM', 'OH'].indexOf(regCode) !== -1;
+        const isTrans    = ['MA', 'NU', 'BI'].indexOf(regCode) !== -1;
+        const isSouth    = ['AR', 'LR', 'LL'].indexOf(regCode) !== -1;
+        const isAysen    = regCode === 'AY';
+        const isMag      = regCode === 'MG';
+
+        const hygrophytes = ['Belloto del Norte', 'Olivillo', 'Avellano chileno', 'Arrayán', 'Murta', 'Coihue'];
+        const subHygro    = ['Peumo', 'Maqui', 'Roble hualle', 'Radal'];
+        const sclerophyll = ['Palma chilena', 'Litre', 'Quillay', 'Espino', 'Quebracho', 'Huilmo', 'Maitén'];
+
+        let level = 4;
+        if (isNative) {
+            if (hygrophytes.indexOf(sp.name) !== -1 && (isCoquimbo || isCentral) && envType !== 'costa') {
+                level = 3;
+            } else if ((sp.name === 'Avellano chileno' || sp.name === 'Murta' || sp.name === 'Olivillo') && ['MA', 'NU'].indexOf(regCode) !== -1 && envType === 'interior') {
+                level = 3;
+            } else if ((sp.name === 'Maqui' || sp.name === 'Roble hualle') && (isCoquimbo || isCentral) && envType === 'interior') {
+                level = 3;
+            } else if (sp.name === 'Peumo' && isCoquimbo && envType !== 'costa') {
+                level = 3;
+            } else if ((sp.name === 'Palma chilena' || sp.name === 'Quebracho' || sp.name === 'Belloto del Norte') && envType === 'andino') {
+                level = 3;
+            } else if ((sp.name === 'Litre' || sp.name === 'Quillay' || sp.name === 'Espino') && regCode === 'AR' && envType !== 'interior') {
+                level = 3;
+            } else if (sp.name === 'Murta' && isSouth && envType === 'andino') {
+                level = 3;
+            } else if (sp.name === 'Araucaria' && envType !== 'andino' && !(regCode === 'BI' && envType === 'costa') && !(regCode === 'AR' && envType === 'costa')) {
+                level = 2;
+            } else if (isCore) {
+                level = 1;
+            } else {
+                level = 2;
+            }
+        } else {
+            if (isFarNorth) {
+                if (envType === 'andino') {
+                    level = (['Maitén', 'Espino', 'Quillay'].indexOf(sp.name) !== -1 && regCode === 'AN') ? 3 : 4;
+                } else if (['Espino', 'Quebracho', 'Litre', 'Quillay', 'Palma chilena', 'Maitén', 'Huilmo'].indexOf(sp.name) !== -1) {
+                    level = 3;
+                } else if (envType === 'costa' && ['Peumo', 'Belloto del Norte'].indexOf(sp.name) !== -1) {
+                    level = 3;
+                } else {
+                    level = 4;
+                }
+            } else if (isAtacama) {
+                if (['Litre', 'Quillay', 'Quebracho', 'Palma chilena', 'Peumo', 'Huilmo', 'Maqui'].indexOf(sp.name) !== -1) {
+                    level = (envType === 'andino' && ['Quebracho', 'Belloto del Norte'].indexOf(sp.name) !== -1) ? 4 : 3;
+                } else if (envType === 'costa' && ['Belloto del Norte', 'Olivillo', 'Arrayán'].indexOf(sp.name) !== -1) {
+                    level = 3;
+                } else {
+                    level = 4;
+                }
+            } else if (isCoquimbo) {
+                if (['Roble hualle', 'Arrayán', 'Murta', 'Araucaria', 'Avellano chileno', 'Coihue'].indexOf(sp.name) !== -1) {
+                    level = (envType === 'costa' || ['Roble hualle', 'Arrayán', 'Murta', 'Araucaria'].indexOf(sp.name) !== -1) ? 3 : 4;
+                } else {
+                    level = 3;
+                }
+            } else if (isCentral) {
+                level = 3;
+            } else if (isTrans) {
+                if (envType === 'andino' && ['Belloto del Norte', 'Quebracho', 'Palma chilena'].indexOf(sp.name) !== -1) {
+                    level = 4;
+                } else {
+                    level = 3;
+                }
+            } else if (isSouth) {
+                if (envType === 'andino' && ['Belloto del Norte', 'Quebracho', 'Espino', 'Palma chilena', 'Litre'].indexOf(sp.name) !== -1) {
+                    level = 4;
+                } else if (regCode === 'LL' && ['Espino', 'Quebracho', 'Belloto del Norte', 'Litre'].indexOf(sp.name) !== -1) {
+                    level = (envType === 'costa' && sp.name === 'Belloto del Norte') ? 3 : 4;
+                } else {
+                    level = 3;
+                }
+            } else if (isAysen) {
+                if (['Araucaria', 'Avellano chileno', 'Roble hualle', 'Radal', 'Huilmo', 'Olivillo'].indexOf(sp.name) !== -1) {
+                    level = (sp.name === 'Olivillo' && envType !== 'costa') ? 4 : 3;
+                } else if (envType === 'interior' && ['Quillay', 'Peumo'].indexOf(sp.name) !== -1) {
+                    level = 3;
+                } else {
+                    level = 4;
+                }
+            } else if (isMag) {
+                level = (['Araucaria', 'Coihue', 'Arrayán', 'Maitén', 'Maqui', 'Huilmo'].indexOf(sp.name) !== -1) ? 3 : 4;
+            }
+        }
+
+        if (isAysen && isNative && envType !== 'costa' && ['Arrayán', 'Murta', 'Maitén', 'Maqui'].indexOf(sp.name) !== -1) {
+            level = 3;
+        }
+
+        let cond = '';
+        let justificacion = '';
+        let riego = '';
+        let sol = '';
+        let suelo = '';
+        let estab = '';
+
+        if (level === 3) {
+            /* 1. NORTE GRANDE Y ATACAMA */
+            if (isFarNorth || isAtacama) {
+                if (sclerophyll.indexOf(sp.name) !== -1) {
+                    cond = `Resiste el sol y calor del norte con riego de apoyo y suelo sin sales.`;
+                    justificacion = `Tolera muy bien el sol y el aire seco de ${placeName}, pero como casi no llueve (${bio.pp}), necesita riego periódico y tierra dulce libre de sales.`;
+                    riego = `1 vez por semana en verano y cada 12–15 días en invierno (riegos profundos).`;
+                    sol   = envType === 'costa' ? `Pleno sol · La brisa marina le favorece.` : `Pleno sol · Sombra ligera solo el 1° verano.`;
+                    suelo = `Renovar el hoyo con 50% tierra franca lavada, compost y arena.`;
+                    estab = `Plantar en otoño-invierno y cubrir la taza con mulch o gravilla.`;
+                } else {
+                    cond = `Viable en sectores con brisa costera, semisombra y riego constante.`;
+                    justificacion = `Es un árbol de ambientes frescos. En ${placeName} se logra bien si aprovechas la humedad costera, lo pones en semisombra y mantienes su tierra húmeda.`;
+                    riego = `2 a 3 veces por semana todo el año, sin dejar secar la tierra.`;
+                    sol   = `Semisombra · Protegido del sol fuerte de la tarde.`;
+                    suelo = `Tierra rica en compost y hoja, libre de sales.`;
+                    estab = `Ubicar protegido del viento seco y cubrir la base con corteza.`;
+                }
+            }
+            /* 2. COQUIMBO Y ZONA CENTRAL */
+            else if (isCoquimbo || isCentral || (isTrans && envType === 'interior' && (hygrophytes.indexOf(sp.name) !== -1 || subHygro.indexOf(sp.name) !== -1))) {
+                if (sp.name === 'Araucaria') {
+                    cond = `Cuidar del sol fuerte de tarde los primeros veranos y usar suelo que drene muy bien.`;
+                    justificacion = `Viene de bosques fríos y lluviosos del sur. En ${placeName} (${bio.pp}) crece muy bien si evitas que el calor de tarde la queme de joven y no encharcas sus raíces.`;
+                    riego = `Riego profundo cada 7–10 días en verano, sin apozar el tronco.`;
+                    sol   = `Sol de mañana y semisombra en las tardes de verano (primeros 3 años).`;
+                    suelo = `Tierra suelta y ácida · Mezclar 30% de arena gruesa o gravilla.`;
+                    estab = `Plantar en otoño y cubrir el suelo con corteza de pino.`;
+                } else if (sp.name === 'Avellano chileno') {
+                    cond = `Requiere semisombra, riego constante en verano y tierra de hoja sin fertilizantes químicos.`;
+                    justificacion = `Es nativo de bosques húmedos del sur. En ${placeName} necesita protección frente al calor seco del verano y suelo ácido rico en hoja.`;
+                    riego = `2 a 3 veces por semana en primavera y verano (tierra siempre fresca).`;
+                    sol   = `Semisombra o sol suave de mañana (orientación Sur u Oriente).`;
+                    suelo = `Tierra ácida con abundante compost · Nunca usar abonos con fósforo.`;
+                    estab = `Mantener una capa gruesa de hojas secas (mulch) en su base.`;
+                } else if (hygrophytes.indexOf(sp.name) !== -1) {
+                    cond = `Necesita semisombra fresca y riego frecuente durante los meses secos.`;
+                    justificacion = `En la naturaleza busca quebradas húmedas o bordes de agua. En ${placeName} (${bio.pp}) se da perfecto en un rincón fresco del jardín con riego regular en verano.`;
+                    riego = `2 a 3 veces por semana en verano · No dejar que la tierra se seque.`;
+                    sol   = `Semisombra o sol de mañana · Lejos de muros calientes al poniente.`;
+                    suelo = `Tierra rica en compost y tierra de hoja que retenga humedad.`;
+                    estab = `Cubrir la base con 8 cm de mulch para conservar la frescura.`;
+                } else if (subHygro.indexOf(sp.name) !== -1) {
+                    cond = `En valles interiores requiere riego de apoyo en verano y mulch en la base.`;
+                    justificacion = `Aunque es nativo de la zona, en ${placeName} el verano es largo y seco (${bio.pp}), por lo que necesita riego de apoyo para crecer sano y frondoso.`;
+                    riego = `2 riegos profundos por semana de octubre a abril.`;
+                    sol   = sp.name === 'Roble hualle' ? `Sol directo, evitando sol poniente extremo el 1° verano.` : `Sol de mañana o media sombra luminosa.`;
+                    suelo = `Tierra suelta mezclada con 30–40% de compost orgánico.`;
+                    estab = `Plantar en otoño-invierno con una buena taza de riego y mulch.`;
+                } else {
+                    cond = `En precordillera ubicar a pleno sol mirando al Norte y cuidar de heladas juveniles.`;
+                    justificacion = `Resiste muy bien la sequía, pero en sectores precordilleranos de ${placeName} conviene protegerla de las heladas invernales durante sus primeros años.`;
+                    riego = `Moderado cada 7–10 días en verano · Suspender en invierno.`;
+                    sol   = `Pleno sol mirando al Norte (ideal cerca de muros que guarden calor).`;
+                    suelo = `Suelo bien drenado con 30% de arena o gravilla.`;
+                    estab = `Cubrir con malla antiheladas en las noches más frías los 2 primeros inviernos.`;
+                }
+            }
+            /* 3. CENTRO-SUR Y SUR HÚMEDO (MAULE A LOS LAGOS) */
+            else if (isTrans || isSouth) {
+                if (sclerophyll.indexOf(sp.name) !== -1 || sp.name === 'Peumo' || sp.name === 'Belloto del Norte') {
+                    cond = `Plantar a pleno sol y en un lugar alto o drenado para evitar exceso de agua en invierno.`;
+                    justificacion = `Viene de la zona central más seca. En ${placeName} llueve bastante (${bio.pp}), por lo que el secreto es darle pleno sol y un suelo donde el agua de lluvia escurra rápido.`;
+                    riego = `Solo en semanas sin lluvia de enero-febrero · No regar en invierno.`;
+                    sol   = `Pleno sol mirando al Norte, despejada de la sombra de otros árboles.`;
+                    suelo = `Plantar en lomaje o camellón mezclando 35% de arena o gravilla.`;
+                    estab = `Plantar a salida de invierno o primavera · Evitar sectores bajos que se apocen.`;
+                } else {
+                    cond = `En zonas cordilleranas ubicar abrigada de las heladas fuertes y la nieve.`;
+                    justificacion = `Le encanta la humedad del sur, pero en sectores cordilleranos fríos de ${placeName} necesita un rincón abrigado de las heladas intensas de invierno.`;
+                    riego = `La lluvia local la mantiene casi todo el año · Regar solo en veranos secos.`;
+                    sol   = `Semisombra protegida bajo árboles más grandes o junto a un muro Norte.`;
+                    suelo = `Su suelo trumao local es ideal · Añadir compost y hojas en la base.`;
+                    estab = `Plantar en primavera cuando pasen las heladas más fuertes.`;
+                }
+            }
+            /* 4. AYSÉN Y MAGALLANES */
+            else if (isAysen || isMag) {
+                if (sp.name === 'Araucaria') {
+                    cond = `Resiste el frío y la nieve · Ubicar a pleno sol y protegida del viento los primeros años.`;
+                    justificacion = `Soporta perfectamente las heladas y nieve de ${placeName}, pero como el verano es corto y ventoso, necesita pleno sol y reparo del viento cuando es pequeña.`;
+                    riego = (isMag || envType === 'interior') ? `1 vez por semana en verano porque el viento seca el suelo.` : `Cubierto por la lluvia local · Priorizar buen drenaje.`;
+                    sol   = `Pleno sol mirando al Norte para aprovechar toda la luz y calor del verano.`;
+                    suelo = `Sector alto con muy buen drenaje (mezclar arena gruesa o gravilla).`;
+                    estab = `Plantar en primavera e instalar cortaviento los primeros 3 años.`;
+                } else {
+                    cond = `Ubicar en un rincón soleado y muy bien protegido del viento austral.`;
+                    justificacion = `Resiste bien el frío de ${placeName}, pero los vientos fuertes de primavera y verano pueden deshidratar sus hojas si no cuenta con un lugar abrigado.`;
+                    riego = `Riego semanal en primavera-verano para compensar el viento secante.`;
+                    sol   = `Rincón abrigado mirando al Norte (junto a casa, cerco o cortaviento).`;
+                    suelo = `Suelo franco bien drenado con abundante compost.`;
+                    estab = `Plantar en primavera con tutor firme y protección cortaviento.`;
+                }
+            }
+        } else if (level === 1 || level === 2) {
+            cond = level === 1
+                ? `Ideal para tu zona · Crece de forma natural y con mínimo cuidado en ${shortLoc}.`
+                : `Muy buena adaptación al clima y lluvias de ${shortLoc}.`;
+            justificacion = `Es nativa de tu zona y está totalmente adaptada al régimen de lluvias (${bio.pp}) y temperaturas de ${placeName}. Crece sana y firme con cuidados básicos de jardín.`;
+            riego = `Riego semanal durante sus primeros 2 veranos; luego se mantiene casi sola.`;
+            sol   = `Ubicar en ${sp.sombra.toLowerCase()}.`;
+            suelo = `Se adapta muy bien a tu tierra local · Añadir compost al plantar.`;
+            estab = `Ideal plantar entre otoño y fines de invierno con mulch en la base.`;
+        } else {
+            cond = `Clima extremo para esta especie en exterior en ${shortLoc}.`;
+            justificacion = `El clima de ${placeName} (${bio.temp.toLowerCase()}) es muy extremo para esta especie en patio abierto. Te sugerimos elegir una de las especies recomendadas para tu comuna.`;
+            riego = `Solo viable bajo techo o invernadero con riego controlado.`;
+            sol   = `En interior luminoso o invernadero protegido.`;
+            suelo = `Macetero grande con sustrato drenante.`;
+            estab = `Mantener bajo resguardo del clima exterior.`;
+        }
+
+        const badgeMap = {
+            1: { label: 'Muy apta',        badgeClass: 'bg-reforestacion-pack/15 text-reforestacion-pack border border-reforestacion-pack/30 font-semibold' },
+            2: { label: 'Apta',            badgeClass: 'bg-surface-container-high text-tarro-nativo border border-tarro-nativo/15 font-medium' },
+            3: { label: 'Apta con manejo', badgeClass: 'bg-amber-100 text-amber-900 border border-amber-300 font-semibold' },
+            4: { label: 'No apta',         badgeClass: 'bg-surface-container text-on-surface-variant/60 border border-tarro-nativo/10' }
+        };
+
+        return {
+            level,
+            label: badgeMap[level].label,
+            badgeClass: badgeMap[level].badgeClass,
+            cond,
+            shortLoc,
+            bio,
+            justificacion,
+            riego,
+            sol,
+            suelo,
+            estab
+        };
+    }
+
     const cbRegionSel = document.getElementById('cb-region');
-    const cbComunaInp = document.getElementById('cb-comuna');
+    const cbComunaSel = document.getElementById('cb-comuna');
     const cbBtn       = document.getElementById('cb-btn');
     const cbClearBtn  = document.getElementById('cb-clear');
     const cbResult    = document.getElementById('cb-result');
     const cbResBadge  = document.getElementById('cb-res-badge');
     const cbResTitle  = document.getElementById('cb-res-title');
     const cbResNote   = document.getElementById('cb-res-note');
-    const cbResSub    = document.getElementById('cb-res-subtitle');
     const cbResList   = document.getElementById('cb-res-list');
     const cbToProject = document.getElementById('cb-to-project');
 
-    function normStr(str) {
-        return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const smRegSel    = document.getElementById('sm-reg-sel');
+    const smComSel    = document.getElementById('sm-com-sel');
+    const smManejoEmpty   = document.getElementById('sm-manejo-empty');
+    const smManejoContent = document.getElementById('sm-manejo-content');
+
+    function populateComunasSelect(selectEl, regCode, selectedVal) {
+        if (!selectEl) return;
+        if (!regCode || !REGIONES_COMUNAS[regCode]) {
+            selectEl.innerHTML = '<option value="">2. Comuna…</option>';
+            selectEl.disabled = true;
+            return;
+        }
+        const comunas = REGIONES_COMUNAS[regCode];
+        selectEl.disabled = false;
+        selectEl.innerHTML = `<option value="__ALL__">Todas las comunas</option>` +
+            comunas.map((c, idx) => `<option value="${idx}">${c.name}</option>`).join('');
+        if (selectedVal !== undefined && selectedVal !== null && selectedVal !== '') {
+            selectEl.value = selectedVal;
+        }
     }
 
-    function runBotanicalAdvisor() {
-        const rawComuna = (cbComunaInp ? cbComunaInp.value.trim() : '');
-        const normCom   = normStr(rawComuna);
-        let regCode     = cbRegionSel ? cbRegionSel.value : '';
-        let envType     = '';
+    function getActiveZoneState(fromModal) {
+        const regCode = fromModal
+            ? (smRegSel ? smRegSel.value : '')
+            : (cbRegionSel && cbRegionSel.value ? cbRegionSel.value : (smRegSel ? smRegSel.value : ''));
+        if (!regCode) return { regCode: '', comVal: '__ALL__', envType: 'interior', comunaName: '' };
+        const comunas = REGIONES_COMUNAS[regCode] || [];
+        const comVal = fromModal
+            ? (smComSel ? smComSel.value : '__ALL__')
+            : (cbComunaSel && cbComunaSel.value ? cbComunaSel.value : (smComSel ? smComSel.value : '__ALL__'));
+        const comObj = (comVal !== '' && comVal !== '__ALL__') ? comunas[+comVal] : null;
+        return {
+            regCode,
+            comVal: comObj ? String(comVal) : '__ALL__',
+            envType: comObj ? comObj.env : 'interior',
+            comunaName: comObj ? comObj.name : ''
+        };
+    }
 
-        if (normCom && COMUNA_TO_REG[normCom]) {
-            regCode = COMUNA_TO_REG[normCom].reg;
-            envType = COMUNA_TO_REG[normCom].env;
-            if (cbRegionSel) cbRegionSel.value = regCode;
-        } else if (normCom) {
-            Object.keys(COMUNA_TO_REG).forEach(k => {
-                if (!regCode && (normCom.indexOf(k) !== -1 || k.indexOf(normCom) !== -1)) {
-                    regCode = COMUNA_TO_REG[k].reg;
-                    envType = COMUNA_TO_REG[k].env;
-                    if (cbRegionSel) cbRegionSel.value = regCode;
-                }
+    function updateModalManejoBox(sp) {
+        if (!sp || !smManejoContent || !smManejoEmpty) return;
+        const st = getActiveZoneState(false);
+        if (smRegSel && smRegSel.value !== st.regCode) {
+            smRegSel.value = st.regCode;
+            populateComunasSelect(smComSel, st.regCode, st.comVal);
+        } else if (smComSel && !smComSel.disabled && smComSel.value !== st.comVal) {
+            smComSel.value = st.comVal;
+        }
+
+        const badgeEl     = document.getElementById('sm-apt-badge');
+        const placeEl     = document.getElementById('sm-apt-place');
+        const justBox     = document.getElementById('sm-justificacion-box');
+        const justTitle   = document.getElementById('sm-just-title');
+        const justText    = document.getElementById('sm-just-text');
+        const wrapEl      = document.getElementById('sm-manejo-wrap');
+        const headingTxt  = document.getElementById('sm-cards-heading-text');
+        const locPill     = document.getElementById('sm-cards-loc-pill');
+        const cardIds     = ['sm-card-riego', 'sm-card-sol', 'sm-card-suelo', 'sm-card-estab'];
+
+        if (!st.regCode) {
+            /* Sin zona seleccionada: mostramos fichas generales en la izquierda y selector limpio en la derecha */
+            smManejoEmpty.classList.remove('hidden');
+            smManejoContent.classList.add('hidden');
+            badgeEl.classList.add('hidden');
+            placeEl.textContent = 'Elige tu región y comuna para evaluar';
+            wrapEl.className = 'rounded-2xl border border-tarro-nativo/15 bg-surface p-4 space-y-2.5 shadow-xs transition-all';
+            headingTxt.textContent = 'Guía rápida de plantación';
+            locPill.textContent = 'Recomendación general';
+            cardIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = 'bg-surface-container-low rounded-xl p-3 border border-tarro-nativo/10';
+            });
+            const def = getDefaultCareCards(sp);
+            document.getElementById('sm-man-riego').textContent = def.riego;
+            document.getElementById('sm-man-sol').textContent   = def.sol;
+            document.getElementById('sm-man-suelo').textContent = def.suelo;
+            document.getElementById('sm-man-estab').textContent = def.estab;
+            return;
+        }
+
+        smManejoEmpty.classList.add('hidden');
+        smManejoContent.classList.remove('hidden');
+        badgeEl.classList.remove('hidden');
+
+        const apt = evaluateSpeciesAptitude(sp, st.regCode, st.envType, st.comunaName);
+
+        badgeEl.className = `shrink-0 px-2.5 py-1 rounded-full font-label-caps text-[10px] ${apt.badgeClass}`;
+        badgeEl.textContent = apt.label;
+        placeEl.textContent = `Evaluando: ${apt.shortLoc}`;
+
+        document.getElementById('sm-clima-pp').textContent    = apt.bio.pp;
+        document.getElementById('sm-clima-temp').textContent  = apt.bio.temp;
+        document.getElementById('sm-clima-suelo').textContent = apt.bio.suelo;
+
+        if (apt.level === 3) {
+            wrapEl.className = 'rounded-2xl border-2 border-amber-300 bg-surface p-4 space-y-2.5 shadow-xs transition-all';
+            justBox.className = 'rounded-xl p-2.5 text-xs leading-snug border bg-amber-50 border-amber-200 text-amber-950';
+            justTitle.textContent = `¿Por qué requiere manejo en ${apt.shortLoc}?`;
+            headingTxt.textContent = `Manejo necesario para tu zona`;
+            locPill.textContent = apt.shortLoc;
+            cardIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = 'bg-amber-50/60 rounded-xl p-3 border border-amber-200';
+            });
+        } else if (apt.level === 1 || apt.level === 2) {
+            wrapEl.className = 'rounded-2xl border border-reforestacion-pack/35 bg-surface p-4 space-y-2.5 shadow-xs transition-all';
+            justBox.className = 'rounded-xl p-2.5 text-xs leading-snug border bg-reforestacion-pack/10 border-reforestacion-pack/20 text-tarro-nativo';
+            justTitle.textContent = `Excelente compatibilidad en ${apt.shortLoc}`;
+            headingTxt.textContent = `Cuidados recomendados en tu zona`;
+            locPill.textContent = apt.shortLoc;
+            cardIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = 'bg-surface-container-low rounded-xl p-3 border border-reforestacion-pack/20';
+            });
+        } else {
+            wrapEl.className = 'rounded-2xl border border-tarro-nativo/15 bg-surface p-4 space-y-2.5 shadow-xs transition-all';
+            justBox.className = 'rounded-xl p-2.5 text-xs leading-snug border bg-surface-container-low border-tarro-nativo/15 text-on-surface-variant';
+            justTitle.textContent = `No recomendada al aire libre en ${apt.shortLoc}`;
+            headingTxt.textContent = `Condición especial`;
+            locPill.textContent = apt.shortLoc;
+            cardIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = 'bg-surface-container-low rounded-xl p-3 border border-tarro-nativo/10';
             });
         }
 
+        justText.textContent = apt.justificacion;
+        document.getElementById('sm-man-riego').textContent = apt.riego;
+        document.getElementById('sm-man-sol').textContent   = apt.sol;
+        document.getElementById('sm-man-suelo').textContent = apt.suelo;
+        document.getElementById('sm-man-estab').textContent = apt.estab;
+    }
+
+    if (smRegSel) {
+        smRegSel.addEventListener('change', () => {
+            const val = smRegSel.value;
+            populateComunasSelect(smComSel, val, '__ALL__');
+            if (cbRegionSel) {
+                cbRegionSel.value = val;
+                populateComunasSelect(cbComunaSel, val, '__ALL__');
+                if (val) runBotanicalAdvisor();
+            }
+            if (smCurrent) updateModalManejoBox(smCurrent);
+        });
+    }
+
+    if (smComSel) {
+        smComSel.addEventListener('change', () => {
+            if (cbComunaSel && !cbComunaSel.disabled) {
+                cbComunaSel.value = smComSel.value;
+                if (cbRegionSel && cbRegionSel.value) runBotanicalAdvisor();
+            }
+            if (smCurrent) updateModalManejoBox(smCurrent);
+        });
+    }
+
+    function runBotanicalAdvisor() {
+        const regCode = cbRegionSel ? cbRegionSel.value : '';
         if (!regCode) {
             if (cbRegionSel) cbRegionSel.focus();
             return;
         }
 
         const regObj = CHILE_REGIONS.find(r => r.code === regCode);
-        const placeLabel = rawComuna ? `${rawComuna} (Región de ${regObj ? regObj.name : regCode})` : `Región de ${regObj ? regObj.name : regCode}`;
+        const comunas = REGIONES_COMUNAS[regCode] || [];
+        const comVal = cbComunaSel ? cbComunaSel.value : '__ALL__';
+        const comObj = (comVal !== '' && comVal !== '__ALL__') ? comunas[+comVal] : null;
+        const envType = comObj ? comObj.env : 'interior';
+        const comunaName = comObj ? comObj.name : '';
+        const placeLabel = comObj
+            ? `${comObj.name}, Región de ${regObj ? regObj.name : regCode}`
+            : `Región de ${regObj ? regObj.name : regCode}`;
 
-        /* Buscamos especies con presencia silvestre natural en esa región */
-        const nativeMatches = [];
-        SPECIES.forEach((sp, idx) => {
-            const dist = SPECIES_DIST[sp.name];
-            if (dist && dist.regions.indexOf(regCode) !== -1) {
-                const isCore = (dist.core || []).indexOf(regCode) !== -1;
-                nativeMatches.push({ sp, idx, dist, isCore });
-            }
+        if (smRegSel) {
+            smRegSel.value = regCode;
+            populateComunasSelect(smComSel, regCode, comObj ? String(comVal) : '__ALL__');
+        }
+
+        const evaluated = SPECIES.map((sp, idx) => {
+            const apt = evaluateSpeciesAptitude(sp, regCode, envType, comunaName);
+            return { sp, idx, apt };
         });
 
-        nativeMatches.sort((a, b) => (b.isCore ? 1 : 0) - (a.isCore ? 1 : 0));
+        const viable = evaluated.filter(item => item.apt.level <= 3).sort((a, b) => a.apt.level - b.apt.level);
 
         cbResult.classList.remove('hidden');
         if (cbClearBtn) {
@@ -1585,82 +2181,53 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
             cbClearBtn.classList.add('flex');
         }
 
-        if (nativeMatches.length > 0) {
-            const envHint = envType === 'costa'
-                ? ' Al ser zona con influencia costera, las especies de quebrada húmeda y bosque esclerófilo/templado tendrán una adaptación sobresaliente.'
-                : (envType === 'andino'
-                    ? ' Al estar en sector precordillerano o interior de mayor amplitud térmica, prioriza buena exposición y resguardo de heladas tempranas para ejemplares jóvenes.'
-                    : '');
+        const muyAptasCount = viable.filter(v => v.apt.level === 1).length;
+        const aptasCount    = viable.filter(v => v.apt.level === 2).length;
+        const manejoCount   = viable.filter(v => v.apt.level === 3).length;
 
-            cbResBadge.textContent = `${nativeMatches.length} especies nativas de tu zona`;
-            cbResTitle.textContent = `Especies compatibles con tu terreno en ${placeLabel}`;
-            cbResNote.textContent = `Estas especies forman parte de la distribución natural verificada de tu región, por lo que están evolutivamente adaptadas a su régimen de lluvias y temperaturas.${envHint}`;
-            cbResSub.textContent = 'Toca una especie para ver su ficha, mapa y requerimientos:';
+        cbResBadge.textContent = `${viable.length} especies recomendadas`;
+        cbResTitle.textContent = `Árboles compatibles con ${placeLabel}`;
+        if (muyAptasCount + aptasCount > 0) {
+            cbResNote.textContent = `Tienes ${muyAptasCount + aptasCount} especies que se dan de forma natural en tu zona${manejoCount ? ` y ${manejoCount} que puedes plantar con cuidados sencillos (toca cualquiera para ver sus fichas de riego, sol y suelo).` : '.'}`;
+        } else {
+            cbResNote.textContent = `Seleccionamos ${manejoCount} especies que se adaptan bien a ${placeLabel} con los cuidados indicados en cada ficha.`;
+        }
 
-            cbResList.innerHTML = nativeMatches.map(({ sp, idx, isCore }) => `
-                <button type="button" data-adv-sp="${idx}" class="text-left bg-surface-container-low hover:bg-surface rounded-xl p-3 border ${isCore ? 'border-reforestacion-pack/45' : 'border-tarro-nativo/10'} hover:border-reforestacion-pack transition-all flex items-center gap-3 group">
-                    <img src="${sp.img}" onerror="resolveProjectImg(this, '${FALLBACK_IMG}')" alt="${sp.name}" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-surface-container-high"/>
+        cbResList.innerHTML = viable.map(({ sp, idx, apt }) => `
+            <button type="button" data-adv-sp="${idx}" class="text-left bg-surface-container-low hover:bg-surface rounded-xl p-3.5 border ${apt.level === 1 ? 'border-reforestacion-pack/40' : (apt.level === 3 ? 'border-amber-300 bg-amber-50/35' : 'border-tarro-nativo/10')} hover:border-reforestacion-pack transition-all flex flex-col justify-between gap-2 group shadow-2xs">
+                <div class="flex items-center gap-3 w-full">
+                    <img src="${sp.img}" onerror="resolveProjectImg(this, '${FALLBACK_IMG}')" alt="${sp.name}" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-surface-container-high"/>
                     <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-1">
+                        <div class="flex items-center justify-between gap-1.5">
                             <span class="font-body-md font-semibold text-sm text-tarro-nativo group-hover:text-reforestacion-pack truncate">${sp.name}</span>
-                            <span class="shrink-0 px-2 py-0.5 rounded-full font-label-caps text-[9px] ${isCore ? 'bg-tarro-nativo text-solar-accent' : 'bg-reforestacion-pack/15 text-tarro-nativo'}">${isCore ? 'Núcleo óptimo' : 'Nativa local'}</span>
+                            <span class="shrink-0 px-2 py-0.5 rounded-md font-label-caps text-[9px] ${apt.badgeClass}">${apt.label}</span>
                         </div>
                         <p class="text-[11px] text-on-surface-variant truncate mt-0.5">${sp.agua} · ${sp.sombra}</p>
                         <p class="text-[11px] font-medium ${sp.stock === false ? 'text-amber-700' : 'text-reforestacion-pack'}">${sp.stock === false ? 'En crecimiento (solicitar aviso)' : clp(sp.price) + ' c/u'}</p>
                     </div>
-                </button>
-            `).join('');
+                </div>
+                <div class="border-t border-tarro-nativo/10 pt-2 w-full flex items-center justify-between gap-2">
+                    <p class="text-[11px] text-on-surface-variant leading-snug line-clamp-2">${apt.cond}</p>
+                    <span class="shrink-0 text-[10px] font-semibold ${apt.level === 3 ? 'text-amber-800' : 'text-reforestacion-pack'} group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
+                </div>
+            </button>
+        `).join('');
 
-            updateChileMap('side', nativeMatches[0].sp);
-        } else {
-            const advice = regCode === 'MG' ? EXTREME_ZONE_ADVICE['MG'] : EXTREME_ZONE_ADVICE['NORTH'];
-            cbResBadge.textContent = 'Recomendación por autoecología';
-            cbResTitle.textContent = `${advice.title} — ${placeLabel}`;
-            cbResNote.textContent = advice.note;
-            cbResSub.textContent = 'Especies del catálogo viables bajo estas condiciones de sitio:';
-
-            cbResList.innerHTML = advice.recs.map(rec => {
-                const idx = SPECIES.findIndex(s => s.name === rec.name);
-                const sp = SPECIES[idx];
-                if (!sp) return '';
-                return `
-                <button type="button" data-adv-sp="${idx}" class="text-left bg-surface-container-low hover:bg-surface rounded-xl p-3.5 border border-amber-300/70 hover:border-reforestacion-pack transition-all flex flex-col justify-between gap-2 group">
-                    <div class="flex items-center gap-3">
-                        <img src="${sp.img}" onerror="resolveProjectImg(this, '${FALLBACK_IMG}')" alt="${sp.name}" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-surface-container-high"/>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="font-body-md font-semibold text-sm text-tarro-nativo group-hover:text-reforestacion-pack truncate">${sp.name}</span>
-                                <span class="shrink-0 px-2 py-0.5 rounded-full font-label-caps text-[9px] bg-amber-100 text-amber-800">Con manejo de sitio</span>
-                            </div>
-                            <span class="text-[11px] italic text-on-surface-variant block truncate">${sp.sci}</span>
-                        </div>
-                    </div>
-                    <p class="text-[11px] text-on-surface-variant leading-relaxed border-t border-tarro-nativo/10 pt-2">${rec.cond}</p>
-                </button>`;
-            }).join('');
-
-            const firstRecSp = SPECIES.find(s => s.name === advice.recs[0].name);
-            if (firstRecSp) updateChileMap('side', firstRecSp);
+        if (viable.length > 0) {
+            updateChileMap('side', viable[0].sp);
         }
     }
 
-    if (cbComunaInp) {
-        cbComunaInp.addEventListener('input', () => {
-            const normCom = normStr(cbComunaInp.value);
-            if (COMUNA_TO_REG[normCom] && cbRegionSel) {
-                cbRegionSel.value = COMUNA_TO_REG[normCom].reg;
-                runBotanicalAdvisor();
-            }
-        });
-        cbComunaInp.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                runBotanicalAdvisor();
-            }
+    if (cbRegionSel) {
+        cbRegionSel.addEventListener('change', () => {
+            populateComunasSelect(cbComunaSel, cbRegionSel.value, '__ALL__');
+            if (cbRegionSel.value) runBotanicalAdvisor();
         });
     }
-    if (cbRegionSel) {
-        cbRegionSel.addEventListener('change', runBotanicalAdvisor);
+    if (cbComunaSel) {
+        cbComunaSel.addEventListener('change', () => {
+            if (cbRegionSel && cbRegionSel.value) runBotanicalAdvisor();
+        });
     }
     if (cbBtn) {
         cbBtn.addEventListener('click', runBotanicalAdvisor);
@@ -1668,7 +2235,9 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
     if (cbClearBtn) {
         cbClearBtn.addEventListener('click', () => {
             if (cbRegionSel) cbRegionSel.value = '';
-            if (cbComunaInp) cbComunaInp.value = '';
+            populateComunasSelect(cbComunaSel, '', '');
+            if (smRegSel) smRegSel.value = '';
+            populateComunasSelect(smComSel, '', '');
             cbResult.classList.add('hidden');
             cbClearBtn.classList.add('hidden');
             cbClearBtn.classList.remove('flex');
@@ -1681,17 +2250,19 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
             const i = +btn.dataset.advSp;
             if (SPECIES[i]) {
                 updateChileMap('side', SPECIES[i]);
-                openSpeciesModal(i);
+                openSpeciesModal(i, true);
             }
         });
     }
     if (cbToProject) {
         cbToProject.addEventListener('click', () => {
-            const rawComuna = cbComunaInp ? cbComunaInp.value.trim() : '';
             const regCode = cbRegionSel ? cbRegionSel.value : '';
             const regObj = CHILE_REGIONS.find(r => r.code === regCode);
-            const locStr = rawComuna
-                ? (regObj ? `${rawComuna}, ${regObj.name}` : rawComuna)
+            const comunas = REGIONES_COMUNAS[regCode] || [];
+            const comVal = cbComunaSel ? cbComunaSel.value : '__ALL__';
+            const comObj = (comVal !== '' && comVal !== '__ALL__') ? comunas[+comVal] : null;
+            const locStr = comObj
+                ? `${comObj.name}, ${regObj ? regObj.name : regCode}`
                 : (regObj ? `Región de ${regObj.name}` : '');
             const asComunaEl = document.getElementById('as-comuna');
             if (asComunaEl && locStr) asComunaEl.value = locStr;
@@ -1720,7 +2291,7 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
     const smBadge = document.getElementById('sm-badge');
     let smCurrent = null;
 
-    function openSpeciesModal(i) {
+    function openSpeciesModal(i, fromAdvisor) {
         const sp = SPECIES[i];
         smCurrent = sp;
         if (smImg.parentElement) smImg.parentElement.classList.remove('sk-done');
@@ -1742,6 +2313,7 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
         }
         updateModalStock(sp);
         updateChileMap('modal', sp);
+        updateModalManejoBox(sp);
         smPanel.scrollTop = 0;
         lockBackground();
         smModal.classList.remove('hidden');
