@@ -316,7 +316,7 @@
 <!-- Columna visual -->
 <div class="lg:col-span-5">
 <div class="relative h-[400px] rounded-2xl overflow-hidden shadow-md border border-tarro-nativo/10 bg-surface-container-high group img-skeleton">
-<img src="https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/Plantas%20formato%2014x21.jpg" onerror="resolveProjectImg(this, 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/bolsa-14x21.jpg')" alt="Árboles nativos en bolsa de 14x21 cm listos para plantar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+<img src="https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/Plantas%20formato%2014x21.jpg?v=20261214" onerror="resolveProjectImg(this, 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/bolsa-14x21.jpg')" alt="Árboles nativos en bolsa de 14x21 cm listos para plantar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
 <div class="absolute inset-0 bg-gradient-to-t from-tarro-nativo/80 via-tarro-nativo/15 to-transparent"></div>
 <div class="absolute bottom-4 left-4 right-4 bg-surface/95 backdrop-blur-sm border border-tarro-nativo/10 rounded-xl px-4 py-3 flex items-center justify-between shadow-sm">
 <div class="flex items-center gap-2">
@@ -1297,7 +1297,7 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
         { name: 'Roble hualle', sci: 'Nothofagus obliqua', price: 8000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/roble-hualle.jpg', stock: true,
           agua: 'Medio', sombra: 'Heliófita · pleno sol',
           dato: 'Caducifolio noble cuyo follaje se tiñe de tonos dorados y rojizos en otoño antes de renovar su copa en primavera.' },
-        { name: 'Radal', sci: 'Lomatia hirsuta', price: 4500, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/radal.jpg', stock: true, maxStock: 3, badge: '¡Últimas unidades!',
+        { name: 'Radal', sci: 'Lomatia hirsuta', price: 4500, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/radal.jpg?v=20261214', stock: true, maxStock: 3, badge: '¡Últimas unidades!',
           agua: 'Medio · adaptable con buen drenaje', sombra: 'Pleno sol a semisombra',
           dato: 'Árbol siempreverde de hojas grandes, brillantes y aserradas. Muy valorado en restauración, medicina tradicional y jardines por su rusticidad y rápido rebrote. ¡Últimas unidades!' },
         { name: 'Maqui', sci: 'Aristotelia chilensis', price: 5000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/maqui.jpg', stock: true,
@@ -1338,14 +1338,26 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
         const tried = (imgEl.dataset.tried || '').split(',').filter(Boolean);
         const orig = imgEl.getAttribute('data-orig') || imgEl.getAttribute('src') || '';
         if (!imgEl.getAttribute('data-orig')) imgEl.setAttribute('data-orig', orig);
-        const base = orig.replace(/\.(jpe?g|png|webp)$/i, '');
-        const lowBase = base.replace(/\/([A-Za-z0-9_. -]+)$/, (_, n) => '/' + n.toLowerCase());
-        const capBase = base.replace(/\/([A-Za-z0-9_. -]+)$/, (_, n) => '/' + n.charAt(0).toUpperCase() + n.slice(1).toLowerCase());
-        const candidates = [
-            base + '.jpg', base + '.jpeg', base + '.png', base + '.JPG', base + '.JPEG', base + '.PNG',
-            lowBase + '.jpg', lowBase + '.jpeg', lowBase + '.png',
-            capBase + '.jpg', capBase + '.jpeg', capBase + '.png'
-        ];
+        const qIdx = orig.indexOf('?');
+        const cleanOrig = qIdx !== -1 ? orig.slice(0, qIdx) : orig;
+        const qs = qIdx !== -1 ? orig.slice(qIdx) : '';
+        const base = cleanOrig.replace(/\.(jpe?g|png|webp)$/i, '');
+        const slashIdx = base.lastIndexOf('/');
+        const dir = slashIdx !== -1 ? base.slice(0, slashIdx + 1) : '';
+        const fname = slashIdx !== -1 ? base.slice(slashIdx + 1) : base;
+        const decFname = decodeURIComponent(fname);
+        const nameVariants = Array.from(new Set([
+            fname,
+            decFname.toLowerCase(),
+            decFname.charAt(0).toUpperCase() + decFname.slice(1).toLowerCase(),
+            decFname.toUpperCase(),
+            decFname.replace(/\s+/g, '-').toLowerCase(),
+            decFname.replace(/-/g, ' '),
+            decFname.replace(/-/g, '%20')
+        ].map(v => dir + v.replace(/ /g, '%20'))));
+        const exts = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
+        const candidates = [];
+        nameVariants.forEach(b => exts.forEach(e => candidates.push(b + e + qs)));
         for (let i = 0; i < candidates.length; i++) {
             if (tried.indexOf(candidates[i]) === -1 && candidates[i] !== orig) {
                 tried.push(candidates[i]);
