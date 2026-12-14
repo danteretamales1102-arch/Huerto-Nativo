@@ -1276,9 +1276,9 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
 
     const SPECIES = [
         /* Disponibles: ordenadas de Norte a Sur según su centro medio de distribución natural */
-        { name: 'Belloto del Norte', sci: 'Beilschmiedia miersii', price: 5000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/belloto-del-norte.jpg', stock: true, maxStock: 1, badge: '¡Última unidad!',
+        { name: 'Belloto del Norte', sci: 'Beilschmiedia miersii', price: 5000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/belloto-del-norte.jpg', stock: false, soldOut: true, badge: 'Agotado',
           agua: 'Medio · prefiere quebradas frescas', sombra: 'Tolerante · sol a semisombra',
-          dato: 'Monumento Natural de Chile y especie endémica amenazada. Posee hojas relucientes siempreverdes y frutos característicos. ¡Última unidad disponible!' },
+          dato: 'Monumento Natural de Chile y especie endémica amenazada. Posee hojas relucientes siempreverdes y frutos característicos. Actualmente agotado; escríbenos para avisarte en el próximo lote.' },
         { name: 'Palma chilena', sci: 'Jubaea chilensis', price: 8000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/palma-chilena.jpg', stock: true,
           agua: 'Bajo-medio · rústica y resistente', sombra: 'Semi-tolerante joven · pleno sol adulta',
           dato: 'La palmera más austral del mundo, endémica de Chile y capaz de vivir más de 1.000 años. Especie de alto valor patrimonial.' },
@@ -1288,7 +1288,7 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
         { name: 'Peumo', sci: 'Cryptocarya alba', price: 5500, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/peumo.jpg', stock: true,
           agua: 'Medio · tolera sequía moderada', sombra: 'Tolerante · sol a sombra',
           dato: 'Árbol siempreverde de follaje denso y aromático. Sus frutos rojos alimentan a la fauna nativa y es pilar del bosque esclerófilo.' },
-        { name: 'Huilmo', sci: 'Sisyrinchium striatum', price: 4000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/huilmo.jpg', stock: true,
+        { name: 'Huilmo', sci: 'Sisyrinchium striatum', price: 4000, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/huilmo.jpg', stock: true, maxStock: 3, badge: '¡Últimas unidades!',
           agua: 'Bajo-medio', sombra: 'Sol a media sombra',
           dato: 'Herbácea perenne nativa de espigas florales amarillas, rústica y excelente para bordes paisajísticos de bajo consumo hídrico.' },
         { name: 'Maitén', sci: 'Maytenus boaria', price: 4500, img: 'https://danteretamales1102-arch.github.io/Huerto-Nativo/especies/maiten.jpg', stock: true,
@@ -1545,15 +1545,19 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
         card.className = 'group text-left rounded-xl bg-surface border border-tarro-nativo/10 overflow-hidden hover:border-reforestacion-pack hover:shadow-md transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-reforestacion-pack';
         card.setAttribute('aria-label', `Ver ficha y mapa de ${sp.name}`);
         const sinStock = sp.stock === false;
+        const isSoldOut = Boolean(sp.soldOut);
         const distInfo = SPECIES_DIST[sp.name] || {};
         card.innerHTML = `
             <div class="relative h-36 w-full overflow-hidden bg-surface-container-high img-skeleton">
                 <img src="${sp.img}" alt="${sp.name} (${sp.sci})" loading="lazy" decoding="async" onerror="resolveProjectImg(this, '${FALLBACK_IMG}')"
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300${sinStock ? ' grayscale-[40%]' : ''}"/>
-                ${sinStock ? `<div class="absolute inset-0 bg-amber-900/20"></div>
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300${sinStock ? ' grayscale-[55%]' : ''}"/>
+                ${isSoldOut ? `<div class="absolute inset-0 bg-ink/30"></div>
+                <span class="absolute top-2.5 left-2.5 flex items-center gap-1 bg-ink/90 text-white px-2.5 py-1 rounded-full font-label-caps text-[10px] shadow-sm">
+                    <span class="material-symbols-outlined text-xs">block</span>Agotado
+                </span>` : (sinStock ? `<div class="absolute inset-0 bg-amber-900/20"></div>
                 <span class="absolute top-2.5 left-2.5 flex items-center gap-1 bg-amber-500/95 text-white px-2.5 py-1 rounded-full font-label-caps text-[10px] shadow-sm">
                     <span class="material-symbols-outlined text-xs">yard</span>En crecimiento
-                </span>` : (sp.badge ? `<span class="absolute top-2.5 left-2.5 bg-error text-white px-2.5 py-1 rounded-full font-label-caps text-[10px] shadow-sm">${sp.badge}</span>` : '')}
+                </span>` : (sp.badge ? `<span class="absolute top-2.5 left-2.5 bg-error text-white px-2.5 py-1 rounded-full font-label-caps text-[10px] shadow-sm">${sp.badge}</span>` : ''))}
                 <span class="absolute top-2.5 right-2.5 flex items-center gap-1 bg-background/95 text-tarro-nativo px-2.5 py-1 rounded-full font-label-caps text-[10px] shadow-sm group-hover:bg-reforestacion-pack group-hover:text-on-primary transition-colors">
                     <span class="material-symbols-outlined text-xs">map</span>Ficha y mapa
                 </span>
@@ -1579,7 +1583,7 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
     let germinarCount = 0;
     SPECIES.forEach((sp, i) => {
         const card = buildSpeciesCard(sp, i);
-        if (sp.stock === false) { gridGerminar.appendChild(card); germinarCount++; }
+        if (sp.stock === false && !sp.soldOut) { gridGerminar.appendChild(card); germinarCount++; }
         else { grid.appendChild(card); }
     });
 
@@ -2203,7 +2207,7 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
                             <span class="shrink-0 px-2 py-0.5 rounded-md font-label-caps text-[9px] ${apt.badgeClass}">${apt.label}</span>
                         </div>
                         <p class="text-[11px] text-on-surface-variant truncate mt-0.5">${sp.agua} · ${sp.sombra}</p>
-                        <p class="text-[11px] font-medium ${sp.stock === false ? 'text-amber-700' : 'text-reforestacion-pack'}">${sp.stock === false ? 'En crecimiento (solicitar aviso)' : clp(sp.price) + ' c/u'}</p>
+                        <p class="text-[11px] font-medium ${sp.stock === false ? 'text-amber-700' : 'text-reforestacion-pack'}">${sp.soldOut ? 'Agotado (solicitar aviso)' : (sp.stock === false ? 'En crecimiento (solicitar aviso)' : clp(sp.price) + ' c/u')}</p>
                     </div>
                 </div>
                 <div class="border-t border-tarro-nativo/10 pt-2 w-full flex items-center justify-between gap-2">
@@ -2360,6 +2364,11 @@ Siguiente categoría<span class="material-symbols-outlined text-sm">arrow_forwar
         const sinStock = sp.stock === false;
         smStatus.classList.toggle('hidden', !sinStock);
         smStatus.classList.toggle('flex', sinStock);
+        if (sinStock) {
+            const stP = smStatus.querySelectorAll('p');
+            if (stP[0]) stP[0].textContent = sp.soldOut ? 'Especie agotada temporalmente' : 'Especie en crecimiento en vivero';
+            if (stP[1]) stP[1].textContent = sp.soldOut ? 'Este lote ya se agotó. Escríbenos y te avisamos apenas vuelva a haber stock.' : 'Escríbenos y te avisamos apenas esté disponible.';
+        }
         smWaBtn.classList.toggle('hidden', sinStock);
         smWaAviso.classList.toggle('hidden', !sinStock);
     }
